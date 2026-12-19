@@ -3,11 +3,11 @@
 import {
   EVENT_FORMATS,
   EVENT_STATUSES,
-  EVENT_TYPES,
+  type EventCategory,
   type AdminEvent,
   type EventInput,
 } from '@strativu/shared';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useRef, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Checkbox } from '@/components/ui/Checkbox';
@@ -25,7 +25,14 @@ const toLocal = (iso: string) =>
   new Date(new Date(iso).getTime() + 4 * 3600_000).toISOString().slice(0, 16);
 const fromLocal = (value: string) => `${value}:00+04:00`;
 
-export function EventForm({ event }: { event?: AdminEvent }) {
+export function EventForm({
+  event,
+  categories,
+}: {
+  event?: AdminEvent;
+  categories: EventCategory[];
+}) {
+  const locale = useLocale();
   const t = useTranslations('admin.events.form');
   const tEvents = useTranslations('events');
   const tErrors = useTranslations('errors');
@@ -37,7 +44,7 @@ export function EventForm({ event }: { event?: AdminEvent }) {
       slug: event?.slug ?? '',
       summary: event?.summary ?? '',
       description: event?.description ?? '',
-      type: event?.type ?? 'meetup',
+      type: event?.type ?? categories.find((c) => c.active)?.slug ?? 'meetup',
       format: event?.format ?? 'offline',
       location: event?.location ?? '',
       onlineUrl: event?.onlineUrl ?? '',
@@ -121,7 +128,9 @@ export function EventForm({ event }: { event?: AdminEvent }) {
           label={t('type')}
           value={v.type}
           onChange={(e) => set('type', e.target.value)}
-          options={EVENT_TYPES.map((x) => ({ value: x, label: tEvents(`types.${x}`) }))}
+          options={categories
+            .filter((c) => c.active || c.slug === event?.type)
+            .map((c) => ({ value: c.slug, label: locale === 'az' ? c.nameAz : c.nameEn }))}
         />
         <SelectField
           label={t('format')}

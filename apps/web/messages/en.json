@@ -43,7 +43,8 @@
     "events": "Events",
     "mentors": "Mentors",
     "members": "Members",
-    "dashboard": "Dashboard"
+    "dashboard": "Dashboard",
+    "mentorship": "Mentorship"
   },
   "languageSwitcher": {
     "label": "Language",
@@ -59,7 +60,13 @@
     "home": "Home",
     "blog": "Blog",
     "legalHeading": "Legal",
-    "tagline": "Learn. Connect. Build."
+    "tagline": "Learn. Connect. Build.",
+    "aboutUs": "About us",
+    "conduct": "Code of conduct",
+    "contact": "Contact",
+    "becomeMentor": "Become a mentor",
+    "aboutHeading": "Strativu",
+    "byStrativu": "by Strativu"
   },
   "options": {
     "segments": {
@@ -484,7 +491,10 @@
       "audit": "Audit log",
       "events": "Events",
       "mentors": "Mentors",
-      "feedback": "Feedback"
+      "feedback": "Feedback",
+      "eventTypes": "Event types",
+      "mentorship": "Mentorship program",
+      "settings": "Site"
     },
     "overview": {
       "title": "Hello, {name}",
@@ -846,7 +856,11 @@
       "approve": "Approve",
       "reject": "Reject",
       "pause": "Pause",
-      "meta": "{sessions} sessions completed · {capacity} per month · rating {rating}"
+      "meta": "{sessions} sessions completed · {capacity} per month · rating {rating}",
+      "feature": "Feature",
+      "unfeature": "Unfeature",
+      "noCalendly": "No Calendly link yet",
+      "programPage": "Programme page"
     },
     "feedback": {
       "title": "Feedback",
@@ -885,6 +899,121 @@
       "pendingPosts": "Posts to review",
       "pendingPostsHint": "Submitted by members",
       "topEvents": "Most frequent actions (30 days)"
+    },
+    "settings": {
+      "title": "Site settings",
+      "lead": "Mentorship programme rules, the announcement bar and the seasonal theme. Changes appear on the site within a minute.",
+      "saved": "Saved.",
+      "invalid": "Please check the fields.",
+      "saving": "Saving…",
+      "save": "Save",
+      "mentorship": {
+        "title": "Mentorship programme",
+        "lead": "What participants see on the programme page and whether booking is open.",
+        "status": "Booking",
+        "statuses": {
+          "open": "Open",
+          "paused": "Paused",
+          "closed": "Closed"
+        },
+        "pricing": "Pricing",
+        "free": "Free",
+        "paid": "Paid",
+        "sessionMinutes": "Default session length (min)",
+        "participantLimit": "Sessions per participant per month",
+        "participantLimitHint": "Empty = no limit. Shown as a rule; Calendly enforces the actual slots.",
+        "cancellationHours": "Cancel at least (hours before)",
+        "frequencyAz": "How often (Azerbaijani)",
+        "frequencyEn": "How often (English)",
+        "frequencyHint": "E.g. \"Twice a month, weekday evenings\". Empty uses the default text.",
+        "priceNoteAz": "Price note (Azerbaijani)",
+        "priceNoteEn": "Price note (English)",
+        "introAz": "Intro text (Azerbaijani)",
+        "introEn": "Intro text (English)",
+        "introHint": "Shown under the page title. Empty uses the default text.",
+        "pilot": "Show the \"Pilot\" label",
+        "feedbackEnabled": "Accept session feedback"
+      },
+      "announcement": {
+        "title": "Announcement bar",
+        "lead": "A thin bar above the header on every page, e.g. for the mentorship launch or an upcoming event.",
+        "enabled": "Show the announcement",
+        "textAz": "Text (Azerbaijani)",
+        "textEn": "Text (English)",
+        "linkLabelAz": "Link label (Azerbaijani)",
+        "linkLabelEn": "Link label (English)",
+        "href": "Link",
+        "hrefHint": "A site path like /mentorship or a full https:// address."
+      },
+      "seasonal": {
+        "title": "Seasonal theme",
+        "lead": "Festive decoration on large screens. Visitors can hide it, and it stays still for people who turn off animations.",
+        "theme": "Theme",
+        "themes": {
+          "none": "None",
+          "new_year": "New Year (trees and snow)"
+        },
+        "snow": "Falling snow"
+      }
+    },
+    "eventTypes": {
+      "title": "Event types",
+      "lead": "The types admins can choose when creating an event. Names show on event cards in both languages.",
+      "slugTaken": "That slug is already used.",
+      "inUse": "Events use this type. Deactivate it instead of deleting.",
+      "invalid": "Please check the fields: names need at least 2 characters; the slug uses lowercase letters, numbers and hyphens.",
+      "created": "Event type added.",
+      "nameAz": "Name (Azerbaijani)",
+      "nameEn": "Name (English)",
+      "slug": "Slug",
+      "slugHint": "Optional, generated from the name.",
+      "adding": "Adding…",
+      "add": "Add type",
+      "events": "Events",
+      "status": "Status",
+      "actions": "Actions",
+      "active": "Active",
+      "inactive": "Hidden",
+      "deactivate": "Hide",
+      "activate": "Show",
+      "delete": "Delete",
+      "deleteConfirm": "Delete the type \"{name}\"?",
+      "note": "Click a name to edit it; changes save when you leave the field. Hidden types can't be picked for new events but existing events keep them."
+    },
+    "mentorship": {
+      "title": "Mentorship program",
+      "lead": "Bookings made through mentors' Calendly, where people came from, and session feedback.",
+      "manageMentors": "Mentors and applications",
+      "programSettings": "Programme settings",
+      "viewPage": "View the page",
+      "kpi": {
+        "bookings30": "Bookings (30 days)",
+        "total": "{count} in total",
+        "feedback": "Feedback received",
+        "rating": "Average rating",
+        "recommend": "Would recommend",
+        "mentors": "Active mentors"
+      },
+      "byMentor": "By mentor",
+      "mentorRow": "{bookings} bookings · rating {rating}",
+      "noMentors": "No approved mentors yet.",
+      "bySource": "Where bookings came from",
+      "noBookings": "No bookings yet.",
+      "tabsLabel": "Show",
+      "bookings": "Bookings",
+      "feedback": "Feedback",
+      "clearFilter": "Only @{handle} — show all",
+      "col": {
+        "when": "Booked",
+        "mentor": "Mentor",
+        "participant": "Participant",
+        "topic": "Topic",
+        "source": "Source"
+      },
+      "guest": "Guest",
+      "recommends": "Would recommend",
+      "notRecommends": "Wouldn't recommend",
+      "noFeedback": "No feedback yet."
     }
   },
   "channels": {
@@ -1390,7 +1519,22 @@
       "invalid": "Please check the fields: add at least one area of expertise, a description, a format and a language.",
       "sending": "Sending…",
       "save": "Save mentor profile",
-      "submit": "Send application"
+      "submit": "Send application",
+      "calendly": "Calendly link",
+      "calendlyHint": "Your public booking link, e.g. https://calendly.com/your-name/30min. In Calendly, connect Google Calendar and set the location to Google Meet, and add a question named \"Topic\" — we prefill it. You can add it later too.",
+      "sessionMinutes": "Session length (minutes)",
+      "bio": "Your story",
+      "bioHint": "For your mentor page: background, what you've built, how you like to mentor. Markdown is supported.",
+      "achievements": "Highlights",
+      "achievementsHint": "One per line, e.g. \"Led a team of 12 engineers\"",
+      "offerings": "Session types",
+      "offeringsHint": "Optional: what people can book you for, e.g. CV review, career chat, mock interview.",
+      "offeringTitle": "Title",
+      "offeringMinutes": "Minutes",
+      "offeringDescription": "Short description",
+      "removeOffering": "Remove",
+      "addOffering": "Add a session type",
+      "publicNote": "Once approved, your mentor page (name, role, experience and topics) is public so people can find you from social media."
     },
     "request": {
       "notAccepting": "This mentor isn't taking new requests right now.",
@@ -1623,5 +1767,327 @@
     "newTab": "(opens in a new tab)",
     "copy": "Copy link",
     "copied": "Link copied"
+  },
+  "seasonal": {
+    "hide": "Hide the decorations"
+  },
+  "mentorship": {
+    "eyebrow": "Strativu Mentorship Program",
+    "title": "One conversation can change your direction",
+    "intro": "Pick a mentor whose experience fits your question, book a time that suits you, and talk one to one. The pilot is free.",
+    "pilot": "Pilot",
+    "ctaFind": "Find a mentor",
+    "ctaMentor": "Become a mentor",
+    "stats": {
+      "mentors": "Mentors",
+      "sessions": "Sessions booked",
+      "rating": "Average rating"
+    },
+    "pausedNotice": "New bookings are paused for a short while. Mentor pages stay open, and booking comes back soon.",
+    "closedNotice": "The programme isn't taking bookings right now. Subscribe to the newsletter to hear when the next round opens.",
+    "how": {
+      "eyebrow": "How it works",
+      "title": "From an announcement to a real conversation in a few minutes",
+      "announce": {
+        "title": "See the announcement",
+        "body": "We share mentorship slots on LinkedIn, Instagram and X."
+      },
+      "open": {
+        "title": "Open the mentor's page",
+        "body": "The link takes you straight to their page here."
+      },
+      "learn": {
+        "title": "Get to know them",
+        "body": "Read about their experience and the topics they mentor on."
+      },
+      "book": {
+        "title": "Book a time",
+        "body": "Write what you want to talk about, then pick a slot in Calendly."
+      },
+      "invite": {
+        "title": "Get the invitation",
+        "body": "A confirmation email, calendar invite and Google Meet link arrive automatically."
+      },
+      "feedback": {
+        "title": "Tell us how it went",
+        "body": "After the session, a short feedback form helps mentors and us improve."
+      }
+    },
+    "mentorsEyebrow": "Mentors",
+    "mentorsTitle": "Choose the mentor that fits your question",
+    "mentorsLead": "Every mentor is reviewed by our team. More fields are coming as new mentors join.",
+    "emptyTitle": "The first mentors are joining",
+    "emptyBody": "Mentor pages appear here once they're approved. Have experience to share? Apply in five minutes.",
+    "format": {
+      "eyebrow": "Format",
+      "title": "Short, focused, one to one",
+      "duration": "Session length",
+      "frequency": "How often",
+      "frequencyDefault": "Mentors publish their free slots in Calendly",
+      "limit": "Per participant",
+      "noLimit": "No monthly limit",
+      "limitValue": "{count, plural, one {# session a month} other {# sessions a month}}",
+      "price": "Price",
+      "free": "Free",
+      "paid": "Paid",
+      "freeNote": "Free while we run the pilot.",
+      "paidNote": "The price is shown when you book.",
+      "where": "Where",
+      "whereValue": "Online, Google Meet",
+      "cancellation": "Cancelling",
+      "cancellationValue": "At least {hours} hours before"
+    },
+    "rules": {
+      "eyebrow": "For participants",
+      "title": "How to get the most out of it",
+      "prepare": {
+        "title": "Come prepared.",
+        "body": "Write a clear question when you book and share a CV or link if it helps."
+      },
+      "onTime": {
+        "title": "Be on time.",
+        "body": "Sessions are short, so every minute counts."
+      },
+      "cancel": {
+        "title": "Can't make it?",
+        "body": "Cancel or reschedule from the Calendly email at least {hours} hours before, so someone else can take the slot."
+      },
+      "focus": {
+        "title": "One topic per session.",
+        "body": "Mentors help in their own field and may decline questions outside it."
+      },
+      "respect": {
+        "title": "Respect their time.",
+        "body": "Mentors volunteer. Our code of conduct applies to every session."
+      }
+    },
+    "faq": {
+      "title": "Questions",
+      "cost": {
+        "q": "Does it cost anything?",
+        "a": "No. The pilot is free for participants. If that changes, it will say so clearly on this page before you book."
+      },
+      "who": {
+        "q": "Who can book?",
+        "a": "Anyone: students, people changing careers and working professionals. You don't need an account, but members get their history in the dashboard."
+      },
+      "howMany": {
+        "q": "How long is a session?",
+        "a": "Usually {minutes} minutes, online on Google Meet. Each mentor shows their exact length."
+      },
+      "language": {
+        "q": "Which language?",
+        "a": "Azerbaijani or English. Each mentor lists the languages they speak."
+      },
+      "afterwards": {
+        "q": "What happens after the session?",
+        "a": "You get a short feedback form. Your feedback helps mentors improve and helps us invite the right people."
+      },
+      "becomeMentor": {
+        "q": "How do I become a mentor?",
+        "a": "Apply with your experience and Calendly link. Our team reviews it and publishes your page once approved."
+      }
+    },
+    "becomeTitle": "Help someone take their next step",
+    "becomeBody": "Give an hour a month to students and juniors. You set the topics and your availability; we handle the rest.",
+    "shareTitle": "Strativu Mentorship Program: book a free session with a mentor",
+    "metaTitle": "Strativu Mentorship Program",
+    "metaDescription": "Free one-to-one sessions with experienced engineers, security specialists, product people and founders. Pick a mentor and book in Calendly.",
+    "featured": "Featured mentor",
+    "expertise": "Expertise",
+    "years": "{count, plural, one {# year of experience} other {# years of experience}}",
+    "minutes": "{count} min",
+    "pickTimeShort": "Book",
+    "experienceLabel": "Experience",
+    "formatsValue": {
+      "online": "Online",
+      "offline": "In person"
+    },
+    "ogSubtitle": "Free one-to-one sessions with experienced mentors. Pick one and book in a minute.",
+    "ogBadge": "Free pilot",
+    "ogMentorBadge": "{minutes}-min session",
+    "booking": {
+      "topicLabel": "What would you like to talk about?",
+      "topicHint": "A sentence or two: where you are now and what you'd like to leave the session with.",
+      "pickTime": "Pick a time",
+      "afterBooking": "After booking, Calendly emails you the confirmation, a calendar invite and the Google Meet link.",
+      "topicTooShort": "Please write at least 10 characters so the mentor can prepare.",
+      "changeTopic": "Change",
+      "frameTitle": "Book a session with {name}",
+      "fallback": "Calendar not loading?",
+      "openCalendly": "Open it in Calendly",
+      "doneTitle": "Your session is booked",
+      "doneBody": "Check your inbox for the calendar invite and Google Meet link. {name} will see your topic."
+    },
+    "page": {
+      "metaTitle": "Book a session with {name}",
+      "back": "Mentorship program",
+      "languages": "Languages",
+      "formats": "Format",
+      "achievements": "Highlights",
+      "about": "About",
+      "offerings": "What you can book",
+      "shareTitle": "Book a mentoring session with {name} at Strativu Community",
+      "bookTitle": "Book a session",
+      "bookLeadFree": "Free, {minutes} minutes, online.",
+      "bookLead": "{minutes} minutes, online.",
+      "noCalendly": "This mentor hasn't connected a calendar yet. Send a request instead and they'll reply by email.",
+      "hadSession": "Already had a session?",
+      "leaveFeedback": "Leave feedback"
+    },
+    "feedback": {
+      "title": "Session feedback",
+      "eyebrow": "Feedback",
+      "heading": "How was your session with {name}?",
+      "lead": "It takes a minute. Mentors see the comments without your contact details; we use them to improve the programme.",
+      "closed": "Feedback is closed right now.",
+      "thanks": "Thank you!",
+      "thanksBody": "Your feedback has been passed on. It helps {name} and the next participants.",
+      "ratingRequired": "Please choose a rating.",
+      "invalid": "Please check the fields: the email address doesn't look right.",
+      "ratingQuestion": "How useful was the session with {name}?",
+      "ratingScale": "1 = not useful, 5 = very useful",
+      "recommendQuestion": "Would you recommend this mentor to a friend?",
+      "yes": "Yes",
+      "no": "No",
+      "comment": "What helped, and what could be better?",
+      "commentHint": "Optional",
+      "name": "Your name (optional)",
+      "email": "Email (optional)",
+      "emailHint": "Only if you'd like us to follow up.",
+      "sending": "Sending…",
+      "submit": "Send feedback"
+    }
+  },
+  "about": {
+    "eyebrow": "About",
+    "title": "A home for Azerbaijan's builders",
+    "lead": "Strativu Community brings together students, developers, security specialists, product people, founders and mentors to learn, meet and build together.",
+    "pathTitle": "How the community grows",
+    "path": {
+      "knowledge": {
+        "title": "Knowledge",
+        "body": "Talks, workshops and posts written by people who do the work."
+      },
+      "connection": {
+        "title": "Connection",
+        "body": "Meet people in your field and the ones a few steps ahead."
+      },
+      "trust": {
+        "title": "Trust",
+        "body": "Mentorship, feedback and a shared code of conduct."
+      },
+      "ecosystem": {
+        "title": "Ecosystem",
+        "body": "Projects, jobs and companies that come out of those connections."
+      }
+    },
+    "offerTitle": "What we do",
+    "offer": {
+      "events": {
+        "title": "Events",
+        "body": "Meetups, workshops and webinars in Baku and online."
+      },
+      "mentorship": {
+        "title": "Mentorship program",
+        "body": "Free one-to-one sessions with experienced mentors."
+      },
+      "blog": {
+        "title": "Blog",
+        "body": "Tutorials, write-ups and stories from members."
+      },
+      "people": {
+        "title": "People",
+        "body": "Member profiles and a directory to find collaborators."
+      }
+    },
+    "valuesTitle": "What we care about",
+    "values": {
+      "open": {
+        "title": "Open",
+        "body": "Free to join, welcoming to beginners."
+      },
+      "practical": {
+        "title": "Practical",
+        "body": "Real experience over theory."
+      },
+      "generous": {
+        "title": "Generous",
+        "body": "We share what we know, and we credit others."
+      },
+      "local": {
+        "title": "Local",
+        "body": "Built for Azerbaijan, connected to the world."
+      }
+    },
+    "byEyebrow": "By Strativu",
+    "byTitle": "Run by Strativu, an AI-native venture studio",
+    "byBody": "Strativu builds products and companies with AI at the core. The community is how we give back and meet the people we'll build the next things with.",
+    "join": "Join the community"
+  },
+  "conduct": {
+    "eyebrow": "Code of conduct",
+    "title": "How we treat each other",
+    "lead": "These rules apply at every Strativu Community event, mentoring session, online channel and on this site.",
+    "expectTitle": "We expect everyone to",
+    "expect": {
+      "respect": "Be respectful and kind, especially when disagreeing.",
+      "inclusive": "Welcome beginners and people of every background.",
+      "constructive": "Give feedback that is specific and helpful.",
+      "credit": "Credit other people's work and ideas.",
+      "privacy": "Respect privacy: ask before sharing someone's details or photos."
+    },
+    "notTitle": "We don't accept",
+    "not": {
+      "harassment": "Harassment, intimidation or personal attacks, in person or online.",
+      "discrimination": "Discrimination or jokes about anyone's gender, ethnicity, religion, disability or age.",
+      "spam": "Spam, unsolicited selling or recruiting without permission.",
+      "unsolicited": "Unwanted contact after someone has said no.",
+      "recording": "Recording or photographing people who have asked not to be."
+    },
+    "reportTitle": "Reporting a problem",
+    "reportBody": "If something makes you uncomfortable, tell an organiser on the spot or write to us. We treat reports confidentially.",
+    "reportSubject": "Code of conduct report",
+    "consequences": "Depending on what happened, we may warn someone, remove them from an event or the programme, or close their account."
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Let's work together",
+    "lead": "Pick what you're writing about and your email opens with the right subject. We reply within a few working days.",
+    "write": "Write to us",
+    "topics": {
+      "speak": {
+        "title": "Speak at an event",
+        "body": "Share a talk, a demo or a workshop idea.",
+        "subject": "Speaking at Strativu Community"
+      },
+      "host": {
+        "title": "Host an event",
+        "body": "Offer a venue in Baku or co-organise a meetup.",
+        "subject": "Hosting a Strativu Community event"
+      },
+      "partner": {
+        "title": "Partnership",
+        "body": "Universities, companies and communities.",
+        "subject": "Partnership with Strativu Community"
+      },
+      "mentor": {
+        "title": "Mentorship",
+        "body": "Questions about the mentorship programme.",
+        "subject": "Strativu Mentorship Program"
+      },
+      "press": {
+        "title": "Press",
+        "body": "Interviews and media requests.",
+        "subject": "Press enquiry"
+      },
+      "other": {
+        "title": "Something else",
+        "body": "Ideas, feedback or your own email address change.",
+        "subject": "Strativu Community"
+      }
+    },
+    "channelsTitle": "Follow the community",
+    "email": "Or write directly to {email}."
   }
 }

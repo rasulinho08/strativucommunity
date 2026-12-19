@@ -9,8 +9,9 @@ import { Icon } from '@/components/ui/Icon';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { ApiClientError } from '@/lib/api/client';
-import { serverApi } from '@/lib/api/server';
 import { requireAdmin } from '@/lib/auth/session';
+import { serverApi } from '@/lib/api/server';
+import type { EventCategory } from '@strativu/shared';
 import { API_PATH } from '@/lib/env';
 
 type Params = Promise<{ locale: Locale; id: string }>;
@@ -33,9 +34,10 @@ export default async function AdminEventPage({ params }: { params: Params }) {
       notFound();
     throw error;
   }
-  const [registrations, t] = await Promise.all([
+  const [registrations, t, categories] = await Promise.all([
     serverApi<EventRegistrationItem[]>(`/admin/events/${event.id}/registrations`),
     getTranslations('admin.events'),
+    serverApi<EventCategory[]>('/admin/event-categories'),
   ]);
   const showUp =
     event.registered + event.attended > 0
@@ -96,7 +98,7 @@ export default async function AdminEventPage({ params }: { params: Params }) {
         <h2 id="edit" className="text-heading font-semibold">
           {t('edit')}
         </h2>
-        <EventForm event={event} />
+        <EventForm event={event} categories={categories} />
       </section>
     </div>
   );

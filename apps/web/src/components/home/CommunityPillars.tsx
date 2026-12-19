@@ -1,6 +1,6 @@
-import type { MentorCardList } from '@strativu/shared';
+import type { ProgramOverview } from '@strativu/shared';
 import { getTranslations } from 'next-intl/server';
-import { MentorCard } from '@/components/community/cards';
+import { ProgramMentorCard } from '@/components/mentorship/ProgramMentorCard';
 import { ButtonLink } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { Link } from '@/i18n/navigation';
@@ -9,7 +9,7 @@ import { publicApi } from '@/lib/api/public';
 const PILLARS = ['events', 'mentors', 'blog', 'profile'] as const;
 const HREF = {
   events: '/events',
-  mentors: '/mentors',
+  mentors: '/mentorship',
   blog: '/blog',
   profile: '/members',
 } as const;
@@ -18,9 +18,9 @@ const HREF = {
 export async function CommunityPillars() {
   const [t, mentors] = await Promise.all([
     getTranslations('home.pillars'),
-    publicApi<MentorCardList>('/mentors', 300),
+    publicApi<ProgramOverview>('/mentorship', 300),
   ]);
-  const featured = (mentors?.items ?? []).slice(0, 3);
+  const featured = (mentors?.mentors ?? []).slice(0, 3);
 
   return (
     <section aria-labelledby="pillars-title" className="border-t border-line/60">
@@ -62,7 +62,7 @@ export async function CommunityPillars() {
             <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
               {featured.map((m) => (
                 <li key={m.id} className="flex [&>article]:flex-1">
-                  <MentorCard mentor={m} />
+                  <ProgramMentorCard mentor={m} />
                 </li>
               ))}
             </ul>

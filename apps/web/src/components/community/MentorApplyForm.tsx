@@ -1,6 +1,6 @@
 'use client';
 
-import type { MentorProfile } from '@strativu/shared';
+import type { MentorOffering, MentorProfile } from '@strativu/shared';
 import { useTranslations } from 'next-intl';
 import { useRef, useState } from 'react';
 import { Checkbox } from '@/components/ui/Checkbox';
@@ -28,6 +28,11 @@ export function MentorApplyForm({ existing }: { existing: MentorProfile | null }
   const [company, setCompany] = useState(existing?.company ?? '');
   const [years, setYears] = useState(String(existing?.yearsExperience ?? ''));
   const [availability, setAvailability] = useState(existing?.availability ?? '');
+  const [calendlyUrl, setCalendlyUrl] = useState(existing?.calendlyUrl ?? '');
+  const [bio, setBio] = useState(existing?.bio ?? '');
+  const [achievements, setAchievements] = useState((existing?.achievements ?? []).join('\n'));
+  const [sessionMinutes, setSessionMinutes] = useState(String(existing?.sessionMinutes ?? 30));
+  const [offerings, setOfferings] = useState<MentorOffering[]>(existing?.offerings ?? []);
   const [capacity, setCapacity] = useState(String(existing?.monthlyCapacity ?? 2));
   const [online, setOnline] = useState(existing ? existing.formats.includes('online') : true);
   const [offline, setOffline] = useState(existing ? existing.formats.includes('offline') : false);
@@ -50,6 +55,14 @@ export function MentorApplyForm({ existing }: { existing: MentorProfile | null }
       monthlyCapacity: Number(capacity) || 0,
       formats: [...(online ? ['online' as const] : []), ...(offline ? ['offline' as const] : [])],
       languages: [...(az ? ['az' as const] : []), ...(en ? ['en' as const] : [])],
+      calendlyUrl: calendlyUrl.trim() || null,
+      bio,
+      achievements: achievements
+        .split('\n')
+        .map((line) => line.trim())
+        .filter(Boolean),
+      sessionMinutes: Number(sessionMinutes) || 30,
+      offerings: offerings.filter((o) => o.title.trim().length >= 2),
     };
     try {
       if (existing && existing.status !== 'rejected') await updateMentorProfile(body);
@@ -141,6 +154,104 @@ export function MentorApplyForm({ existing }: { existing: MentorProfile | null }
         maxLength={200}
         onChange={(e) => setAvailability(e.target.value)}
       />
+      <TextField
+        label={t('calendly')}
+        hint={t('calendlyHint')}
+        type="url"
+        placeholder="https://calendly.com/…"
+        value={calendlyUrl}
+        onChange={(e) => setCalendlyUrl(e.target.value)}
+      />
+      <TextField
+        label={t('sessionMinutes')}
+        type="number"
+        min={15}
+        max={120}
+        step={15}
+        value={sessionMinutes}
+        onChange={(e) => setSessionMinutes(e.target.value)}
+      />
+      <TextAreaField
+        label={t('bio')}
+        hint={t('bioHint')}
+        value={bio}
+        rows={6}
+        maxLength={5000}
+        onChange={(e) => setBio(e.target.value)}
+      />
+      <TextAreaField
+        label={t('achievements')}
+        hint={t('achievementsHint')}
+        value={achievements}
+        rows={4}
+        onChange={(e) => setAchievements(e.target.value)}
+      />
+      <fieldset className="flex flex-col gap-3">
+        <legend className="mb-1 text-sm font-semibold">{t('offerings')}</legend>
+        <p className="text-sm text-fg-muted">{t('offeringsHint')}</p>
+        {offerings.map((o, i) => (
+          <div
+            key={i}
+            className="grid gap-3 rounded-control border border-line p-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]"
+          >
+            <TextField
+              label={t('offeringTitle')}
+              value={o.title}
+              maxLength={80}
+              onChange={(e) =>
+                setOfferings((list) =>
+                  list.map((x, j) => (j === i ? { ...x, title: e.target.value } : x)),
+                )
+              }
+            />
+            <TextField
+              label={t('offeringMinutes')}
+              type="number"
+              min={15}
+              max={120}
+              step={15}
+              value={String(o.minutes)}
+              onChange={(e) =>
+                setOfferings((list) =>
+                  list.map((x, j) =>
+                    j === i ? { ...x, minutes: Number(e.target.value) || 30 } : x,
+                  ),
+                )
+              }
+            />
+            <TextAreaField
+              label={t('offeringDescription')}
+              value={o.description}
+              rows={2}
+              maxLength={400}
+              onChange={(e) =>
+                setOfferings((list) =>
+                  list.map((x, j) => (j === i ? { ...x, description: e.target.value } : x)),
+                )
+              }
+              className="sm:col-span-2"
+            />
+            <button
+              type="button"
+              onClick={() => setOfferings((list) => list.filter((_, j) => j !== i))}
+              className="min-h-9 justify-self-start rounded-full px-3 text-sm text-danger hover:bg-danger-soft"
+            >
+              {t('removeOffering')}
+            </button>
+          </div>
+        ))}
+        {offerings.length < 6 ? (
+          <button
+            type="button"
+            onClick={() =>
+              setOfferings((list) => [...list, { title: '', description: '', minutes: 30 }])
+            }
+            className="min-h-11 self-start rounded-full border border-dashed border-line-strong px-4 text-sm hover:border-accent"
+          >
+            + {t('addOffering')}
+          </button>
+        ) : null}
+      </fieldset>
       <fieldset className="flex flex-col gap-3">
         <legend className="mb-1 text-sm font-semibold">{t('formats')}</legend>
         <Checkbox
@@ -159,6 +270,7 @@ export function MentorApplyForm({ existing }: { existing: MentorProfile | null }
         <Checkbox label="Azərbaycanca" checked={az} onChange={(e) => setAz(e.target.checked)} />
         <Checkbox label="English" checked={en} onChange={(e) => setEn(e.target.checked)} />
       </fieldset>
+      <p className="text-sm text-fg-muted">{t('publicNote')}</p>
       <SubmitButton busy={busy} busyLabel={t('sending')} className="self-start">
         {existing && existing.status !== 'rejected' ? t('save') : t('submit')}
       </SubmitButton>

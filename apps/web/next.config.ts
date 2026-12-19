@@ -15,6 +15,8 @@ const contentSecurityPolicy = [
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "connect-src 'self'",
+  // Calendly booking widget on mentor pages.
+  'frame-src https://calendly.com',
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -40,6 +42,8 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   reactStrictMode: true,
   poweredByHeader: false,
+  // Fonts read from disk by the Open Graph image routes.
+  outputFileTracingIncludes: { '/**/opengraph-image*': ['./assets/og/**'] },
   // The shared package ships compiled ESM/CJS, so no transpilePackages entry is needed.
 
   // Dev only: chunk URLs stay the same when their content changes, and by default the browser may

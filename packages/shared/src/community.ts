@@ -583,6 +583,8 @@ export const TRACK_EVENTS = [
   'theme_toggle',
   'language_switch',
   'outbound_click',
+  'mentorship_pick_time',
+  'mentorship_booked',
 ] as const;
 export type TrackEventName = (typeof TRACK_EVENTS)[number];
 

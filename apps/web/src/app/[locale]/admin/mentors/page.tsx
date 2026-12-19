@@ -88,7 +88,11 @@ export default async function AdminMentorsPage({
                     {tAll('mentors.years', { count: m.mentor.yearsExperience })}
                   </p>
                 </div>
-                <MentorDecision memberId={m.id} status={m.mentor.status} />
+                <MentorDecision
+                  memberId={m.id}
+                  status={m.mentor.status}
+                  featured={m.mentor.featured}
+                />
               </div>
               <ul className="flex flex-wrap gap-1.5">
                 {m.mentor.expertise.map((x) => (
@@ -98,6 +102,32 @@ export default async function AdminMentorsPage({
                 ))}
               </ul>
               <p className="text-sm whitespace-pre-line text-fg-muted">{m.mentor.topics}</p>
+              <p className="text-sm">
+                {m.mentor.calendlyUrl ? (
+                  <a
+                    href={m.mentor.calendlyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-accent underline-offset-4 hover:underline"
+                  >
+                    Calendly ↗
+                  </a>
+                ) : (
+                  <span className="text-danger">{t('noCalendly')}</span>
+                )}
+                {m.mentor.status === 'approved' ? (
+                  <>
+                    {' '}
+                    ·{' '}
+                    <Link
+                      href={`/mentorship/${m.handle}`}
+                      className="text-accent underline-offset-4 hover:underline"
+                    >
+                      {t('programPage')}
+                    </Link>
+                  </>
+                ) : null}
+              </p>
               <p className="text-xs text-fg-subtle">
                 {t('meta', {
                   sessions: m.mentor.sessionsCompleted,

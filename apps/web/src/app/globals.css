@@ -229,3 +229,46 @@ body:has([data-channel-dock]) footer {
   text-transform: uppercase;
   color: var(--color-accent);
 }
+
+/* ─── Seasonal decoration (Admin → Site → Seasonal theme) ─────────────────────────────── */
+@keyframes seasonal-in-left {
+  from { transform: translateX(-110%) rotate(-6deg); }
+  to { transform: translateX(-28%) rotate(0deg); }
+}
+@keyframes seasonal-in-right {
+  from { transform: translateX(110%) rotate(6deg); }
+  to { transform: translateX(30%) rotate(0deg); }
+}
+@keyframes seasonal-sway {
+  0%, 100% { rotate: -1.2deg; }
+  50% { rotate: 1.2deg; }
+}
+@keyframes seasonal-fall {
+  from { transform: translate3d(0, -2vh, 0); opacity: 0; }
+  10% { opacity: 1; }
+  to { transform: translate3d(var(--drift, 0), 105vh, 0); opacity: 0.2; }
+}
+@keyframes seasonal-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.seasonal-tree-left {
+  transform-origin: bottom center;
+  animation: seasonal-in-left 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both, seasonal-sway 6s ease-in-out 1.7s infinite;
+}
+.seasonal-tree-right {
+  transform-origin: bottom center;
+  animation: seasonal-in-right 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s both, seasonal-sway 7s ease-in-out 2s infinite;
+}
+.seasonal-flake { animation: seasonal-fall linear infinite; }
+.seasonal-light { animation: seasonal-twinkle 1.6s ease-in-out infinite; }
+.seasonal-star { animation: seasonal-twinkle 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-flake { display: none; }
+  .seasonal-tree-left,
+  .seasonal-tree-right,
+  .seasonal-light,
+  .seasonal-star { animation: none; }
+  .seasonal-tree-left { transform: translateX(-28%); }
+  .seasonal-tree-right { transform: translateX(30%); }
+}

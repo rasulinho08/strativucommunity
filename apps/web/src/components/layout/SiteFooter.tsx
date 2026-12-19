@@ -15,13 +15,18 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   const pages = [
-    { href: '/', label: t('footer.home') },
-    { href: '/blog', label: t('footer.blog') },
     { href: '/events', label: t('header.events') },
-    { href: '/mentors', label: t('header.mentors') },
+    { href: '/mentorship', label: t('header.mentorship') },
+    { href: '/members', label: t('header.members') },
+    { href: '/blog', label: t('footer.blog') },
     { href: '/leaderboard', label: t('leaderboard.eyebrow') },
     { href: '/signup', label: t('header.join') },
-    { href: '/login', label: t('header.login') },
+  ];
+  const about = [
+    { href: '/about', label: t('footer.aboutUs') },
+    { href: '/code-of-conduct', label: t('footer.conduct') },
+    { href: '/contact', label: t('footer.contact') },
+    { href: '/mentors/apply', label: t('footer.becomeMentor') },
   ];
   const legal = [
     { href: '/privacy', label: t('legal.nav.privacy') },
@@ -106,31 +111,42 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <div>
-            <h2 className="eyebrow mb-4 text-fg-subtle">{t('footer.contactHeading')}</h2>
+          <nav aria-labelledby="footer-about">
+            <h2 id="footer-about" className="eyebrow mb-4 text-fg-subtle">
+              {t('footer.aboutHeading')}
+            </h2>
             <ul className="flex flex-col gap-1.5">
+              {about.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={linkClass}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
               <li>
                 <a href={`mailto:${CONTACT_EMAIL}`} className={`${linkClass} wrap-anywhere`}>
                   {CONTACT_EMAIL}
                 </a>
               </li>
-              <li>
-                <a
-                  href="https://strativu.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={linkClass}
-                >
-                  strativu.com ↗<span className="sr-only"> {t('common.opensInNewTab')}</span>
-                </a>
-              </li>
             </ul>
-          </div>
+          </nav>
         </div>
 
         <div className="flex flex-col gap-2 border-t border-line pt-6 text-sm text-fg-subtle sm:flex-row sm:items-center sm:justify-between">
           <p>{t('footer.copyright', { year })}</p>
-          <p className="font-mono text-xs tracking-wide">{t('footer.tagline')}</p>
+          <p className="flex items-center gap-3">
+            <span className="font-mono text-xs tracking-wide">{t('footer.tagline')}</span>
+            <span aria-hidden="true">·</span>
+            <a
+              href="https://strativu.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-fg-muted hover:text-fg"
+            >
+              {t('footer.byStrativu')} ↗
+              <span className="sr-only"> {t('common.opensInNewTab')}</span>
+            </a>
+          </p>
         </div>
       </Container>
     </footer>

@@ -1,9 +1,8 @@
-import type { BlogList } from '@strativu/shared';
+import type { BlogList, ProgramOverview } from '@strativu/shared';
 import type { MetadataRoute } from 'next';
 import { routing } from '@/i18n/routing';
-import { apiRequest } from '@/lib/api/client';
+import { publicApi } from '@/lib/api/public';
 import { publicEnv } from '@/lib/env';
-import { apiBaseUrl } from '@/lib/server-env';
 
 /** Regenerated at most once an hour. */
 export const revalidate = 3600;
@@ -11,6 +10,7 @@ export const revalidate = 3600;
 const PAGES = [
   '',
   '/events',
+  '/mentorship',
   '/mentors',
   '/members',
   '/leaderboard',
@@ -20,18 +20,20 @@ const PAGES = [
   '/privacy',
   '/terms',
   '/cookies',
+  '/about',
+  '/code-of-conduct',
+  '/contact',
 ];
 
 async function blogSlugs(): Promise<{ slug: string; publishedAt: string | null }[]> {
   const posts: { slug: string; publishedAt: string | null }[] = [];
-  try {
-    for (let page = 1; page <= 20; page += 1) {
-      const list = await apiRequest<BlogList>(`/blog/posts?page=${page}`, {}, apiBaseUrl);
-      posts.push(...list.items.map(({ slug, publishedAt }) => ({ slug, publishedAt })));
-      if (page >= list.totalPages) break;
-    }
-  } catch {
-    // API not reachable (e.g. during a build without it): list the static pages only.
+  // publicApi sends the proxy secret and returns null when the API can't be reached (e.g. during
+  // a build without it); then only the static pages are listed.
+  for (let page = 1; page <= 20; page += 1) {
+    const list = await publicApi<BlogList>(`/blog/posts?page=${page}`, 3600);
+    if (!list) break;
+    posts.push(...list.items.map(({ slug, publishedAt }) => ({ slug, publishedAt })));
+    if (page >= list.totalPages) break;
   }
   return posts;
 }
@@ -47,7 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     PAGES.map((path) => ({
       url: `${site}/${locale}${path}`,
       changeFrequency:
-        path === '' || path === '/blog' || path === '/events'
+        path === '' || path === '/blog' || path === '/events' || path === '/mentorship'
           ? ('daily' as const)
           : ('monthly' as const),
       priority: path === '' ? 1 : path === '/blog' ? 0.8 : 0.5,
@@ -62,5 +64,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     })),
   );
-  return [...pages, ...posts];
+  const program = await publicApi<ProgramOverview>('/mentorship', 3600);
+  const mentors = (program?.mentors ?? []).flatMap((m) =>
+    routing.locales.map((locale) => ({
+      url: `${site}/${locale}/mentorship/${m.handle}`,
+      changeFrequency: 'weekly' as const,
+      priority: 0.6,
+    })),
+  );
+  return [...pages, ...posts, ...mentors];
 }

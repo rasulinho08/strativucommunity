@@ -5,9 +5,17 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { useRouter } from '@/i18n/navigation';
-import { adminDecideMentor } from '@/lib/api';
+import { adminDecideMentor, adminUpdateMentor } from '@/lib/api';
 
-export function MentorDecision({ memberId, status }: { memberId: string; status: MentorStatus }) {
+export function MentorDecision({
+  memberId,
+  status,
+  featured,
+}: {
+  memberId: string;
+  status: MentorStatus;
+  featured: boolean;
+}) {
   const t = useTranslations('admin.mentors');
   const router = useRouter();
   const [busy, setBusy] = useState(false);
@@ -40,6 +48,25 @@ export function MentorDecision({ memberId, status }: { memberId: string; status:
       {status === 'approved' ? (
         <Button size="sm" variant="secondary" disabled={busy} onClick={() => void decide('paused')}>
           {t('pause')}
+        </Button>
+      ) : null}
+      {status === 'approved' ? (
+        <Button
+          size="sm"
+          variant="secondary"
+          aria-pressed={featured}
+          disabled={busy}
+          onClick={async () => {
+            setBusy(true);
+            try {
+              await adminUpdateMentor(memberId, { featured: !featured });
+              router.refresh();
+            } finally {
+              setBusy(false);
+            }
+          }}
+        >
+          {featured ? t('unfeature') : t('feature')}
         </Button>
       ) : null}
     </div>

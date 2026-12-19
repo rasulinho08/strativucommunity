@@ -7,7 +7,10 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { AuthProvider } from '@/components/auth/AuthProvider';
+import { AnnouncementBar } from '@/components/layout/AnnouncementBar';
+import { SeasonalDecor } from '@/components/layout/SeasonalDecor';
 import { SiteFooter } from '@/components/layout/SiteFooter';
+import { getSettings } from '@/lib/settings';
 import { PageViewTracker } from '@/components/layout/PageViewTracker';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { ThemeScript } from '@/components/layout/ThemeScript';
@@ -70,7 +73,10 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: 'common' });
+  const [t, { seasonal }] = await Promise.all([
+    getTranslations({ locale, namespace: 'common' }),
+    getSettings(),
+  ]);
 
   return (
     // The theme class is set before paint by ThemeScript, so React must not complain about it.
@@ -89,11 +95,13 @@ export default async function LocaleLayout({
           <AuthProvider>
             <UtmCapture />
             <PageViewTracker />
+            <AnnouncementBar />
             <SiteHeader />
             <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
               {children}
             </main>
             <SiteFooter />
+            {seasonal.theme === 'new_year' ? <SeasonalDecor snow={seasonal.snow} /> : null}
           </AuthProvider>
         </NextIntlClientProvider>
       </body>

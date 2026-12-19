@@ -106,7 +106,7 @@ export default async function EventPage({ params }: { params: Params }) {
           ) : null}
           <header className="flex flex-col gap-4">
             <p className="eyebrow">
-              {t(`types.${event.type}`)} · {t(`formats.${event.format}`)}
+              {event.typeName[locale]} · {t(`formats.${event.format}`)}
             </p>
             <h1 className="font-display text-title text-balance">{event.title}</h1>
             {event.summary ? <p className="text-lead text-fg-muted">{event.summary}</p> : null}

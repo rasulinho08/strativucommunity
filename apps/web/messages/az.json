@@ -43,7 +43,8 @@
     "events": "Tədbirlər",
     "mentors": "Mentorlar",
     "members": "Üzvlər",
-    "dashboard": "Panel"
+    "dashboard": "Panel",
+    "mentorship": "Mentorluq"
   },
   "languageSwitcher": {
     "label": "Dil",
@@ -59,7 +60,13 @@
     "home": "Ana səhifə",
     "blog": "Bloq",
     "legalHeading": "Hüquqi",
-    "tagline": "Öyrən. Tanış ol. Qur."
+    "tagline": "Öyrən. Tanış ol. Qur.",
+    "aboutUs": "Haqqımızda",
+    "conduct": "Davranış qaydaları",
+    "contact": "Əlaqə",
+    "becomeMentor": "Mentor olun",
+    "aboutHeading": "Strativu",
+    "byStrativu": "Strativu tərəfindən"
   },
   "options": {
     "segments": {
@@ -484,7 +491,10 @@
       "audit": "Audit jurnalı",
       "events": "Tədbirlər",
       "mentors": "Mentorlar",
-      "feedback": "Rəylər"
+      "feedback": "Rəylər",
+      "eventTypes": "Tədbir növləri",
+      "mentorship": "Mentorluq proqramı",
+      "settings": "Sayt"
     },
     "overview": {
       "title": "Salam, {name}",
@@ -846,7 +856,11 @@
       "approve": "Təsdiqlə",
       "reject": "Rədd et",
       "pause": "Dayandır",
-      "meta": "{sessions} görüş tamamlanıb · ayda {capacity} · reytinq {rating}"
+      "meta": "{sessions} görüş tamamlanıb · ayda {capacity} · reytinq {rating}",
+      "feature": "Seçilmişə əlavə et",
+      "unfeature": "Seçilmişdən çıxar",
+      "noCalendly": "Calendly linki hələ yoxdur",
+      "programPage": "Proqram səhifəsi"
     },
     "feedback": {
       "title": "Rəylər",
@@ -885,6 +899,121 @@
       "pendingPosts": "Yoxlanılacaq yazılar",
       "pendingPostsHint": "Üzvlərin göndərdiyi",
       "topEvents": "Ən çox edilən hərəkətlər (30 gün)"
+    },
+    "settings": {
+      "title": "Sayt ayarları",
+      "lead": "Mentorluq proqramının qaydaları, elan zolağı və mövsümi tema. Dəyişikliklər bir dəqiqə ərzində saytda görünür.",
+      "saved": "Saxlanıldı.",
+      "invalid": "Sahələri yoxlayın.",
+      "saving": "Saxlanılır…",
+      "save": "Saxla",
+      "mentorship": {
+        "title": "Mentorluq proqramı",
+        "lead": "İştirakçıların proqram səhifəsində gördükləri və görüş təyinatının açıq olub-olmadığı.",
+        "status": "Görüş təyinatı",
+        "statuses": {
+          "open": "Açıq",
+          "paused": "Dayandırılıb",
+          "closed": "Bağlı"
+        },
+        "pricing": "Qiymət",
+        "free": "Ödənişsiz",
+        "paid": "Ödənişli",
+        "sessionMinutes": "Standart görüş müddəti (dəq)",
+        "participantLimit": "Hər iştirakçıya ayda görüş",
+        "participantLimitHint": "Boş = limitsiz. Qayda kimi göstərilir; real vaxtları Calendly idarə edir.",
+        "cancellationHours": "Ən azı neçə saat əvvəl ləğv",
+        "frequencyAz": "Tezlik (Azərbaycanca)",
+        "frequencyEn": "Tezlik (İngiliscə)",
+        "frequencyHint": "Məs.: \"Ayda iki dəfə, həftəiçi axşamlar\". Boş qalsa, standart mətn göstərilir.",
+        "priceNoteAz": "Qiymət qeydi (Azərbaycanca)",
+        "priceNoteEn": "Qiymət qeydi (İngiliscə)",
+        "introAz": "Giriş mətni (Azərbaycanca)",
+        "introEn": "Giriş mətni (İngiliscə)",
+        "introHint": "Səhifə başlığının altında görünür. Boş qalsa, standart mətn göstərilir.",
+        "pilot": "\"Pilot\" nişanını göstər",
+        "feedbackEnabled": "Görüş rəylərini qəbul et"
+      },
+      "announcement": {
+        "title": "Elan zolağı",
+        "lead": "Hər səhifədə header-in üstündə nazik zolaq, məs.: mentorluq proqramının başlaması və ya qarşıdakı tədbir üçün.",
+        "enabled": "Elanı göstər",
+        "textAz": "Mətn (Azərbaycanca)",
+        "textEn": "Mətn (İngiliscə)",
+        "linkLabelAz": "Link mətni (Azərbaycanca)",
+        "linkLabelEn": "Link mətni (İngiliscə)",
+        "href": "Link",
+        "hrefHint": "/mentorship kimi sayt yolu və ya tam https:// ünvan."
+      },
+      "seasonal": {
+        "title": "Mövsümi tema",
+        "lead": "Böyük ekranlarda bayram bəzəyi. Ziyarətçilər onu gizlədə bilər, animasiyanı söndürənlər üçün hərəkətsiz qalır.",
+        "theme": "Tema",
+        "themes": {
+          "none": "Yoxdur",
+          "new_year": "Yeni il (küknar və qar)"
+        },
+        "snow": "Yağan qar"
+      }
+    },
+    "eventTypes": {
+      "title": "Tədbir növləri",
+      "lead": "Tədbir yaradarkən seçilə bilən növlər. Adlar tədbir kartlarında hər iki dildə görünür.",
+      "slugTaken": "Bu slug artıq istifadə olunur.",
+      "inUse": "Bu növdə tədbirlər var. Silmək əvəzinə gizlədin.",
+      "invalid": "Sahələri yoxlayın: adlar ən azı 2 simvol olmalı, slug kiçik hərf, rəqəm və defisdən ibarət olmalıdır.",
+      "created": "Tədbir növü əlavə olundu.",
+      "nameAz": "Ad (Azərbaycanca)",
+      "nameEn": "Ad (İngiliscə)",
+      "slug": "Slug",
+      "slugHint": "İstəyə görə, addan yaradılır.",
+      "adding": "Əlavə olunur…",
+      "add": "Növ əlavə et",
+      "events": "Tədbirlər",
+      "status": "Status",
+      "actions": "Əməliyyatlar",
+      "active": "Aktiv",
+      "inactive": "Gizli",
+      "deactivate": "Gizlət",
+      "activate": "Göstər",
+      "delete": "Sil",
+      "deleteConfirm": "\"{name}\" növü silinsin?",
+      "note": "Adı redaktə etmək üçün üzərinə klikləyin; sahədən çıxanda saxlanılır. Gizli növlər yeni tədbirlər üçün seçilmir, mövcud tədbirlərdə isə qalır."
+    },
+    "mentorship": {
+      "title": "Mentorluq proqramı",
+      "lead": "Mentorların Calendly-si ilə təyin olunan görüşlər, insanların haradan gəldiyi və görüş rəyləri.",
+      "manageMentors": "Mentorlar və müraciətlər",
+      "programSettings": "Proqram ayarları",
+      "viewPage": "Səhifəyə bax",
+      "kpi": {
+        "bookings30": "Görüşlər (30 gün)",
+        "total": "Cəmi {count}",
+        "feedback": "Alınan rəylər",
+        "rating": "Orta qiymət",
+        "recommend": "Tövsiyə edər",
+        "mentors": "Aktiv mentorlar"
+      },
+      "byMentor": "Mentorlara görə",
+      "mentorRow": "{bookings} görüş · qiymət {rating}",
+      "noMentors": "Hələ təsdiqlənmiş mentor yoxdur.",
+      "bySource": "Görüşlər haradan gəlib",
+      "noBookings": "Hələ görüş yoxdur.",
+      "tabsLabel": "Göstər",
+      "bookings": "Görüşlər",
+      "feedback": "Rəylər",
+      "clearFilter": "Yalnız @{handle} — hamısını göstər",
+      "col": {
+        "when": "Təyin olunub",
+        "mentor": "Mentor",
+        "participant": "İştirakçı",
+        "topic": "Mövzu",
+        "source": "Mənbə"
+      },
+      "guest": "Qonaq",
+      "recommends": "Tövsiyə edər",
+      "notRecommends": "Tövsiyə etməz",
+      "noFeedback": "Hələ rəy yoxdur."
     }
   },
   "channels": {
@@ -1392,7 +1521,22 @@
       "invalid": "Sahələri yoxlayın: ən azı bir ixtisas sahəsi, təsvir, format və dil əlavə edin.",
       "sending": "Göndərilir…",
       "save": "Mentor profilini saxla",
-      "submit": "Müraciəti göndər"
+      "submit": "Müraciəti göndər",
+      "calendly": "Calendly linki",
+      "calendlyHint": "Açıq təyinat linkiniz, məs.: https://calendly.com/adiniz/30min. Calendly-də Google Calendar-ı qoşun, məkan kimi Google Meet seçin və \"Mövzu\" adlı sual əlavə edin — onu biz doldururuq. Sonra da əlavə edə bilərsiniz.",
+      "sessionMinutes": "Görüşün müddəti (dəqiqə)",
+      "bio": "Hekayəniz",
+      "bioHint": "Mentor səhifəniz üçün: keçmişiniz, nə qurmusunuz, necə mentorluq edirsiniz. Markdown dəstəklənir.",
+      "achievements": "Nailiyyətlər",
+      "achievementsHint": "Hər sətirdə bir, məs.: \"12 nəfərlik mühəndis komandasına rəhbərlik etmişəm\"",
+      "offerings": "Görüş növləri",
+      "offeringsHint": "İstəyə görə: insanların sizdən nə üçün vaxt ala biləcəyi, məs.: CV baxışı, karyera söhbəti, müsahibə məşqi.",
+      "offeringTitle": "Başlıq",
+      "offeringMinutes": "Dəqiqə",
+      "offeringDescription": "Qısa təsvir",
+      "removeOffering": "Sil",
+      "addOffering": "Görüş növü əlavə et",
+      "publicNote": "Təsdiqdən sonra mentor səhifəniz (ad, vəzifə, təcrübə və mövzular) açıq olur ki, insanlar sizi sosial şəbəkələrdən tapa bilsin."
     },
     "request": {
       "notAccepting": "Bu mentor hazırda yeni sorğu qəbul etmir.",
@@ -1625,5 +1769,327 @@
     "newTab": "(yeni pəncərədə açılır)",
     "copy": "Keçidi kopyala",
     "copied": "Keçid kopyalandı"
+  },
+  "seasonal": {
+    "hide": "Bəzəkləri gizlət"
+  },
+  "mentorship": {
+    "eyebrow": "Strativu Mentorship Program",
+    "title": "Bir söhbət istiqamətinizi dəyişə bilər",
+    "intro": "Təcrübəsi sualınıza uyğun mentoru seçin, sizə rahat olan vaxtı təyin edin və təkbətək danışın. Pilot mərhələ ödənişsizdir.",
+    "pilot": "Pilot",
+    "ctaFind": "Mentor seçin",
+    "ctaMentor": "Mentor olun",
+    "stats": {
+      "mentors": "Mentorlar",
+      "sessions": "Təyin olunmuş görüşlər",
+      "rating": "Orta qiymət"
+    },
+    "pausedNotice": "Yeni görüş təyinatı qısa müddətə dayandırılıb. Mentor səhifələri açıqdır, təyinat tezliklə bərpa olunacaq.",
+    "closedNotice": "Proqram hazırda görüş qəbul etmir. Növbəti mərhələdən xəbər tutmaq üçün bülletenə abunə olun.",
+    "how": {
+      "eyebrow": "Necə işləyir",
+      "title": "Elandan real söhbətə bir neçə dəqiqədə",
+      "announce": {
+        "title": "Elanı görürsünüz",
+        "body": "Mentorluq elanlarını LinkedIn, Instagram və X-də paylaşırıq."
+      },
+      "open": {
+        "title": "Mentorun səhifəsinə keçirsiniz",
+        "body": "Link sizi birbaşa buradakı səhifəsinə aparır."
+      },
+      "learn": {
+        "title": "Mentorla tanış olursunuz",
+        "body": "Təcrübəsini və mentorluq etdiyi istiqamətləri oxuyursunuz."
+      },
+      "book": {
+        "title": "Vaxt seçirsiniz",
+        "body": "Nə haqda danışmaq istədiyinizi yazır, Calendly-də uyğun vaxtı seçirsiniz."
+      },
+      "invite": {
+        "title": "Dəvət gəlir",
+        "body": "Təsdiq e-poçtu, təqvim dəvəti və Google Meet linki avtomatik göndərilir."
+      },
+      "feedback": {
+        "title": "Rəy bildirirsiniz",
+        "body": "Görüşdən sonra qısa rəy forması mentorlara və bizə inkişaf etməyə kömək edir."
+      }
+    },
+    "mentorsEyebrow": "Mentorlar",
+    "mentorsTitle": "Sualınıza uyğun mentoru seçin",
+    "mentorsLead": "Hər mentoru komandamız yoxlayır. Yeni mentorlar qoşulduqca sahələr artacaq.",
+    "emptyTitle": "İlk mentorlar qoşulur",
+    "emptyBody": "Mentor səhifələri təsdiqləndikdən sonra burada görünəcək. Bölüşəcək təcrübəniz var? Beş dəqiqəyə müraciət edin.",
+    "format": {
+      "eyebrow": "Format",
+      "title": "Qısa, fokuslu, təkbətək",
+      "duration": "Görüşün müddəti",
+      "frequency": "Tezlik",
+      "frequencyDefault": "Mentorlar boş vaxtlarını Calendly-də paylaşır",
+      "limit": "Hər iştirakçı üçün",
+      "noLimit": "Aylıq limit yoxdur",
+      "limitValue": "Ayda {count} görüş",
+      "price": "Qiymət",
+      "free": "Ödənişsiz",
+      "paid": "Ödənişli",
+      "freeNote": "Pilot mərhələ boyunca ödənişsizdir.",
+      "paidNote": "Qiymət təyinat zamanı göstərilir.",
+      "where": "Harada",
+      "whereValue": "Onlayn, Google Meet",
+      "cancellation": "Ləğv etmək",
+      "cancellationValue": "Ən azı {hours} saat əvvəl"
+    },
+    "rules": {
+      "eyebrow": "İştirakçılar üçün",
+      "title": "Görüşdən maksimum fayda almaq üçün",
+      "prepare": {
+        "title": "Hazırlıqlı gəlin.",
+        "body": "Vaxt seçərkən sualınızı aydın yazın, kömək edəcəksə CV və ya link paylaşın."
+      },
+      "onTime": {
+        "title": "Vaxtında qoşulun.",
+        "body": "Görüşlər qısadır, hər dəqiqə dəyərlidir."
+      },
+      "cancel": {
+        "title": "Gələ bilmirsiniz?",
+        "body": "Calendly e-poçtundan ən azı {hours} saat əvvəl ləğv edin və ya vaxtı dəyişin ki, yeri başqası tuta bilsin."
+      },
+      "focus": {
+        "title": "Bir görüş, bir mövzu.",
+        "body": "Mentorlar öz sahələrində kömək edir və sahədən kənar suallardan imtina edə bilər."
+      },
+      "respect": {
+        "title": "Mentorun vaxtına hörmət edin.",
+        "body": "Mentorlar könüllüdür. Davranış qaydalarımız hər görüşə şamil olunur."
+      }
+    },
+    "faq": {
+      "title": "Suallar",
+      "cost": {
+        "q": "Ödənişlidirmi?",
+        "a": "Xeyr. Pilot mərhələ iştirakçılar üçün ödənişsizdir. Bu dəyişsə, vaxt seçməzdən əvvəl bu səhifədə aydın yazılacaq."
+      },
+      "who": {
+        "q": "Kim vaxt seçə bilər?",
+        "a": "Hər kəs: tələbələr, karyerasını dəyişənlər və işləyən mütəxəssislər. Hesab lazım deyil, amma üzvlər tarixçəni panelində görür."
+      },
+      "howMany": {
+        "q": "Görüş nə qədər çəkir?",
+        "a": "Adətən {minutes} dəqiqə, Google Meet-də onlayn. Hər mentor dəqiq müddəti göstərir."
+      },
+      "language": {
+        "q": "Hansı dildə?",
+        "a": "Azərbaycan və ya ingilis dilində. Hər mentor danışdığı dilləri göstərir."
+      },
+      "afterwards": {
+        "q": "Görüşdən sonra nə olur?",
+        "a": "Qısa rəy forması alırsınız. Rəyiniz mentorların inkişafına və bizim düzgün insanları dəvət etməyimizə kömək edir."
+      },
+      "becomeMentor": {
+        "q": "Necə mentor ola bilərəm?",
+        "a": "Təcrübənizi və Calendly linkinizi yazaraq müraciət edin. Komandamız baxır və təsdiqdən sonra səhifənizi dərc edir."
+      }
+    },
+    "becomeTitle": "Kiminsə növbəti addımını atmasına kömək edin",
+    "becomeBody": "Tələbələrə və juniorlara ayda bir saat ayırın. Mövzuları və boş vaxtınızı siz seçirsiniz, qalanını biz həll edirik.",
+    "shareTitle": "Strativu Mentorship Program: mentorla ödənişsiz görüş təyin edin",
+    "metaTitle": "Strativu Mentorship Program",
+    "metaDescription": "Təcrübəli mühəndislər, kibertəhlükəsizlik mütəxəssisləri, məhsul adamları və təsisçilərlə ödənişsiz təkbətək görüşlər. Mentor seçin və Calendly-də vaxt təyin edin.",
+    "featured": "Seçilmiş mentor",
+    "expertise": "Sahələr",
+    "years": "{count} il təcrübə",
+    "minutes": "{count} dəq",
+    "pickTimeShort": "Vaxt seç",
+    "experienceLabel": "Təcrübə",
+    "formatsValue": {
+      "online": "Onlayn",
+      "offline": "Əyani"
+    },
+    "ogSubtitle": "Təcrübəli mentorlarla ödənişsiz təkbətək görüşlər. Seçin və bir dəqiqəyə vaxt təyin edin.",
+    "ogBadge": "Ödənişsiz pilot",
+    "ogMentorBadge": "{minutes} dəqiqəlik görüş",
+    "booking": {
+      "topicLabel": "Nə haqda danışmaq istəyirsiniz?",
+      "topicHint": "Bir-iki cümlə: hazırda haradasınız və görüşdən nə ilə çıxmaq istəyirsiniz.",
+      "pickTime": "Vaxt seçin",
+      "afterBooking": "Vaxt seçdikdən sonra Calendly sizə təsdiq e-poçtu, təqvim dəvəti və Google Meet linki göndərir.",
+      "topicTooShort": "Mentorun hazırlaşa bilməsi üçün ən azı 10 simvol yazın.",
+      "changeTopic": "Dəyiş",
+      "frameTitle": "{name} ilə görüş təyin edin",
+      "fallback": "Təqvim yüklənmir?",
+      "openCalendly": "Calendly-də açın",
+      "doneTitle": "Görüşünüz təyin olundu",
+      "doneBody": "Təqvim dəvəti və Google Meet linki üçün e-poçtunuzu yoxlayın. {name} mövzunuzu görəcək."
+    },
+    "page": {
+      "metaTitle": "{name} ilə görüş təyin edin",
+      "back": "Mentorluq proqramı",
+      "languages": "Dillər",
+      "formats": "Format",
+      "achievements": "Nailiyyətlər",
+      "about": "Haqqında",
+      "offerings": "Nə üçün vaxt təyin edə bilərsiniz",
+      "shareTitle": "Strativu Community-də {name} ilə mentorluq görüşü təyin edin",
+      "bookTitle": "Görüş təyin edin",
+      "bookLeadFree": "Ödənişsiz, {minutes} dəqiqə, onlayn.",
+      "bookLead": "{minutes} dəqiqə, onlayn.",
+      "noCalendly": "Bu mentor hələ təqvimini qoşmayıb. Əvəzində sorğu göndərin, sizə e-poçtla cavab verəcək.",
+      "hadSession": "Artıq görüşmüsünüz?",
+      "leaveFeedback": "Rəy bildirin"
+    },
+    "feedback": {
+      "title": "Görüş haqqında rəy",
+      "eyebrow": "Rəy",
+      "heading": "{name} ilə görüşünüz necə keçdi?",
+      "lead": "Bir dəqiqə çəkir. Mentorlar şərhləri əlaqə məlumatlarınız olmadan görür, biz isə proqramı təkmilləşdirmək üçün istifadə edirik.",
+      "closed": "Rəy qəbulu hazırda bağlıdır.",
+      "thanks": "Təşəkkür edirik!",
+      "thanksBody": "Rəyiniz çatdırıldı. Bu, {name} və növbəti iştirakçılar üçün faydalıdır.",
+      "ratingRequired": "Qiymət seçin.",
+      "invalid": "Sahələri yoxlayın: e-poçt ünvanı düzgün görünmür.",
+      "ratingQuestion": "{name} ilə görüş nə qədər faydalı oldu?",
+      "ratingScale": "1 = faydalı deyil, 5 = çox faydalı",
+      "recommendQuestion": "Bu mentoru dostunuza tövsiyə edərdinizmi?",
+      "yes": "Bəli",
+      "no": "Xeyr",
+      "comment": "Nə kömək etdi, nə daha yaxşı ola bilərdi?",
+      "commentHint": "İstəyə görə",
+      "name": "Adınız (istəyə görə)",
+      "email": "E-poçt (istəyə görə)",
+      "emailHint": "Yalnız sizinlə əlaqə saxlamağımızı istəyirsinizsə.",
+      "sending": "Göndərilir…",
+      "submit": "Rəyi göndər"
+    }
+  },
+  "about": {
+    "eyebrow": "Haqqımızda",
+    "title": "Azərbaycanda quranların evi",
+    "lead": "Strativu Community tələbələri, developerləri, kibertəhlükəsizlik mütəxəssislərini, məhsul adamlarını, təsisçiləri və mentorları birlikdə öyrənmək, tanış olmaq və qurmaq üçün bir araya gətirir.",
+    "pathTitle": "İcma necə böyüyür",
+    "path": {
+      "knowledge": {
+        "title": "Bilik",
+        "body": "İşi görən insanların çıxışları, workshopları və yazıları."
+      },
+      "connection": {
+        "title": "Əlaqə",
+        "body": "Sahənizdəki insanlarla və sizdən bir neçə addım irəlidə olanlarla tanış olun."
+      },
+      "trust": {
+        "title": "Etimad",
+        "body": "Mentorluq, rəy və ortaq davranış qaydaları."
+      },
+      "ecosystem": {
+        "title": "Ekosistem",
+        "body": "Bu əlaqələrdən doğan layihələr, işlər və şirkətlər."
+      }
+    },
+    "offerTitle": "Nə edirik",
+    "offer": {
+      "events": {
+        "title": "Tədbirlər",
+        "body": "Bakıda və onlayn görüşlər, workshoplar və vebinarlar."
+      },
+      "mentorship": {
+        "title": "Mentorluq proqramı",
+        "body": "Təcrübəli mentorlarla ödənişsiz təkbətək görüşlər."
+      },
+      "blog": {
+        "title": "Bloq",
+        "body": "Üzvlərdən dərsliklər, qeydlər və hekayələr."
+      },
+      "people": {
+        "title": "İnsanlar",
+        "body": "Üzv profilləri və əməkdaş tapmaq üçün kataloq."
+      }
+    },
+    "valuesTitle": "Bizim üçün vacib olanlar",
+    "values": {
+      "open": {
+        "title": "Açıq",
+        "body": "Qoşulmaq pulsuzdur, yeni başlayanlara qapımız açıqdır."
+      },
+      "practical": {
+        "title": "Praktik",
+        "body": "Nəzəriyyədən çox real təcrübə."
+      },
+      "generous": {
+        "title": "Səxavətli",
+        "body": "Bildiyimizi bölüşür, başqalarının əməyini qeyd edirik."
+      },
+      "local": {
+        "title": "Yerli",
+        "body": "Azərbaycan üçün qurulub, dünyaya bağlıdır."
+      }
+    },
+    "byEyebrow": "Strativu tərəfindən",
+    "byTitle": "AI-native venture studiya olan Strativu idarə edir",
+    "byBody": "Strativu süni intellekt əsasında məhsul və şirkətlər qurur. İcma bizim cəmiyyətə töhfəmiz və gələcəkdə birlikdə quracağımız insanlarla tanış olmaq yoludur.",
+    "join": "İcmaya qoşulun"
+  },
+  "conduct": {
+    "eyebrow": "Davranış qaydaları",
+    "title": "Bir-birimizə necə yanaşırıq",
+    "lead": "Bu qaydalar Strativu Community-nin bütün tədbirlərinə, mentorluq görüşlərinə, onlayn kanallarına və bu sayta şamil olunur.",
+    "expectTitle": "Hər kəsdən gözləyirik ki",
+    "expect": {
+      "respect": "Hörmətli və xoş münasibətli olsun, xüsusən fikir ayrılığında.",
+      "inclusive": "Yeni başlayanları və hər kəsi, mənşəyindən asılı olmayaraq, xoş qarşılasın.",
+      "constructive": "Konkret və faydalı rəy bildirsin.",
+      "credit": "Başqalarının işini və ideyalarını qeyd etsin.",
+      "privacy": "Məxfiliyə hörmət etsin: kiminsə məlumatını və ya şəklini paylaşmazdan əvvəl icazə alsın."
+    },
+    "notTitle": "Qəbul etmirik",
+    "not": {
+      "harassment": "Əyani və ya onlayn təqib, hədə-qorxu və ya şəxsi hücumları.",
+      "discrimination": "Kiminsə cinsi, etnik mənsubiyyəti, dini, əlilliyi və ya yaşı ilə bağlı ayrı-seçkilik və ya zarafatları.",
+      "spam": "Spam, icazəsiz satış və ya işə dəvəti.",
+      "unsolicited": "Kimsə \"yox\" dedikdən sonra istənməyən əlaqəni.",
+      "recording": "Çəkilməmək istəyən insanların video və ya foto çəkilişini."
+    },
+    "reportTitle": "Problem barədə məlumat vermək",
+    "reportBody": "Nəsə sizi narahat edirsə, yerindəcə təşkilatçıya deyin və ya bizə yazın. Müraciətlərə məxfi yanaşırıq.",
+    "reportSubject": "Davranış qaydaları ilə bağlı müraciət",
+    "consequences": "Baş verənə görə xəbərdarlıq edə, şəxsi tədbirdən və ya proqramdan çıxara, ya da hesabını bağlaya bilərik."
+  },
+  "contact": {
+    "eyebrow": "Əlaqə",
+    "title": "Gəlin birlikdə işləyək",
+    "lead": "Nə barədə yazdığınızı seçin, e-poçtunuz uyğun mövzu ilə açılacaq. Bir neçə iş günü ərzində cavab veririk.",
+    "write": "Bizə yazın",
+    "topics": {
+      "speak": {
+        "title": "Tədbirdə çıxış etmək",
+        "body": "Çıxış, demo və ya workshop ideyanızı bölüşün.",
+        "subject": "Strativu Community-də çıxış"
+      },
+      "host": {
+        "title": "Tədbirə ev sahibliyi",
+        "body": "Bakıda məkan təklif edin və ya görüşü birgə təşkil edək.",
+        "subject": "Strativu Community tədbirinə ev sahibliyi"
+      },
+      "partner": {
+        "title": "Tərəfdaşlıq",
+        "body": "Universitetlər, şirkətlər və icmalar.",
+        "subject": "Strativu Community ilə tərəfdaşlıq"
+      },
+      "mentor": {
+        "title": "Mentorluq",
+        "body": "Mentorluq proqramı ilə bağlı suallar.",
+        "subject": "Strativu Mentorship Program"
+      },
+      "press": {
+        "title": "Mətbuat",
+        "body": "Müsahibə və media sorğuları.",
+        "subject": "Mətbuat sorğusu"
+      },
+      "other": {
+        "title": "Başqa mövzu",
+        "body": "İdeyalar, rəy və ya e-poçt ünvanınızın dəyişdirilməsi.",
+        "subject": "Strativu Community"
+      }
+    },
+    "channelsTitle": "İcmanı izləyin",
+    "email": "Və ya birbaşa {email} ünvanına yazın."
   }
 }

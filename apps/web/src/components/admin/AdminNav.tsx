@@ -12,11 +12,14 @@ const ITEMS = [
   { href: '/admin/activity', key: 'activity' },
   { href: '/admin/sessions', key: 'sessions' },
   { href: '/admin/events', key: 'events' },
+  { href: '/admin/event-types', key: 'eventTypes' },
+  { href: '/admin/mentorship', key: 'mentorship' },
   { href: '/admin/mentors', key: 'mentors' },
   { href: '/admin/feedback', key: 'feedback' },
   { href: '/admin/newsletter', key: 'newsletter' },
   { href: '/admin/blog', key: 'blog' },
   { href: '/admin/audit', key: 'audit' },
+  { href: '/admin/settings', key: 'settings' },
 ] as const;
 
 /** Admin sections: a vertical list on desktop, a scrollable pill row on phones. */

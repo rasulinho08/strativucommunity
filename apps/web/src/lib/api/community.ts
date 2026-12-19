@@ -1,5 +1,12 @@
 import type {
   AdminEvent,
+  BookingInput,
+  EventCategory,
+  EventCategoryInput,
+  EventCategoryUpdate,
+  SessionFeedbackInput,
+  SettingKey,
+  SiteSettings,
   EventDetail,
   EventInput,
   EventRegistrationItem,
@@ -92,3 +99,41 @@ export const adminDecideMentor = (memberId: string, status: 'approved' | 'reject
     method: 'PATCH',
     body: { status },
   });
+
+// --- mentorship programme ---------------------------------------------------------------
+
+export const recordBooking = (body: BookingInput) =>
+  apiRequest<{ ok: true }, BookingInput>('/mentorship/bookings', { method: 'POST', body });
+
+export const sendSessionFeedback = (body: SessionFeedbackInput) =>
+  apiRequest<{ ok: true }, SessionFeedbackInput>('/mentorship/feedback', { method: 'POST', body });
+
+export const adminSaveSettings = <K extends SettingKey>(key: K, body: SiteSettings[K]) =>
+  apiRequest<SiteSettings[K], SiteSettings[K]>(`/admin/settings/${key}`, { method: 'PUT', body });
+
+export const adminCreateCategory = (body: EventCategoryInput) =>
+  apiRequest<EventCategory, EventCategoryInput>('/admin/event-categories', {
+    method: 'POST',
+    body,
+  });
+
+export const adminUpdateCategory = (id: string, body: EventCategoryUpdate) =>
+  apiRequest<EventCategory, EventCategoryUpdate>(`/admin/event-categories/${id}`, {
+    method: 'PATCH',
+    body,
+  });
+
+export const adminDeleteCategory = (id: string) =>
+  apiRequest<void>(`/admin/event-categories/${id}`, { method: 'DELETE' });
+
+export const adminUpdateMentor = (
+  memberId: string,
+  body: { featured?: boolean; sortOrder?: number },
+) =>
+  apiRequest<MentorProfile, { featured?: boolean; sortOrder?: number }>(
+    `/admin/mentors/${memberId}`,
+    {
+      method: 'PATCH',
+      body,
+    },
+  );

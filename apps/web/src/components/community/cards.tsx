@@ -3,7 +3,7 @@ import type {
   MemberCard as MemberCardData,
   MentorCard as MentorCardData,
 } from '@strativu/shared';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { Avatar } from '@/components/ui/Avatar';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
@@ -32,6 +32,7 @@ function DateBlock({ iso }: { iso: string }) {
 export function EventCard({ event }: { event: EventSummary }) {
   const t = useTranslations('events');
   const format = useFormatter();
+  const locale = useLocale() as 'az' | 'en';
   const full = event.capacity !== null && event.registered >= event.capacity;
   const seatsLeft = event.capacity !== null ? Math.max(0, event.capacity - event.registered) : null;
   return (
@@ -50,7 +51,7 @@ export function EventCard({ event }: { event: EventSummary }) {
         <DateBlock iso={event.startsAt} />
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <p className="eyebrow">
-            {t(`types.${event.type}`)} · {t(`formats.${event.format}`)}
+            {event.typeName[locale]} · {t(`formats.${event.format}`)}
           </p>
           <h3 className="text-lg leading-snug font-semibold text-balance">
             <Link href={`/events/${event.slug}`} className={stretched}>
