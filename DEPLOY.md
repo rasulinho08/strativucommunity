@@ -32,6 +32,18 @@ docker compose --env-file .env.prod -f docker-compose.prod.yml exec -T postgres 
   pg_dump -U strativu strativu_community | gzip > backup-$(date +%F).sql.gz
 ```
 
+## Website on Vercel, API on Render
+
+`render.yaml` is a Render Blueprint: a Docker web service for the API (`apps/api/Dockerfile`,
+migrations run on start with `RUN_MIGRATIONS=true`) and a PostgreSQL database.
+
+- Render's free plan blocks SMTP ports 465/587, so use `MAIL_PROVIDER=resend` (or `brevo`) with
+  `MAIL_API_KEY`, and verify strativu.com in that provider (DNS records in Cloudflare).
+- Free web services sleep after inactivity; the first request then takes up to ~1 minute (the
+  web proxy waits up to 58 s). Free Render PostgreSQL databases expire after a limited time:
+  move to a paid instance before relying on it.
+- In Vercel set `API_INTERNAL_URL=https://<service>.onrender.com` and the same `PROXY_SECRET`.
+
 ## Website on Vercel, API on our server
 
 This is the current setup: community.strativu.com is served by Vercel, the API and PostgreSQL run

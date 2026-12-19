@@ -49,7 +49,14 @@ export const envSchema = z
     /** Public URL of the website, used in links inside emails. */
     PUBLIC_SITE_URL: z.url().default('http://localhost:3000'),
 
-    // ── Email (newsletter). Leave SMTP_HOST empty to disable sending. ──
+    // ── Email (newsletter) ──
+    /**
+     * How mail is sent. "smtp" (e.g. Zoho), or an HTTPS API: "resend" / "brevo". Use an API on
+     * hosts that block SMTP ports (Render's free plan blocks 465/587). "none" disables sending.
+     */
+    MAIL_PROVIDER: z.enum(['none', 'smtp', 'resend', 'brevo']).optional(),
+    /** API key for MAIL_PROVIDER=resend or brevo. */
+    MAIL_API_KEY: z.string().default(''),
     SMTP_HOST: z.string().default(''),
     SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(465),
     /** true = TLS from the start (port 465); false = STARTTLS (port 587). */
@@ -89,6 +96,13 @@ export const envSchema = z
         code: 'custom',
         path: ['APP_SECRET'],
         message: 'Set APP_SECRET in production (openssl rand -hex 32).',
+      });
+    }
+    if ((env.MAIL_PROVIDER === 'resend' || env.MAIL_PROVIDER === 'brevo') && !env.MAIL_API_KEY) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['MAIL_API_KEY'],
+        message: `MAIL_PROVIDER=${env.MAIL_PROVIDER} needs MAIL_API_KEY.`,
       });
     }
     if (env.SMTP_HOST && (!env.SMTP_USER || !env.SMTP_PASSWORD)) {

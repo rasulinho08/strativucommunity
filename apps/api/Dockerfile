@@ -46,4 +46,6 @@ WORKDIR /app/apps/api
 EXPOSE 4000
 HEALTHCHECK --interval=15s --timeout=5s --start-period=20s --retries=5 \
   CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||4000)+'/api/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
-CMD ["node", "dist/main.js"]
+# RUN_MIGRATIONS=true applies pending migrations before starting (for hosts without a separate
+# release step, e.g. Render's free plan). docker-compose.prod.yml runs them in its own service.
+CMD ["sh", "-c", "if [ \"$RUN_MIGRATIONS\" = \"true\" ]; then pnpm db:deploy; fi && exec node dist/main.js"]

@@ -9,6 +9,8 @@ import { apiBaseUrl } from '@/lib/server-env';
  * analytics see the visitor, not this server.
  */
 export const dynamic = 'force-dynamic';
+/** A sleeping free-plan API (Render) can take ~50 s to wake up. */
+export const maxDuration = 60;
 
 const FORWARD_REQUEST_HEADERS = [
   'accept',
@@ -63,7 +65,7 @@ async function proxy(request: NextRequest, path: string[]): Promise<Response> {
       body,
       redirect: 'manual',
       cache: 'no-store',
-      signal: AbortSignal.timeout(30_000),
+      signal: AbortSignal.timeout(58_000),
     });
   } catch {
     return Response.json(
