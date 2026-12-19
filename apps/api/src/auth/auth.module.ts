@@ -1,7 +1,7 @@
 import { Global, Module } from '@nestjs/common';
 import { MembersModule } from '#/members/members.module.js';
 import { AuthController } from './auth.controller.js';
-import { AuthGuard } from './auth.guard.js';
+import { AuthGuard, OptionalAuthGuard } from './auth.guard.js';
 import { AuthService } from './auth.service.js';
 import { PasswordService } from './password.service.js';
 import { SessionsService } from './sessions.service.js';
@@ -11,7 +11,7 @@ import { SessionsService } from './sessions.service.js';
 @Module({
   imports: [MembersModule],
   controllers: [AuthController],
-  providers: [AuthService, PasswordService, SessionsService, AuthGuard],
-  exports: [PasswordService, SessionsService, AuthGuard],
+  providers: [AuthService, PasswordService, SessionsService, AuthGuard, OptionalAuthGuard],
+  exports: [PasswordService, SessionsService, AuthGuard, OptionalAuthGuard],
 })
 export class AuthModule {}

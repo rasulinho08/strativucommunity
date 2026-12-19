@@ -7,6 +7,8 @@ import { AppConfigService } from '#/config/app-config.service.js';
 import type { Member } from '#/generated/prisma/client.js';
 import { MembersService } from '#/members/members.service.js';
 import { PrismaService } from '#/prisma/prisma.service.js';
+import { PointsService } from '#/gamification/points.service.js';
+import { freeHandle, handleFromName } from '#/profiles/handle.js';
 import { PasswordService } from './password.service.js';
 import { SessionsService } from './sessions.service.js';
 
@@ -25,16 +27,19 @@ export class AuthService {
     private readonly prisma: PrismaService,
     private readonly config: AppConfigService,
     private readonly activity: ActivityService,
+    private readonly points: PointsService,
   ) {}
 
   /** Register a member with credentials and sign them in. */
   async signup(input: SignupDto, client?: ClientContext): Promise<AuthResult> {
     const { password, ...memberInput } = input;
-    const member = await this.members.create({
+    const created = await this.members.create({
       ...memberInput,
       passwordHash: await this.passwords.hash(password),
       role: this.roleFor(memberInput.email),
     });
+    const member = await this.assignHandle(created);
+    await this.points.award(member.id, 'signup');
     const session = await this.sessions.create(member.id, client);
     await this.activity.recordAuth('signup', client, { memberId: member.id, email: member.email });
     return { member, ...session };
@@ -77,6 +82,19 @@ export class AuthService {
   async logout(token: string, client?: ClientContext): Promise<void> {
     const owner = await this.sessions.revoke(token);
     if (owner) await this.activity.recordAuth('logout', client, owner);
+  }
+
+  /** Public profile handle from the name; a clash just gets a number appended. */
+  private async assignHandle(member: Member): Promise<Member> {
+    const base = handleFromName(member.name);
+    const taken = await this.prisma.member.findMany({
+      where: { handle: { startsWith: base } },
+      select: { handle: true },
+    });
+    const handle = freeHandle(base, new Set(taken.flatMap((m) => (m.handle ? [m.handle] : []))));
+    return this.prisma.member
+      .update({ where: { id: member.id }, data: { handle } })
+      .catch(() => member);
   }
 
   private roleFor(email: string): UserRole {

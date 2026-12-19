@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ActivityService } from '#/activity/activity.service.js';
+import type { PointsService } from '#/gamification/points.service.js';
 import { ApiException } from '#/common/api.exception.js';
 import type { AppConfigService } from '#/config/app-config.service.js';
 import type { MembersService } from '#/members/members.service.js';
@@ -12,7 +13,8 @@ import type { SessionsService } from './sessions.service.js';
 describe('AuthService', () => {
   const members = { create: vi.fn(), findByEmail: vi.fn() };
   const sessions = { create: vi.fn(), revoke: vi.fn() };
-  const prisma = { member: { update: vi.fn() } };
+  const prisma = { member: { update: vi.fn(), findMany: vi.fn().mockResolvedValue([]) } };
+  const points = { award: vi.fn() };
   const activity = { recordAuth: vi.fn() };
   const passwords = new PasswordService();
   let adminEmails: string[];
@@ -22,6 +24,8 @@ describe('AuthService', () => {
     vi.resetAllMocks();
     adminEmails = [];
     sessions.create.mockResolvedValue({ token: 't', expiresAt: new Date() });
+    prisma.member.findMany.mockResolvedValue([]);
+    prisma.member.update.mockImplementation(async ({ data }: { data: object }) => memberRow(data));
     service = new AuthService(
       members as unknown as MembersService,
       passwords,
@@ -29,6 +33,7 @@ describe('AuthService', () => {
       prisma as unknown as PrismaService,
       { get: () => adminEmails } as unknown as AppConfigService,
       activity as unknown as ActivityService,
+      points as unknown as PointsService,
     );
   });
 
@@ -51,6 +56,14 @@ describe('AuthService', () => {
     expect(stored.passwordHash).toMatch(/^\$argon2id\$/);
     expect(await passwords.verify(stored.passwordHash as string, signup.password)).toBe(true);
     expect(stored.role).toBe('member');
+  });
+
+  it('signup gives a handle from the name and awards sign-up points', async () => {
+    members.create.mockResolvedValue(memberRow({ handle: null, name: 'Rəşad Hüseynov' }));
+    prisma.member.findMany.mockResolvedValue([{ handle: 'resad-huseynov' }]);
+    const result = await service.signup(signup);
+    expect(result.member.handle).toBe('resad-huseynov-2');
+    expect(points.award).toHaveBeenCalledWith(result.member.id, 'signup');
   });
 
   it('signup gives the admin role to emails listed in ADMIN_EMAILS', async () => {

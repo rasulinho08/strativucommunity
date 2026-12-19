@@ -15,6 +15,12 @@ import { ZodValidationPipe } from './common/zod-validation.pipe.js';
 import { AppConfigService } from './config/app-config.service.js';
 import { ConfigModule } from './config/config.module.js';
 import { HealthModule } from './health/health.module.js';
+import { CommunityModule } from './community/community.module.js';
+import { EventsModule } from './events/events.module.js';
+import { FeedbackModule } from './feedback/feedback.module.js';
+import { GamificationModule } from './gamification/gamification.module.js';
+import { MentorsModule } from './mentors/mentors.module.js';
+import { ProfilesModule } from './profiles/profiles.module.js';
 import { MailModule } from './mail/mail.module.js';
 import { MaintenanceModule } from './maintenance/maintenance.module.js';
 import { MembersModule } from './members/members.module.js';
@@ -44,6 +50,12 @@ import { PrismaModule } from './prisma/prisma.module.js';
     MailModule,
     NewsletterModule,
     MaintenanceModule,
+    GamificationModule,
+    ProfilesModule,
+    MentorsModule,
+    EventsModule,
+    FeedbackModule,
+    CommunityModule,
   ],
   providers: [
     { provide: APP_PIPE, useClass: ZodValidationPipe },

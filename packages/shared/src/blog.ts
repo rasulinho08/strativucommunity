@@ -9,7 +9,8 @@ export const BLOG_SOURCES = ['native', 'medium', 'linkedin'] as const;
 export const blogSourceSchema = z.enum(BLOG_SOURCES);
 export type BlogSource = z.infer<typeof blogSourceSchema>;
 
-export const BLOG_STATUSES = ['draft', 'published'] as const;
+/** `pending`: written by a member and waiting for an admin to review it. */
+export const BLOG_STATUSES = ['draft', 'pending', 'published'] as const;
 export const blogStatusSchema = z.enum(BLOG_STATUSES);
 export type BlogStatus = z.infer<typeof blogStatusSchema>;
 
@@ -162,4 +163,31 @@ export interface BlogImportResult {
   /** Posts that were already imported earlier. */
   skipped: number;
   posts: AdminBlogPostSummary[];
+}
+
+/** Body of POST /blog/submissions: a member sends a post for review. */
+export const memberPostSchema = z.object({
+  title: z.string().trim().min(5).max(200),
+  excerpt: z.string().trim().max(500).default(''),
+  content: z.string().trim().min(200).max(100_000),
+  coverImageUrl: z
+    .preprocess(
+      (value) => (typeof value === 'string' && value.trim() === '' ? null : value),
+      z
+        .url()
+        .max(500)
+        .refine((value) => value.startsWith('https://'), { message: 'Must start with https://' })
+        .nullable(),
+    )
+    .default(null),
+  language: languageSchema,
+});
+export type MemberPostInput = z.input<typeof memberPostSchema>;
+
+export interface MemberPostSummary {
+  id: string;
+  title: string;
+  slug: string;
+  status: BlogStatus;
+  createdAt: string;
 }

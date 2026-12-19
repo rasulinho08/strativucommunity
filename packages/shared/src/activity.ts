@@ -93,6 +93,12 @@ export const AUDIT_ACTIONS = [
   'newsletter.subscriber_delete',
   'members.export',
   'newsletter.export',
+  'mentor.decide',
+  'event.create',
+  'event.update',
+  'event.delete',
+  'event.export',
+  'blog.review',
 ] as const;
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];
 

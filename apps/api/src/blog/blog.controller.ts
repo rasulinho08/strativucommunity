@@ -19,6 +19,8 @@ import {
   blogListQuerySchema,
   importLinkSchema,
   importMediumSchema,
+  memberPostSchema,
+  type MemberPostSummary,
   type AdminBlogList,
   type AdminBlogPost,
   type BlogImportResult,
@@ -26,7 +28,8 @@ import {
   type BlogPost,
 } from '@strativu/shared';
 import { ActivityService } from '#/activity/activity.service.js';
-import { AdminOnly, CurrentMember } from '#/auth/auth.guard.js';
+import { AdminOnly, Authenticated, CurrentMember } from '#/auth/auth.guard.js';
+import { StrictThrottle } from '#/common/throttle.js';
 import { Client, type ClientContext } from '#/common/client-context.js';
 import { createZodDto } from '#/common/zod-validation.pipe.js';
 import type { Member } from '#/generated/prisma/client.js';
@@ -35,6 +38,7 @@ import { BlogService } from './blog.service.js';
 
 const blogTarget = (post: AdminBlogPost) => ({ type: 'blog', id: post.id, label: post.title });
 
+class SubmissionBody extends createZodDto(memberPostSchema) {}
 class ListQuery extends createZodDto(blogListQuerySchema) {}
 class AdminListQuery extends createZodDto(adminBlogListQuerySchema) {}
 class CreatePostBody extends createZodDto(adminBlogPostInputSchema) {}
@@ -52,6 +56,25 @@ export class BlogController {
   @ApiOperation({ summary: 'Published posts, newest first' })
   list(@Query() query: ListQuery): Promise<BlogList> {
     return this.blog.listPublished(query.page);
+  }
+
+  @Post('submissions')
+  @Authenticated()
+  @StrictThrottle()
+  @ApiOperation({ summary: 'Send a post for review (members)' })
+  @ApiBody({ schema: SubmissionBody.jsonSchema })
+  submit(
+    @CurrentMember() member: Member,
+    @Body() body: SubmissionBody,
+  ): Promise<MemberPostSummary> {
+    return this.blog.submit(member, body);
+  }
+
+  @Get('submissions/mine')
+  @Authenticated()
+  @ApiOperation({ summary: 'Posts I have sent' })
+  mine(@CurrentMember() member: Member): Promise<MemberPostSummary[]> {
+    return this.blog.submissions(member);
   }
 
   @Get('posts/:slug')

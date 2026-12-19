@@ -26,6 +26,7 @@ import {
   markdownToEmailHtml,
   markdownToText,
 } from '#/mail/templates.js';
+import { PointsService } from '#/gamification/points.service.js';
 import { PrismaService } from '#/prisma/prisma.service.js';
 import { toCampaign, toSubscriber } from './newsletter.mapper.js';
 import { newConfirmToken, readUnsubscribeToken, sha256, unsubscribeToken } from './tokens.js';
@@ -67,6 +68,7 @@ export class NewsletterService implements OnApplicationBootstrap {
     private readonly prisma: PrismaService,
     private readonly mail: MailService,
     private readonly appConfig: AppConfigService,
+    private readonly points: PointsService,
   ) {
     this.secret = appConfig.get('APP_SECRET');
     this.siteUrl = appConfig.get('PUBLIC_SITE_URL').replace(/\/$/, '');
@@ -136,6 +138,7 @@ export class NewsletterService implements OnApplicationBootstrap {
       where: { id: row.id },
       data: { status: 'confirmed', confirmedAt: new Date(), confirmTokenHash: null },
     });
+    if (row.memberId) await this.points.award(row.memberId, 'newsletter_confirmed');
     return { email: row.email };
   }
 

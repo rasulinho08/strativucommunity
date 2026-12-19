@@ -54,6 +54,7 @@ enum BlogSource {
 
 enum BlogStatus {
   draft
+  pending
   published
 }
 
@@ -81,6 +82,48 @@ enum CampaignStatus {
   failed
 }
 
+enum ProfileVisibility {
+  public
+  members
+  private
+}
+
+enum MentorStatus {
+  pending
+  approved
+  rejected
+  paused
+}
+
+enum MentorshipStatus {
+  pending
+  accepted
+  declined
+  completed
+  cancelled
+}
+
+enum EventStatus {
+  draft
+  published
+  cancelled
+}
+
+enum RegistrationStatus {
+  registered
+  waitlisted
+  cancelled
+  attended
+  no_show
+}
+
+enum FeedbackKind {
+  event
+  mentor
+  mentee
+  platform
+}
+
 model Member {
   id           String        @id @default(uuid()) @db.Uuid
   name         String        @db.VarChar(100)
@@ -102,11 +145,32 @@ model Member {
   passwordHash String?       @map("password_hash") @db.VarChar(255)
   role         UserRole      @default(member)
   lastLoginAt  DateTime?     @map("last_login_at")
+  /// Public profile. handle is set on sign-up; null only for members from before profiles.
+  handle       String?           @unique @db.VarChar(30)
+  headline     String            @default("") @db.VarChar(120)
+  bio          String            @default("") @db.VarChar(1500)
+  location     String            @default("") @db.VarChar(80)
+  /// JSON array of skill tags (string[]); null = none.
+  skills       Json?
+  /// JSON object { linkedin, github, website, x }; null = none.
+  links        Json?
+  visibility   ProfileVisibility @default(members)
+  /// Cached sum of points_entries.
+  points       Int               @default(0)
   sessions     Session[]
   authEvents   AuthEvent[]
   auditLogs    AdminAuditLog[]        @relation("AuditActor")
   campaigns    NewsletterCampaign[]
   newsletter   NewsletterSubscriber[]
+  mentorProfile      MentorProfile?      @relation("MentorProfile")
+  mentoringAsMentor  MentorshipRequest[] @relation("MentorshipAsMentor")
+  mentoringAsMentee  MentorshipRequest[] @relation("MentorshipAsMentee")
+  eventsCreated      Event[]             @relation("EventCreator")
+  eventRegistrations EventRegistration[]
+  feedbackGiven      Feedback[]          @relation("FeedbackAuthor")
+  feedbackReceived   Feedback[]          @relation("FeedbackSubject")
+  pointsEntries      PointsEntry[]
+  blogPosts          BlogPost[]          @relation("BlogAuthor")
 
   @@index([segment])
   @@index([createdAt])
@@ -149,6 +213,9 @@ model BlogPost {
   externalId    String?    @unique @map("external_id") @db.VarChar(500)
   authorName    String     @map("author_name") @db.VarChar(100)
   status        BlogStatus @default(draft)
+  /// Member who wrote it here (submitted posts); null for admin-written or imported posts.
+  authorId      String?    @map("author_id") @db.Uuid
+  author        Member?    @relation("BlogAuthor", fields: [authorId], references: [id], onDelete: SetNull)
   publishedAt   DateTime?  @map("published_at")
   createdAt     DateTime   @default(now()) @map("created_at")
   updatedAt     DateTime   @updatedAt @map("updated_at")
@@ -261,4 +328,155 @@ model NewsletterCampaign {
   updatedAt   DateTime       @updatedAt @map("updated_at")
 
   @@map("newsletter_campaigns")
+}
+
+/// A member's mentor profile. Members apply; an admin approves.
+model MentorProfile {
+  memberId        String       @id @map("member_id") @db.Uuid
+  member          Member       @relation("MentorProfile", fields: [memberId], references: [id], onDelete: Cascade)
+  status          MentorStatus @default(pending)
+  /// JSON array of expertise tags (string[]).
+  expertise       Json
+  topics          String @db.VarChar(1000)
+  company         String       @default("") @db.VarChar(100)
+  role            String       @default("") @db.VarChar(100)
+  yearsExperience Int          @map("years_experience")
+  /// JSON array: "online" | "offline".
+  formats         Json
+  availability    String       @default("") @db.VarChar(200)
+  monthlyCapacity Int          @default(2) @map("monthly_capacity")
+  /// JSON array of language codes.
+  languages       Json
+  decidedAt       DateTime?    @map("decided_at")
+  createdAt       DateTime     @default(now()) @map("created_at")
+  updatedAt       DateTime     @updatedAt @map("updated_at")
+
+  @@index([status])
+  @@map("mentor_profiles")
+}
+
+/// A member asks a mentor for a session.
+model MentorshipRequest {
+  id           String           @id @default(uuid()) @db.Uuid
+  mentorId     String           @map("mentor_id") @db.Uuid
+  mentor       Member           @relation("MentorshipAsMentor", fields: [mentorId], references: [id], onDelete: Cascade)
+  menteeId     String           @map("mentee_id") @db.Uuid
+  mentee       Member           @relation("MentorshipAsMentee", fields: [menteeId], references: [id], onDelete: Cascade)
+  status       MentorshipStatus @default(pending)
+  topic        String @db.VarChar(120)
+  message      String @db.VarChar(1500)
+  note         String? @db.VarChar(500)
+  scheduledFor DateTime?        @map("scheduled_for")
+  respondedAt  DateTime?        @map("responded_at")
+  completedAt  DateTime?        @map("completed_at")
+  createdAt    DateTime         @default(now()) @map("created_at")
+  updatedAt    DateTime         @updatedAt @map("updated_at")
+
+  @@index([mentorId, status])
+  @@index([menteeId, status])
+  @@map("mentorship_requests")
+}
+
+model Event {
+  id               String              @id @default(uuid()) @db.Uuid
+  slug             String              @unique @db.VarChar(120)
+  title            String @db.VarChar(150)
+  summary          String              @default("") @db.VarChar(300)
+  /// Markdown.
+  description      String              @default("") @db.Text
+  type             String              @default("meetup") @db.VarChar(20)
+  format           String              @default("offline") @db.VarChar(10)
+  location         String              @default("") @db.VarChar(200)
+  onlineUrl        String?             @map("online_url") @db.VarChar(300)
+  startsAt         DateTime            @map("starts_at")
+  endsAt           DateTime            @map("ends_at")
+  capacity         Int?
+  registrationOpen Boolean             @default(true) @map("registration_open")
+  coverImageUrl    String?             @map("cover_image_url") @db.VarChar(300)
+  language         Language            @default(az)
+  hostName         String              @default("Strativu Community") @map("host_name") @db.VarChar(100)
+  status           EventStatus         @default(draft)
+  createdById      String?             @map("created_by_id") @db.Uuid
+  createdBy        Member?             @relation("EventCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt        DateTime            @default(now()) @map("created_at")
+  updatedAt        DateTime            @updatedAt @map("updated_at")
+  registrations    EventRegistration[]
+
+  @@index([status, startsAt])
+  @@map("events")
+}
+
+model EventRegistration {
+  id          String             @id @default(uuid()) @db.Uuid
+  eventId     String             @map("event_id") @db.Uuid
+  event       Event              @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  memberId    String             @map("member_id") @db.Uuid
+  member      Member             @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  status      RegistrationStatus @default(registered)
+  checkedInAt DateTime?          @map("checked_in_at")
+  cancelledAt DateTime?          @map("cancelled_at")
+  createdAt   DateTime           @default(now()) @map("created_at")
+  updatedAt   DateTime           @updatedAt @map("updated_at")
+
+  @@unique([eventId, memberId])
+  @@index([memberId])
+  @@map("event_registrations")
+}
+
+/// Ratings and comments: on events, mentors (by mentees), mentees (by mentors), the platform.
+model Feedback {
+  id        String       @id @default(uuid()) @db.Uuid
+  kind      FeedbackKind
+  authorId  String?      @map("author_id") @db.Uuid
+  author    Member?      @relation("FeedbackAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+  /// Member the feedback is about (the mentor or mentee), if any.
+  subjectId String?      @map("subject_id") @db.Uuid
+  subject   Member?      @relation("FeedbackSubject", fields: [subjectId], references: [id], onDelete: SetNull)
+  /// Event id or mentorship request id ("" for platform feedback). One per author, kind, target.
+  targetId  String       @default("") @map("target_id") @db.VarChar(64)
+  rating    Int
+  nps       Int?
+  comment   String       @default("") @db.VarChar(1500)
+  /// JSON array of short tags.
+  tags      Json
+  anonymous Boolean      @default(false)
+  createdAt DateTime     @default(now()) @map("created_at")
+
+  @@unique([authorId, kind, targetId])
+  @@index([kind, createdAt])
+  @@index([subjectId])
+  @@map("feedback")
+}
+
+/// Every point a member earns. Member.points caches the sum.
+model PointsEntry {
+  id        String   @id @default(uuid()) @db.Uuid
+  memberId  String   @map("member_id") @db.Uuid
+  member    Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  action    String @db.VarChar(40)
+  points    Int
+  /// What earned it (event id, post id …), so the same thing never pays twice.
+  refId     String   @default("") @map("ref_id") @db.VarChar(64)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@unique([memberId, action, refId])
+  @@index([createdAt])
+  @@map("points_entries")
+}
+
+/// Fine-grained UI events (clicks, shares, form steps). Cookie-free like PageView.
+model TrackEvent {
+  id          String   @id @default(uuid()) @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at")
+  name        String @db.VarChar(40)
+  path        String @db.VarChar(300)
+  /// JSON object with a few flat properties.
+  props       Json
+  visitorHash String   @map("visitor_hash") @db.VarChar(64)
+  memberId    String?  @map("member_id") @db.Uuid
+  device      String @db.VarChar(16)
+
+  @@index([name, createdAt])
+  @@index([createdAt])
+  @@map("track_events")
 }

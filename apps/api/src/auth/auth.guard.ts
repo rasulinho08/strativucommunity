@@ -76,3 +76,31 @@ export const CurrentSessionHash = createParamDecorator(
   (_data: unknown, context: ExecutionContext) =>
     context.switchToHttp().getRequest<AuthenticatedRequest>().sessionTokenHash,
 );
+
+/**
+ * Lets anyone through, but attaches the member when a valid session cookie is present
+ * (for pages that show more to signed-in members). Read it with @OptionalMember().
+ */
+@Injectable()
+export class OptionalAuthGuard implements CanActivate {
+  constructor(private readonly sessions: SessionsService) {}
+
+  async canActivate(context: ExecutionContext): Promise<boolean> {
+    const request = context.switchToHttp().getRequest<Partial<AuthenticatedRequest> & Request>();
+    const token = readSessionToken(request);
+    const session = token ? await this.sessions.validate(token).catch(() => null) : null;
+    if (session) {
+      request.member = session.member;
+      request.sessionTokenHash = session.tokenHash;
+    }
+    return true;
+  }
+}
+
+export const OptionalAuth = () => applyDecorators(UseGuards(OptionalAuthGuard));
+
+/** The signed-in member or null (behind @OptionalAuth). */
+export const OptionalMember = createParamDecorator(
+  (_data: unknown, context: ExecutionContext) =>
+    context.switchToHttp().getRequest<Partial<AuthenticatedRequest>>().member ?? null,
+);

@@ -8,10 +8,13 @@ import {
   type BlogStatus,
   type adminBlogPostInputSchema,
   type adminBlogPostUpdateSchema,
+  type memberPostSchema,
+  type MemberPostSummary,
 } from '@strativu/shared';
 import type { z } from 'zod';
 import { ApiException } from '#/common/api.exception.js';
-import { Prisma, type BlogPost as BlogPostRow } from '#/generated/prisma/client.js';
+import { Prisma, type BlogPost as BlogPostRow, type Member } from '#/generated/prisma/client.js';
+import { PointsService } from '#/gamification/points.service.js';
 import { PrismaService } from '#/prisma/prisma.service.js';
 import { toAdminPost, toAdminSummary, toPost, toSummary } from './blog.mapper.js';
 import { slugify, uniqueSlug } from './slug.js';
@@ -42,7 +45,10 @@ function isUniqueViolation(error: unknown, field: string): boolean {
 
 @Injectable()
 export class BlogService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly points: PointsService,
+  ) {}
 
   // --- public -----------------------------------------------------------------------------
 
@@ -156,7 +162,11 @@ export class BlogService {
     }
 
     try {
-      return toAdminPost(await this.prisma.blogPost.update({ where: { id }, data }));
+      const updated = await this.prisma.blogPost.update({ where: { id }, data });
+      if (updated.status === 'published' && updated.authorId) {
+        await this.points.award(updated.authorId, 'post_published', updated.id);
+      }
+      return toAdminPost(updated);
     } catch (error) {
       throw this.translate(error);
     }
@@ -165,6 +175,51 @@ export class BlogService {
   async remove(id: string): Promise<void> {
     await this.find(id);
     await this.prisma.blogPost.delete({ where: { id } });
+  }
+
+  // --- member submissions ----------------------------------------------------------------
+
+  /** A member sends a post; it waits as "pending" until an admin publishes it. */
+  async submit(
+    member: Member,
+    input: z.output<typeof memberPostSchema>,
+  ): Promise<MemberPostSummary> {
+    const row = await this.prisma.blogPost.create({
+      data: {
+        slug: await this.freeSlug(input.title),
+        title: input.title,
+        excerpt: input.excerpt,
+        content: input.content,
+        coverImageUrl: input.coverImageUrl,
+        language: input.language,
+        authorName: member.name.slice(0, 100),
+        authorId: member.id,
+        status: 'pending',
+        source: 'native',
+      },
+    });
+    return {
+      id: row.id,
+      title: row.title,
+      slug: row.slug,
+      status: row.status,
+      createdAt: row.createdAt.toISOString(),
+    };
+  }
+
+  async submissions(member: Member): Promise<MemberPostSummary[]> {
+    const rows = await this.prisma.blogPost.findMany({
+      where: { authorId: member.id },
+      orderBy: { createdAt: 'desc' },
+      take: 50,
+    });
+    return rows.map((row) => ({
+      id: row.id,
+      title: row.title,
+      slug: row.slug,
+      status: row.status,
+      createdAt: row.createdAt.toISOString(),
+    }));
   }
 
   // --- helpers used by imports --------------------------------------------------------------

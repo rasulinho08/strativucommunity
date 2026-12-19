@@ -42,7 +42,7 @@ export class RetentionService implements OnApplicationBootstrap, OnModuleDestroy
   async run(now = Date.now()): Promise<Record<string, number>> {
     const before = (days: number) => new Date(now - days * DAY_MS);
     try {
-      const [pageViews, authEvents, auditLogs, sessions, pending] = await Promise.all([
+      const [pageViews, authEvents, auditLogs, sessions, pending, trackEvents] = await Promise.all([
         this.prisma.pageView.deleteMany({
           where: { createdAt: { lt: before(this.config.get('PAGE_VIEW_RETENTION_DAYS')) } },
         }),
@@ -56,6 +56,9 @@ export class RetentionService implements OnApplicationBootstrap, OnModuleDestroy
         this.prisma.newsletterSubscriber.deleteMany({
           where: { status: 'pending', createdAt: { lt: before(PENDING_SUBSCRIBER_DAYS) } },
         }),
+        this.prisma.trackEvent.deleteMany({
+          where: { createdAt: { lt: before(this.config.get('PAGE_VIEW_RETENTION_DAYS')) } },
+        }),
       ]);
       const result = {
         pageViews: pageViews.count,
@@ -63,6 +66,7 @@ export class RetentionService implements OnApplicationBootstrap, OnModuleDestroy
         auditLogs: auditLogs.count,
         sessions: sessions.count,
         pendingSubscribers: pending.count,
+        trackEvents: trackEvents.count,
       };
       if (Object.values(result).some(Boolean))
         this.logger.log(`Retention: ${JSON.stringify(result)}`);

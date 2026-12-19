@@ -35,6 +35,14 @@ export function memberRow(overrides: Partial<Member> = {}): Member {
     passwordHash: '$argon2id$fake',
     role: 'member',
     lastLoginAt: null,
+    handle: 'leyla-aliyeva',
+    headline: '',
+    bio: '',
+    location: '',
+    skills: null,
+    links: null,
+    visibility: 'members',
+    points: 0,
     ...overrides,
   };
 }
