@@ -351,7 +351,8 @@
       "empty": "Hələ yazı yoxdur. İlk yazını yazın və ya Medium-dan idxal edin.",
       "statuses": {
         "draft": "Qaralama",
-        "published": "Dərc olunub"
+        "published": "Dərc olunub",
+        "pending": "Yoxlama gözləyir"
       },
       "errors": {
         "slugExists": "Bu ünvanı başqa yazı artıq istifadə edir. Başqa ünvan seçin.",
@@ -815,7 +816,9 @@
         {
           "id": "data",
           "title": "Nə toplayırıq",
-          "paragraphs": ["Hər funksiya üçün yalnız lazım olanı toplayırıq:"],
+          "paragraphs": [
+            "Hər funksiya üçün yalnız lazım olanı toplayırıq:"
+          ],
           "items": [
             "Hesab: adınız, e-poçt ünvanınız, sahəniz (məsələn, tələbə və ya proqramçı), maraqlarınız, əlaqə dili, şərtlərə razılıq verdiyiniz vaxt və sayta gəldiyiniz keçidin kampaniya teqləri (utm_source, utm_medium, utm_campaign). Şifrəniz yalnız argon2id hash kimi saxlanır; biz onu oxuya bilmirik.",
             "Giriş sessiyaları: cookie-də təsadüfi sessiya tokeni (biz yalnız onun hash-ini saxlayırıq), nə vaxt daxil olduğunuz və son aktivliyiniz, brauzer, cihaz növü və əməliyyat sistemi, son hissəsi silinmiş IP ünvanınız (məsələn, 85.132.10.0) və onun aid olduğu ölkə.",
@@ -887,7 +890,9 @@
         {
           "id": "rights",
           "title": "Hüquqlarınız",
-          "paragraphs": ["İstənilən vaxt:"],
+          "paragraphs": [
+            "İstənilən vaxt:"
+          ],
           "items": [
             "profil səhifənizdə məlumatlarınıza baxa və onları düzəldə bilərsiniz;",
             "hesabınızı və onun məlumatlarını profil səhifənizdən özünüz silə bilərsiniz;",
@@ -922,7 +927,9 @@
         {
           "id": "contact",
           "title": "Əlaqə",
-          "paragraphs": ["Strativu, Bakı, Azərbaycan — contact@strativu.com"]
+          "paragraphs": [
+            "Strativu, Bakı, Azərbaycan — contact@strativu.com"
+          ]
         }
       ]
     },
@@ -1016,7 +1023,9 @@
         {
           "id": "contact",
           "title": "Əlaqə",
-          "paragraphs": ["Şərtlərlə bağlı suallar: contact@strativu.com"]
+          "paragraphs": [
+            "Şərtlərlə bağlı suallar: contact@strativu.com"
+          ]
         }
       ]
     },
@@ -1029,7 +1038,12 @@
           "id": "what",
           "title": "Brauzerinizdə nə saxlayırıq",
           "table": {
-            "head": ["Ad", "Növ", "Məqsəd", "Müddət"],
+            "head": [
+              "Ad",
+              "Növ",
+              "Məqsəd",
+              "Müddət"
+            ],
             "rows": [
               [
                 "strativu_session",
@@ -1082,7 +1096,9 @@
         {
           "id": "contact",
           "title": "Əlaqə",
-          "paragraphs": ["contact@strativu.com"]
+          "paragraphs": [
+            "contact@strativu.com"
+          ]
         }
       ]
     }
