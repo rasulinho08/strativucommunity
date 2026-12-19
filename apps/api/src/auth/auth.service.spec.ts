@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ActivityService } from '#/activity/activity.service.js';
 import { ApiException } from '#/common/api.exception.js';
 import type { AppConfigService } from '#/config/app-config.service.js';
 import type { MembersService } from '#/members/members.service.js';
@@ -12,6 +13,7 @@ describe('AuthService', () => {
   const members = { create: vi.fn(), findByEmail: vi.fn() };
   const sessions = { create: vi.fn(), revoke: vi.fn() };
   const prisma = { member: { update: vi.fn() } };
+  const activity = { recordAuth: vi.fn() };
   const passwords = new PasswordService();
   let adminEmails: string[];
   let service: AuthService;
@@ -26,6 +28,7 @@ describe('AuthService', () => {
       sessions as unknown as SessionsService,
       prisma as unknown as PrismaService,
       { get: () => adminEmails } as unknown as AppConfigService,
+      activity as unknown as ActivityService,
     );
   });
 

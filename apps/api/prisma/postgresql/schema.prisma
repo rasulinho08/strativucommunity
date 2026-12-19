@@ -57,6 +57,30 @@ enum BlogStatus {
   published
 }
 
+enum AuthEventType {
+  signup
+  login_success
+  login_failed
+  logout
+  password_changed
+  profile_updated
+  account_deleted
+  session_revoked
+}
+
+enum SubscriberStatus {
+  pending
+  confirmed
+  unsubscribed
+}
+
+enum CampaignStatus {
+  draft
+  sending
+  sent
+  failed
+}
+
 model Member {
   id           String        @id @default(uuid()) @db.Uuid
   name         String        @db.VarChar(100)
@@ -79,6 +103,10 @@ model Member {
   role         UserRole      @default(member)
   lastLoginAt  DateTime?     @map("last_login_at")
   sessions     Session[]
+  authEvents   AuthEvent[]
+  auditLogs    AdminAuditLog[]        @relation("AuditActor")
+  campaigns    NewsletterCampaign[]
+  newsletter   NewsletterSubscriber[]
 
   @@index([segment])
   @@index([createdAt])
@@ -95,6 +123,8 @@ model Session {
   expiresAt  DateTime @map("expires_at")
   lastUsedAt DateTime @default(now()) @map("last_used_at")
   userAgent  String?  @map("user_agent") @db.VarChar(300)
+  ipMasked   String?  @map("ip_masked") @db.VarChar(64)
+  country    String? @db.VarChar(2)
 
   @@index([memberId])
   @@index([expiresAt])
@@ -125,4 +155,110 @@ model BlogPost {
 
   @@index([status, publishedAt])
   @@map("blog_posts")
+}
+
+/// One page view. Cookie-free: visitorHash = HMAC(daily key, IP + User-Agent), so it changes
+/// every day and cannot be linked to a person or across days. No IP is stored.
+model PageView {
+  id           String   @id @default(uuid()) @db.Uuid
+  createdAt    DateTime @default(now()) @map("created_at")
+  path         String @db.VarChar(300)
+  referrerHost String?  @map("referrer_host") @db.VarChar(255)
+  utmSource    String?  @map("utm_source") @db.VarChar(200)
+  utmMedium    String?  @map("utm_medium") @db.VarChar(200)
+  utmCampaign  String?  @map("utm_campaign") @db.VarChar(200)
+  visitorHash  String   @map("visitor_hash") @db.VarChar(64)
+  device       String @db.VarChar(16)
+  browser      String? @db.VarChar(40)
+  os           String? @db.VarChar(40)
+  country      String? @db.VarChar(2)
+  language     String? @db.VarChar(10)
+
+  @@index([createdAt])
+  @@index([visitorHash, createdAt])
+  @@map("page_views")
+}
+
+/// Security log of account events (sign-ups, logins, failed logins, logouts …).
+model AuthEvent {
+  id        String        @id @default(uuid()) @db.Uuid
+  createdAt DateTime      @default(now()) @map("created_at")
+  type      AuthEventType
+  memberId  String?       @map("member_id") @db.Uuid
+  member    Member?       @relation(fields: [memberId], references: [id], onDelete: SetNull)
+  /// The email that was used; kept for failed logins to spot attacks on an account.
+  email     String? @db.VarChar(254)
+  /// IPv4 with the last octet zeroed, IPv6 cut to /48.
+  ipMasked  String?       @map("ip_masked") @db.VarChar(64)
+  country   String? @db.VarChar(2)
+  device    String @db.VarChar(16)
+  browser   String? @db.VarChar(40)
+  os        String? @db.VarChar(40)
+
+  @@index([createdAt])
+  @@index([memberId, createdAt])
+  @@index([type, createdAt])
+  @@map("auth_events")
+}
+
+/// What admins did, for accountability.
+model AdminAuditLog {
+  id          String   @id @default(uuid()) @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at")
+  actorId     String?  @map("actor_id") @db.Uuid
+  actor       Member?  @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+  action      String @db.VarChar(60)
+  targetType  String?  @map("target_type") @db.VarChar(40)
+  targetId    String?  @map("target_id") @db.VarChar(64)
+  targetLabel String?  @map("target_label") @db.VarChar(254)
+  ipMasked    String?  @map("ip_masked") @db.VarChar(64)
+
+  @@index([createdAt])
+  @@map("admin_audit_logs")
+}
+
+/// Newsletter subscription with double opt-in. The unsubscribe link is an HMAC of the id,
+/// so it needs no stored token.
+model NewsletterSubscriber {
+  id               String           @id @default(uuid()) @db.Uuid
+  /// Always stored lowercase.
+  email            String           @unique @db.VarChar(254)
+  status           SubscriberStatus @default(pending)
+  language         Language
+  source           String? @db.VarChar(50)
+  memberId         String?          @map("member_id") @db.Uuid
+  member           Member?          @relation(fields: [memberId], references: [id], onDelete: SetNull)
+  /// SHA-256 of the one-time confirmation token. Cleared once confirmed.
+  confirmTokenHash String?          @unique @map("confirm_token_hash") @db.VarChar(64)
+  confirmSentAt    DateTime?        @map("confirm_sent_at")
+  consentAt        DateTime         @map("consent_at")
+  confirmedAt      DateTime?        @map("confirmed_at")
+  unsubscribedAt   DateTime?        @map("unsubscribed_at")
+  createdAt        DateTime         @default(now()) @map("created_at")
+  updatedAt        DateTime         @updatedAt @map("updated_at")
+
+  @@index([status])
+  @@map("newsletter_subscribers")
+}
+
+model NewsletterCampaign {
+  id          String         @id @default(uuid()) @db.Uuid
+  subject     String @db.VarChar(150)
+  preheader   String         @default("") @db.VarChar(150)
+  /// Markdown.
+  content     String @db.Text
+  /// Null = all confirmed subscribers.
+  language    Language?
+  status      CampaignStatus @default(draft)
+  recipients  Int            @default(0)
+  sent        Int            @default(0)
+  failed      Int            @default(0)
+  lastError   String?        @map("last_error") @db.VarChar(500)
+  createdById String?        @map("created_by_id") @db.Uuid
+  createdBy   Member?        @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  sentAt      DateTime?      @map("sent_at")
+  createdAt   DateTime       @default(now()) @map("created_at")
+  updatedAt   DateTime       @updatedAt @map("updated_at")
+
+  @@map("newsletter_campaigns")
 }

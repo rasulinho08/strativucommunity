@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
 import { Markdown } from '@/components/blog/Markdown';
 import { Badge } from '@/components/ui/Badge';
-import { ButtonLink } from '@/components/ui/Button';
+import { ButtonLink, buttonClasses } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { Icon } from '@/components/ui/Icon';
 import { Link } from '@/i18n/navigation';
@@ -92,7 +92,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
                 href={external}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center self-start rounded-control bg-primary px-6 font-semibold hover:bg-primary-hover"
+                className={buttonClasses({ size: 'lg', className: 'self-start' })}
               >
                 {t('readOn', { source: sourceName })}
                 <span className="sr-only"> {t('opensInNewTab')}</span>

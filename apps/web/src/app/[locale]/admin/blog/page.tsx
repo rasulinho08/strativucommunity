@@ -4,7 +4,6 @@ import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/serve
 import { BlogImport } from '@/components/admin/BlogImport';
 import { Badge } from '@/components/ui/Badge';
 import { ButtonLink, buttonClasses } from '@/components/ui/Button';
-import { Container } from '@/components/ui/Container';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { serverApi } from '@/lib/api/server';
@@ -43,15 +42,9 @@ export default async function AdminBlogPage({
   const pageHref = (n: number) => (n > 1 ? `/admin/blog?page=${n}` : '/admin/blog');
 
   return (
-    <Container className="flex flex-col gap-10 pt-8 pb-8 md:pt-12">
+    <div className="flex flex-col gap-10 pb-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex flex-col gap-2">
-          <Link
-            href="/admin"
-            className="self-start text-sm text-fg-muted underline-offset-4 hover:text-fg hover:underline"
-          >
-            {t('admin.blog.backToAdmin')}
-          </Link>
           <h1 className="font-display text-title">{t('admin.blog.title')}</h1>
           <p className="text-lead text-fg-muted">{t('admin.blog.lead')}</p>
         </div>
@@ -144,6 +137,6 @@ export default async function AdminBlogPage({
           </nav>
         ) : null}
       </section>
-    </Container>
+    </div>
   );
 }

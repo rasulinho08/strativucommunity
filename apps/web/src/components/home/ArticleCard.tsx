@@ -8,9 +8,9 @@ import { cn } from '@/lib/cn';
  * neighbours are distinguishable without the wall turning into a patchwork.
  */
 const LIGHT = [
-  'bg-[radial-gradient(120%_110%_at_0%_0%,rgb(11_98_214/0.38),transparent_62%)]',
-  'bg-[radial-gradient(120%_110%_at_100%_0%,rgb(34_197_255/0.18),transparent_60%)]',
-  'bg-[radial-gradient(130%_120%_at_100%_100%,rgb(11_98_214/0.34),transparent_62%)]',
+  'bg-[radial-gradient(120%_110%_at_0%_0%,color-mix(in_oklab,var(--color-primary)_38%,transparent),transparent_62%)]',
+  'bg-[radial-gradient(120%_110%_at_100%_0%,color-mix(in_oklab,var(--color-accent)_18%,transparent),transparent_60%)]',
+  'bg-[radial-gradient(130%_120%_at_100%_100%,color-mix(in_oklab,var(--color-primary)_34%,transparent),transparent_62%)]',
 ] as const;
 
 /** One tile of the articles marquee. Sized for the marquee's ~400px-wide columns. */

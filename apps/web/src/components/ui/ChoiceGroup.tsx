@@ -77,7 +77,7 @@ export function ChoiceGroup({
                   'transition-colors duration-150',
                   error ? 'border-danger' : 'border-field',
                   'peer-hover:border-fg-muted',
-                  'peer-checked:border-accent peer-checked:bg-surface peer-checked:text-fg',
+                  'peer-checked:border-accent peer-checked:bg-primary-soft peer-checked:text-fg',
                   'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-accent',
                   'text-fg-muted peer-checked:[&>span]:bg-accent peer-checked:[&>span]:border-accent',
                 )}

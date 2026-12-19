@@ -1,32 +1,31 @@
 import type { Metadata, Viewport } from 'next';
-import { Noto_Sans } from 'next/font/google';
+import '@fontsource-variable/manrope';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { AuthProvider } from '@/components/auth/AuthProvider';
 import { SiteFooter } from '@/components/layout/SiteFooter';
+import { PageViewTracker } from '@/components/layout/PageViewTracker';
 import { SiteHeader } from '@/components/layout/SiteHeader';
+import { ThemeScript } from '@/components/layout/ThemeScript';
 import { UtmCapture } from '@/components/layout/UtmCapture';
 import { routing } from '@/i18n/routing';
 import { publicEnv } from '@/lib/env';
 import '../globals.css';
-
-// latin-ext covers Azerbaijani letters: ə, ğ, ı, ö, ş, ç, ü.
-const notoSans = Noto_Sans({
-  subsets: ['latin', 'latin-ext'],
-  axes: ['wdth'],
-  display: 'swap',
-  variable: '--font-noto-sans',
-});
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
 export const viewport: Viewport = {
-  themeColor: '#05080F',
-  colorScheme: 'dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#FAFBFD' },
+    { media: '(prefers-color-scheme: dark)', color: '#03060D' },
+  ],
+  colorScheme: 'light dark',
 };
 
 export async function generateMetadata({
@@ -74,17 +73,22 @@ export default async function LocaleLayout({
   const t = await getTranslations({ locale, namespace: 'common' });
 
   return (
-    <html lang={locale} className={`dark ${notoSans.variable}`}>
+    // The theme class is set before paint by ThemeScript, so React must not complain about it.
+    <html lang={locale} suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+      </head>
       <body className="flex min-h-dvh flex-col antialiased">
         <a
           href="#main"
-          className="sr-only z-50 rounded-control bg-primary px-4 py-3 font-semibold focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          className="sr-only z-50 rounded-full bg-primary px-5 py-3 font-semibold text-on-primary focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
           {t('skipToContent')}
         </a>
         <NextIntlClientProvider>
           <AuthProvider>
             <UtmCapture />
+            <PageViewTracker />
             <SiteHeader />
             <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
               {children}

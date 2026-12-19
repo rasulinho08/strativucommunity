@@ -72,7 +72,7 @@ export function Articles() {
         {/* Navy frame with a soft brand glow; the inner shadow fades the tiles into the edges. */}
         <div
           aria-hidden="true"
-          className="relative isolate overflow-hidden rounded-3xl border border-line bg-[radial-gradient(70%_90%_at_50%_0%,rgb(11_98_214/0.22),transparent_70%)] bg-canvas after:pointer-events-none after:absolute after:inset-0 after:z-40 after:rounded-3xl after:shadow-[inset_0_0_70px_28px_var(--color-canvas)] max-sm:after:shadow-[inset_0_0_36px_12px_var(--color-canvas)]"
+          className="relative isolate overflow-hidden rounded-3xl border border-line bg-[radial-gradient(70%_90%_at_50%_0%,color-mix(in_oklab,var(--color-primary)_22%,transparent),transparent_70%)] bg-canvas after:pointer-events-none after:absolute after:inset-0 after:z-40 after:rounded-3xl after:shadow-[inset_0_0_70px_28px_var(--color-canvas)] max-sm:after:shadow-[inset_0_0_36px_12px_var(--color-canvas)]"
         >
           {/* The layout is built for tall columns (about 8 tiles each, like the original), so the
               16 tiles are shown twice: neighbouring columns still differ. */}

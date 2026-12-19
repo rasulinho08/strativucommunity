@@ -36,7 +36,9 @@ Toolchain: Node 26 LTS, pnpm 12. Dependency build scripts must be allowed explic
 - **Shared schemas are the single source of truth for validation.** Define request schemas in `packages/shared`. In the API, wrap them with `createZodDto(schema)`; the global `ZodValidationPipe` validates any parameter typed with such a class. The web form uses the same schema via `zodResolver`. Never duplicate validation rules.
 - **Database provider comes from `.env`.** `DATABASE_PROVIDER=sqlite|postgresql` (in `apps/api/.env`) selects `prisma/<provider>/schema.prisma` and its migrations (`prisma.config.ts`) and the driver adapter (`src/prisma/prisma.service.ts`: libSQL or pg). The two schemas must define identical models; only the datasource and `@db.*` native types may differ (`schema-parity.spec.ts` enforces it). For a model change: edit both schemas, then run `pnpm db:migrate` once per provider so each gets its own migration. Avoid provider-specific features (scalar lists, raw SQL); e.g. `interests` is a `Json` array, not `String[]`.
 - **Auth.** Session cookie (`strativu_session`, httpOnly, SameSite=Lax) holding a random token; the DB stores its SHA-256 hash (`sessions` table). Passwords: argon2id via `PasswordService`. Protect routes with `@Authenticated()` or `@AdminOnly()` and read the user with `@CurrentMember()`. Never return `passwordHash`: map rows through `toSessionUser` / `toAdminMember`. `ADMIN_EMAILS` only ever promotes; demotion happens in the admin panel, and the last admin can't be removed.
-- **Same-origin API.** The browser calls `/api/v1/...` on the web app, which proxies to the API (`next.config.ts` rewrites). Browser code uses `@/lib/api`; Server Components use `serverApi()` from `@/lib/api/server` (forwards the session cookie). Member-only pages call `requireUser()`, admin pages `requireAdmin()` (404 for non-admins) from `@/lib/auth/session`. The header learns the session client-side via `AuthProvider`/`useAuth()` so public pages stay static.
+- **Same-origin API.** The browser calls `/api/v1/...` on the web app; the route handler `app/api/v1/[...path]/route.ts` forwards it to the API with the visitor's IP/country and the `PROXY_SECRET` header (the API refuses requests without it when it is set; `common/client-context.ts`). Read the caller with `@Client()`. Browser code uses `@/lib/api`; Server Components use `serverApi()` from `@/lib/api/server` (forwards the session cookie). Member-only pages call `requireUser()`, admin pages `requireAdmin()` (404 for non-admins) from `@/lib/auth/session`. The header learns the session client-side via `AuthProvider`/`useAuth()` so public pages stay static.
+- **Activity and audit.** Account events go through `ActivityService.recordAuth`, admin changes through `ActivityService.audit` (add new actions to `AUDIT_ACTIONS` in shared and to `admin.audit.actions` messages).
+- **Analytics** are first-party and cookie-free (`analytics/`): daily-rotating visitor hash, no IP stored. Never add third-party trackers.
 - **CSRF.** `OriginGuard` rejects state-changing requests from origins not in `CORS_ORIGINS`.
 - **Errors use the shared `ApiErrorResponse` shape** with an `ApiErrorCode`. Throw `ApiException(status, code, message)`; the global filter formats everything else.
 - **Rate limits.** The global `default` throttler applies everywhere. Public write endpoints also get `@StrictThrottle()`.
@@ -60,11 +62,10 @@ When the following skills are available, use them. If any is not installed, tell
 
 ## Not yet built
 
-- Password reset and email verification (need email sending)
+- Password reset and email verification (SMTP exists now, via `MailService`)
 - Changing your own email address (members are told to write to contact@strativu.com)
-- Events (the home page shows an empty-state placeholder), posts/content hub, mentors
-- Newsletter and email sending (no confirmation email after signing up yet)
-- Analytics, Turnstile/captcha on the join form
-- Privacy policy page (members can delete their account from /profile)
+- Events (the home page shows an empty-state placeholder), mentors
+- Welcome email after signing up
+- Turnstile/captcha on the join form
 - Transparent SVG logo (mark + wordmark); currently derived from a JPEG
 - CI/CD (production Dockerfiles and `docker-compose.prod.yml` exist; see `DEPLOY.md`)

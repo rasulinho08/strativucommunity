@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { BlogPostForm } from '@/components/admin/BlogPostForm';
-import { Container } from '@/components/ui/Container';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { ApiClientError } from '@/lib/api/client';
@@ -42,7 +41,7 @@ export default async function EditBlogPostPage({
   const t = await getTranslations('admin.blog');
 
   return (
-    <Container className="flex flex-col gap-8 pt-8 pb-8 md:pt-12">
+    <div className="flex flex-col gap-8 pb-8">
       <div className="flex max-w-3xl flex-col gap-2">
         <Link
           href="/admin/blog"
@@ -55,6 +54,6 @@ export default async function EditBlogPostPage({
       <div className="max-w-3xl">
         <BlogPostForm post={post} defaultAuthor={me.name} defaultLanguage={locale} />
       </div>
-    </Container>
+    </div>
   );
 }

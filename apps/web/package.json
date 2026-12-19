@@ -12,6 +12,8 @@
     "brand:assets": "node scripts/generate-brand-assets.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
     "@hookform/resolvers": "^7.0.9",
     "@strativu/shared": "workspace:*",
     "@tabler/icons-react": "^3.53.0",

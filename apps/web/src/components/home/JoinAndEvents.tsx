@@ -15,7 +15,7 @@ export function JoinAndEvents() {
   return (
     <section aria-labelledby="cta-title" className="border-t border-line/60">
       <Container className="pt-16 pb-4 md:pt-20">
-        <div className="relative overflow-hidden rounded-panel border border-accent/30 bg-[radial-gradient(90%_130%_at_0%_0%,rgb(34_197_255/0.20),transparent_55%),radial-gradient(90%_120%_at_100%_100%,rgb(11_98_214/0.45),transparent_60%)] bg-surface">
+        <div className="relative overflow-hidden rounded-panel border border-accent/30 bg-[radial-gradient(90%_130%_at_0%_0%,color-mix(in_oklab,var(--color-accent)_20%,transparent),transparent_55%),radial-gradient(90%_120%_at_100%_100%,color-mix(in_oklab,var(--color-primary)_45%,transparent),transparent_60%)] bg-surface">
           <Constellation className="absolute top-[-8%] left-[28%] hidden h-[116%] w-auto opacity-60 lg:block" />
 
           <div className="relative grid gap-10 p-5 sm:p-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:p-14">

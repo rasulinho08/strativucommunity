@@ -2,7 +2,9 @@ import { HttpStatus, Injectable } from '@nestjs/common';
 import type { ChangePasswordInput, UpdateProfileDto } from '@strativu/shared';
 import { PasswordService } from '#/auth/password.service.js';
 import { SessionsService } from '#/auth/sessions.service.js';
+import { ActivityService } from '#/activity/activity.service.js';
 import { ApiException } from '#/common/api.exception.js';
+import type { ClientContext } from '#/common/client-context.js';
 import type { Member } from '#/generated/prisma/client.js';
 import { MembersService } from '#/members/members.service.js';
 import { PrismaService } from '#/prisma/prisma.service.js';
@@ -14,16 +16,27 @@ export class AccountService {
     private readonly passwords: PasswordService,
     private readonly sessions: SessionsService,
     private readonly prisma: PrismaService,
+    private readonly activity: ActivityService,
   ) {}
 
-  updateProfile(memberId: string, input: UpdateProfileDto): Promise<Member> {
-    return this.members.updateProfile(memberId, input);
+  async updateProfile(
+    memberId: string,
+    input: UpdateProfileDto,
+    client?: ClientContext,
+  ): Promise<Member> {
+    const member = await this.members.updateProfile(memberId, input);
+    await this.activity.recordAuth('profile_updated', client, {
+      memberId: member.id,
+      email: member.email,
+    });
+    return member;
   }
 
   async changePassword(
     member: Member,
     currentSessionHash: string,
     input: ChangePasswordInput,
+    client?: ClientContext,
   ): Promise<void> {
     await this.assertPassword(member, input.currentPassword);
     await this.prisma.member.update({
@@ -32,9 +45,13 @@ export class AccountService {
     });
     // Anyone else signed in with the old password is signed out; this browser stays in.
     await this.sessions.revokeAll(member.id, currentSessionHash);
+    await this.activity.recordAuth('password_changed', client, {
+      memberId: member.id,
+      email: member.email,
+    });
   }
 
-  async deleteAccount(member: Member, password: string): Promise<void> {
+  async deleteAccount(member: Member, password: string, client?: ClientContext): Promise<void> {
     await this.assertPassword(member, password);
     if (member.role === 'admin') {
       const admins = await this.prisma.member.count({ where: { role: 'admin' } });
@@ -46,8 +63,9 @@ export class AccountService {
         );
       }
     }
-    // Sessions are removed by the ON DELETE CASCADE relation.
+    // Sessions are removed by the ON DELETE CASCADE relation; the log keeps the email only.
     await this.prisma.member.delete({ where: { id: member.id } });
+    await this.activity.recordAuth('account_deleted', client, { email: member.email });
   }
 
   private async assertPassword(member: Member, password: string): Promise<void> {

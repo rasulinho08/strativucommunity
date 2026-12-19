@@ -5,40 +5,52 @@ Use the utilities they generate (`bg-canvas`, `text-fg-muted`, `border-field`, �
 
 ## Color
 
-| Token           | Value     | Use                                                 | Contrast                          |
-| --------------- | --------- | --------------------------------------------------- | --------------------------------- |
-| `canvas`        | `#05080F` | Page background                                     | —                                 |
-| `surface`       | `#0A1A33` | Panels, selected choices                            | —                                 |
-| `primary`       | `#0B62D6` | Fill of primary buttons, checked boxes              | `fg` on it: 5.0:1                 |
-| `primary-hover` | `#0A56BD` | Primary button hover                                | `fg` on it: 6.1:1                 |
-| `accent`        | `#22C5FF` | Links, focus ring, selected-pill border, highlights | 10.0:1 on canvas                  |
-| `fg`            | `#EAF2FF` | Body text and headings                              | 17.8:1 on canvas                  |
-| `fg-muted`      | `#9DB2D3` | Secondary text, hints                               | 9.3:1 on canvas, 8.1:1 on surface |
-| `field`         | `#4A6A9C` | Borders of inputs and choice pills                  | 3.2:1 on surface (WCAG 1.4.11)    |
-| `line`          | `#17325C` | Decorative dividers only                            | —                                 |
-| `danger`        | `#FF8F8F` | Error text and borders                              | 7.9:1 on surface                  |
-| `success`       | `#5BE3A6` | Reserved for success states                         | 12.4:1 on canvas                  |
+Two themes with the same token names, matching strativu.com: light (default, `:root`) and dark
+(`html.dark`, set before paint by `ThemeScript` from the saved choice or the OS setting). Raw
+values live only in `globals.css`; components use the utilities.
+
+| Token                  | Light     | Dark      | Use                                             |
+| ---------------------- | --------- | --------- | ----------------------------------------------- |
+| `canvas`               | `#FAFBFD` | `#03060D` | Page background                                 |
+| `canvas-2`             | `#F2F5F9` | `#060B16` | Footer, preview backgrounds                     |
+| `surface` / `-2/-3`    | `#FFFFFF` | `#0A1120` | Cards, panels; `-2/-3` for hovers and pills     |
+| `fg`                   | `#0A0E16` | `#EAEFF6` | Text and headings                               |
+| `fg-muted`             | `#4B566A` | `#A0ABBC` | Secondary text                                  |
+| `fg-subtle`            | `#646E81` | `#7F8B9D` | Captions, meta (large or non-essential text)    |
+| `line` / `line-strong` | `#E2E7EF` | `#1A2740` | Dividers; `line-strong` for outlined buttons    |
+| `field`                | `#7B8698` | `#55678A` | Input and checkbox borders (≥ 3:1)              |
+| `primary`              | `#0A6FE0` | `#6E97EA` | Primary button fill, chart lines, active states |
+| `on-primary`           | `#FFFFFF` | `#04070D` | Text on `primary`                               |
+| `primary-soft`         | `#E8F0FE` | `#0E1F37` | Selected pills, active admin nav                |
+| `accent`               | `#0159C5` | `#A9C1F2` | Links, eyebrows, focus ring                     |
+| `danger` / `-soft`     | `#B4442F` | `#E8927C` | Errors and destructive actions                  |
+| `success` / `-soft`    | `#17845C` | `#4FBF8E` | Success, "online" indicators                    |
 
 Rules:
 
-- **Never use `primary` as text** on the dark background (3.6:1). Links use `accent`.
-- **The brand gradient (accent → primary) never sits behind text.** Light text fails contrast on its cyan end. Use it for strokes, edges, nodes and the value path. Primary buttons show it as a cyan top edge on a solid `primary` fill.
-- `line` is too faint for control boundaries. Inputs and pills use `field`.
+- Text on `primary` always uses `text-on-primary` (it flips between themes).
+- Links use `accent`, never `primary`, so they keep AA contrast in both themes.
+- `line` is too faint for control boundaries. Inputs use `field`.
+- Shadows: `shadow-1` (cards), `shadow-2` (raised panels), `shadow-3` (overlays).
 
 ## Type
 
-One family, Noto Sans (`next/font`, latin + latin-ext for ə ğ ı ö ş ç ü).
+Manrope (variable, self-hosted via `@fontsource-variable/manrope`, covers ə ğ ı ö ş ç ü) for all
+text, JetBrains Mono for small uppercase labels (`eyebrow` utility) and codes, as on strativu.com.
+No request goes to Google Fonts.
 
-| Role                        | Utility                     | Size                                    |
-| --------------------------- | --------------------------- | --------------------------------------- |
-| Display (hero h1)           | `font-display text-display` | 40 → 72px, condensed width (87.5%), 600 |
-| Title (page h1, section h2) | `font-display text-title`   | 36 → 48px                               |
-| Heading                     | `text-heading`              | 24px                                    |
-| Lead                        | `text-lead`                 | 21px                                    |
-| Body                        | (default)                   | 16px / 1.6                              |
-| Small                       | `text-sm`                   | 14px                                    |
+| Role                        | Utility                     | Size                   |
+| --------------------------- | --------------------------- | ---------------------- |
+| Display (hero h1)           | `font-display text-display` | 40 → 72px, 600         |
+| Title (page h1, section h2) | `font-display text-title`   | 32 → 52px, 600         |
+| Heading                     | `text-heading`              | 24px                   |
+| Lead                        | `text-lead`                 | 21px                   |
+| Eyebrow                     | `eyebrow`                   | 12px mono, uppercase   |
+| Body                        | (default)                   | 16px / 1.6, weight 450 |
+| Small                       | `text-sm`                   | 14px                   |
 
-Keep measure under ~60ch (`max-w-[56ch]` etc.). No all-caps labels. Language codes (AZ/EN) are the only exception.
+Buttons and nav items are pills (`rounded-full`); fields 12px (`rounded-control`); cards 18px
+(`rounded-panel`). The header is a floating pill, like strativu.com's.
 
 ## Shape and motion
 

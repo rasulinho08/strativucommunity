@@ -2,48 +2,122 @@
 
 /* The site has one theme (dark), set by class="dark" on <html>. This keeps third-party
    components' `dark:` utilities on even when the operating system is in light mode. */
+/* Light by default, dark when <html> has class="dark" (set before paint by ThemeScript from the
+   saved choice or the OS setting). Colour values match strativu.com so both sites read as one. */
 @custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --canvas: #fafbfd;
+  --canvas-2: #f2f5f9;
+  --surface: #ffffff;
+  --surface-2: #f3f6fa;
+  --surface-3: #e9eef5;
+  --fg: #0a0e16;
+  --fg-muted: #4b566a;
+  --fg-subtle: #646e81;
+  --line: #e2e7ef;
+  --line-strong: #cfd7e2;
+  --field: #7b8698;
+  --primary: #0a6fe0;
+  --primary-hover: #0159c5;
+  --primary-soft: #e8f0fe;
+  --primary-line: #bdd4fc;
+  --on-primary: #ffffff;
+  --accent: #0159c5;
+  --danger: #b4442f;
+  --danger-soft: #fbeae5;
+  --success: #17845c;
+  --success-soft: #e2f5ec;
+  --shadow-1: 0 1px 2px #0a0e160d, 0 1px 1px #0a0e1608;
+  --shadow-2: 0 1px 2px #0a0e160d, 0 8px 20px -12px #0a0e162e;
+  --shadow-3: 0 1px 3px #0a0e1612, 0 30px 60px -34px #0a0e1659;
+  --brand-grad: linear-gradient(120deg, #03c1fd 0%, #0a8beb 45%, #0159c5 100%);
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: #03060d;
+  --canvas-2: #060b16;
+  --surface: #0a1120;
+  --surface-2: #101a2c;
+  --surface-3: #16223a;
+  --fg: #eaeff6;
+  --fg-muted: #a0abbc;
+  --fg-subtle: #7f8b9d;
+  --line: #1a2740;
+  --line-strong: #27395a;
+  --field: #55678a;
+  --primary: #6e97ea;
+  --primary-hover: #a9c1f2;
+  --primary-soft: #0e1f37;
+  --primary-line: #1e3a63;
+  --on-primary: #04070d;
+  --accent: #a9c1f2;
+  --danger: #e8927c;
+  --danger-soft: #2a1512;
+  --success: #4fbf8e;
+  --success-soft: #0d2219;
+  --shadow-1: 0 1px 2px #00000080;
+  --shadow-2: 0 1px 2px #00000080, 0 10px 24px -14px #000000e6;
+  --shadow-3: 0 1px 3px #00000099, 0 32px 70px -36px #000000;
+  --brand-grad: linear-gradient(120deg, #8faeee 0%, #6e97ea 100%);
+  color-scheme: dark;
+}
 
 /*
  * Strativu Community design tokens. See apps/web/DESIGN_SYSTEM.md for usage rules.
- * Contrast (WCAG): fg 17.8:1, fg-muted 9.3:1, accent 10.0:1 on canvas;
- * fg on primary 5.0:1; field border 3.2:1 on surface (non-text minimum 3:1).
+ * Contrast (WCAG AA) holds in both themes: fg ≥ 15:1, fg-muted ≥ 6.9:1 on canvas;
+ * on-primary on primary ≥ 4.6:1; field border ≥ 3:1 (non-text minimum).
  */
-@theme {
-  /* Brand */
-  --color-canvas: #05080f;
-  --color-surface: #0a1a33;
-  --color-primary: #0b62d6;
-  --color-primary-hover: #0a56bd;
-  --color-accent: #22c5ff;
-  --color-fg: #eaf2ff;
-
-  /* Derived */
-  --color-fg-muted: #9db2d3;
-  --color-line: #17325c; /* decorative dividers only, never a control boundary */
-  --color-field: #4a6a9c; /* borders of inputs and choice pills */
-  --color-danger: #ff8f8f;
-  --color-success: #5be3a6;
-
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-canvas-2: var(--canvas-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-line: var(--line); /* decorative dividers only, never a control boundary */
+  --color-line-strong: var(--line-strong);
+  --color-field: var(--field); /* borders of inputs and choice pills */
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-line: var(--primary-line);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --shadow-1: var(--shadow-1);
+  --shadow-2: var(--shadow-2);
+  --shadow-3: var(--shadow-3);
   /* The logo gradient. Strokes, edges and the value path only: never behind text. */
-  --gradient-brand: linear-gradient(135deg, var(--color-accent), var(--color-primary));
+  --gradient-brand: var(--brand-grad);
+}
 
-  /* Type: Noto Sans, one family. Display text uses the condensed width axis. */
-  --font-sans: var(--font-noto-sans), ui-sans-serif, system-ui, sans-serif;
-  --text-display: clamp(2.5rem, 1.5rem + 3.4vw, 5.5rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.025em;
-  --text-title: clamp(2.25rem, 1.9rem + 1.4vw, 3rem);
-  --text-title--line-height: 1.08;
-  --text-title--letter-spacing: -0.02em;
+@theme {
+  /* Type: Manrope for everything, JetBrains Mono for small labels (eyebrows, codes), as on
+     strativu.com. Both are self-hosted (@fontsource), so no request leaves our domain. */
+  --font-sans:
+    'Manrope Variable', Manrope, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-display: clamp(2.5rem, 1.6rem + 3vw, 4.5rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.032em;
+  --text-title: clamp(2rem, 1.6rem + 1.4vw, 3.25rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.024em;
   --text-heading: 1.5rem;
   --text-heading--line-height: 1.25;
   --text-lead: 1.3125rem;
   --text-lead--line-height: 1.5;
 
-  /* Shape: radius encodes hierarchy (controls < panels), pills for choices. */
-  --radius-control: 0.625rem;
-  --radius-panel: 1.25rem;
+  /* Shape: as on strativu.com — pill buttons and nav, 12px fields, 18px cards. */
+  --radius-control: 0.75rem;
+  --radius-panel: 1.125rem;
 
   /* Motion */
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
@@ -72,10 +146,6 @@
 }
 
 @layer base {
-  :root {
-    color-scheme: dark;
-  }
-
   html {
     background-color: var(--color-canvas);
     color: var(--color-fg);
@@ -88,12 +158,21 @@
     background-color: var(--color-canvas);
     font-family: var(--font-sans);
     font-size: 1rem;
+    font-weight: 450;
     line-height: 1.6;
+    transition: background-color 0.2s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
   }
 
   ::selection {
     background-color: var(--color-primary);
-    color: var(--color-fg);
+    color: var(--color-on-primary);
   }
 
   /* One visible, consistent focus style for every interactive element. */
@@ -135,6 +214,15 @@ body:has([data-channel-dock]) footer {
 }
 
 @utility font-display {
-  font-stretch: 87.5%;
   font-weight: 600;
+}
+
+/* Small uppercase mono label above section titles ("What Strativu is" on strativu.com). */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-accent);
 }

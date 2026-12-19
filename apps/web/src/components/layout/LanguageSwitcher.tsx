@@ -25,8 +25,8 @@ export function LanguageSwitcher() {
                 lang={code}
                 aria-current={active ? 'true' : undefined}
                 className={cn(
-                  'flex min-h-9 min-w-11 items-center justify-center rounded-full px-3 font-semibold uppercase',
-                  active ? 'bg-surface text-fg' : 'text-fg-muted hover:text-fg',
+                  'flex min-h-9 min-w-10 items-center justify-center rounded-full px-2.5 uppercase',
+                  active ? 'bg-surface-3/80 font-semibold text-fg' : 'text-fg-muted hover:text-fg',
                 )}
               >
                 <span aria-hidden="true">{code}</span>

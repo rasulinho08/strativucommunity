@@ -35,7 +35,7 @@ export function AuthShell({
           aria-hidden="true"
           className={cn(
             'pointer-events-none relative hidden overflow-hidden rounded-panel border border-line lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:block',
-            'bg-[radial-gradient(120%_80%_at_0%_0%,rgb(11_98_214/0.30),transparent_60%),linear-gradient(160deg,var(--color-surface),var(--color-canvas))]',
+            'bg-[radial-gradient(120%_80%_at_0%_0%,color-mix(in_oklab,var(--color-primary)_30%,transparent),transparent_60%),linear-gradient(160deg,var(--color-surface),var(--color-canvas))]',
           )}
         >
           <Constellation className="absolute right-[-22%] bottom-[-18%] w-[105%] opacity-75" />
@@ -46,7 +46,7 @@ export function AuthShell({
         </div>
 
         <div className="relative z-10 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
-          <div className="rounded-panel border border-line bg-surface/80 p-5 shadow-[0_30px_80px_-40px_rgb(11_98_214/0.6)] sm:p-8 md:p-10">
+          <div className="rounded-panel border border-line bg-surface/80 p-5 shadow-[0_30px_80px_-40px_color-mix(in_oklab,var(--color-primary)_60%,transparent)] sm:p-8 md:p-10">
             {children}
           </div>
         </div>

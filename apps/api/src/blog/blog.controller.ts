@@ -25,11 +25,15 @@ import {
   type BlogList,
   type BlogPost,
 } from '@strativu/shared';
+import { ActivityService } from '#/activity/activity.service.js';
 import { AdminOnly, CurrentMember } from '#/auth/auth.guard.js';
+import { Client, type ClientContext } from '#/common/client-context.js';
 import { createZodDto } from '#/common/zod-validation.pipe.js';
 import type { Member } from '#/generated/prisma/client.js';
 import { BlogImportService } from './blog-import.service.js';
 import { BlogService } from './blog.service.js';
+
+const blogTarget = (post: AdminBlogPost) => ({ type: 'blog', id: post.id, label: post.title });
 
 class ListQuery extends createZodDto(blogListQuerySchema) {}
 class AdminListQuery extends createZodDto(adminBlogListQuerySchema) {}
@@ -65,6 +69,7 @@ export class AdminBlogController {
   constructor(
     private readonly blog: BlogService,
     private readonly imports: BlogImportService,
+    private readonly activity: ActivityService,
   ) {}
 
   @Get('posts')
@@ -82,45 +87,70 @@ export class AdminBlogController {
   @Post('posts')
   @ApiOperation({ summary: 'Write a post (or add a link card by hand)' })
   @ApiBody({ schema: CreatePostBody.jsonSchema })
-  create(@Body() body: CreatePostBody): Promise<AdminBlogPost> {
-    return this.blog.create(body);
+  async create(
+    @Body() body: CreatePostBody,
+    @CurrentMember() actor: Member,
+    @Client() client: ClientContext,
+  ): Promise<AdminBlogPost> {
+    const post = await this.blog.create(body);
+    await this.activity.audit(actor, 'blog.create', client, blogTarget(post));
+    return post;
   }
 
   @Patch('posts/:id')
   @ApiOperation({ summary: 'Edit, publish or unpublish a post' })
   @ApiBody({ schema: UpdatePostBody.jsonSchema })
-  update(
+  async update(
     @Param('id', new ParseUUIDPipe()) id: string,
     @Body() body: UpdatePostBody,
+    @CurrentMember() actor: Member,
+    @Client() client: ClientContext,
   ): Promise<AdminBlogPost> {
-    return this.blog.update(id, body);
+    const post = await this.blog.update(id, body);
+    await this.activity.audit(actor, 'blog.update', client, blogTarget(post));
+    return post;
   }
 
   @Delete('posts/:id')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'Delete a post' })
-  remove(@Param('id', new ParseUUIDPipe()) id: string): Promise<void> {
-    return this.blog.remove(id);
+  async remove(
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @CurrentMember() actor: Member,
+    @Client() client: ClientContext,
+  ): Promise<void> {
+    const post = await this.blog.get(id);
+    await this.blog.remove(id);
+    await this.activity.audit(actor, 'blog.delete', client, blogTarget(post));
   }
 
   @Post('import/medium')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Import the latest articles of a Medium author or publication (RSS)' })
   @ApiBody({ schema: ImportMediumBody.jsonSchema })
-  importMedium(
+  async importMedium(
     @Body() body: ImportMediumBody,
     @CurrentMember() member: Member,
+    @Client() client: ClientContext,
   ): Promise<BlogImportResult> {
-    return this.imports.importMedium(body, member.name);
+    const result = await this.imports.importMedium(body, member.name);
+    await this.activity.audit(member, 'blog.import_medium', client, {
+      type: 'medium',
+      label: `${body.source} (+${result.created})`,
+    });
+    return result;
   }
 
   @Post('import/link')
   @ApiOperation({ summary: 'Add a LinkedIn post or article as a link card' })
   @ApiBody({ schema: ImportLinkBody.jsonSchema })
-  importLink(
+  async importLink(
     @Body() body: ImportLinkBody,
     @CurrentMember() member: Member,
+    @Client() client: ClientContext,
   ): Promise<AdminBlogPost> {
-    return this.imports.importLink(body, member.name);
+    const post = await this.imports.importLink(body, member.name);
+    await this.activity.audit(member, 'blog.import_link', client, blogTarget(post));
+    return post;
   }
 }

@@ -4,9 +4,9 @@ import { notFound } from 'next/navigation';
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { AdminMemberControls } from '@/components/admin/AdminMemberControls';
+import { MemberActivityPanel } from '@/components/admin/MemberActivityPanel';
 import { Avatar } from '@/components/ui/Avatar';
 import { Badge } from '@/components/ui/Badge';
-import { Container } from '@/components/ui/Container';
 import { Icon } from '@/components/ui/Icon';
 import { Panel } from '@/components/ui/Panel';
 import { Link } from '@/i18n/navigation';
@@ -92,9 +92,9 @@ export default async function AdminMemberPage({
   ];
 
   return (
-    <Container className="flex flex-col gap-8 pt-8 pb-8 md:pt-12">
+    <div className="flex flex-col gap-8 pb-8">
       <Link
-        href="/admin"
+        href="/admin/members"
         className="inline-flex min-h-11 items-center gap-2 self-start rounded-control text-sm font-semibold text-accent hover:underline"
       >
         <Icon name="arrowLeft" />
@@ -139,6 +139,8 @@ export default async function AdminMemberPage({
           <AdminMemberControls member={member} />
         </Panel>
       </div>
-    </Container>
+
+      <MemberActivityPanel memberId={member.id} />
+    </div>
   );
 }

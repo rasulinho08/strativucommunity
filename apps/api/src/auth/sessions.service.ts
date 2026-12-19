@@ -1,12 +1,16 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { Injectable } from '@nestjs/common';
+import type { ClientContext } from '#/common/client-context.js';
 import { AppConfigService } from '#/config/app-config.service.js';
 import type { Member } from '#/generated/prisma/client.js';
 import { PrismaService } from '#/prisma/prisma.service.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-/** Don't write lastUsedAt on every request. */
-const TOUCH_INTERVAL_MS = 60 * 60 * 1000;
+/**
+ * Don't write lastUsedAt on every request, but often enough that "online now" in the admin
+ * panel (ONLINE_WINDOW_MINUTES) is accurate.
+ */
+const TOUCH_INTERVAL_MS = 2 * 60 * 1000;
 
 export function hashToken(token: string): string {
   return createHash('sha256').update(token).digest('hex');
@@ -27,7 +31,10 @@ export class SessionsService {
     return this.config.get('SESSION_TTL_DAYS') * DAY_MS;
   }
 
-  async create(memberId: string, userAgent?: string): Promise<{ token: string; expiresAt: Date }> {
+  async create(
+    memberId: string,
+    client?: Pick<ClientContext, 'userAgent' | 'ipMasked' | 'country'>,
+  ): Promise<{ token: string; expiresAt: Date }> {
     const token = randomBytes(32).toString('base64url');
     const expiresAt = new Date(Date.now() + this.ttlMs);
     await this.prisma.session.create({
@@ -35,7 +42,9 @@ export class SessionsService {
         tokenHash: hashToken(token),
         memberId,
         expiresAt,
-        userAgent: userAgent?.slice(0, 300) ?? null,
+        userAgent: client?.userAgent?.slice(0, 300) ?? null,
+        ipMasked: client?.ipMasked ?? null,
+        country: client?.country ?? null,
       },
     });
     // Opportunistic cleanup of this member's expired sessions.
@@ -65,8 +74,15 @@ export class SessionsService {
     return { member: session.member, tokenHash };
   }
 
-  async revoke(token: string): Promise<void> {
-    await this.prisma.session.deleteMany({ where: { tokenHash: hashToken(token) } });
+  /** Sign this browser out. Returns whose session it was (for the activity log). */
+  async revoke(token: string): Promise<{ memberId: string; email: string } | null> {
+    const session = await this.prisma.session.findUnique({
+      where: { tokenHash: hashToken(token) },
+      include: { member: { select: { email: true } } },
+    });
+    if (!session) return null;
+    await this.prisma.session.deleteMany({ where: { id: session.id } });
+    return { memberId: session.memberId, email: session.member.email };
   }
 
   /** Sign a member out everywhere, optionally keeping the current session. */

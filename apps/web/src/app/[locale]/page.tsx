@@ -60,7 +60,7 @@ export default function HomePage({ params }: { params: Promise<{ locale: Locale 
             </div>
           </div>
 
-          <div className="relative overflow-hidden rounded-panel border border-line bg-[linear-gradient(160deg,rgb(10_26_51/0.85),rgb(5_8_15/0.6))] p-6 sm:p-10">
+          <div className="relative overflow-hidden rounded-panel border border-line bg-[linear-gradient(160deg,color-mix(in_oklab,var(--color-surface)_85%,transparent),color-mix(in_oklab,var(--color-canvas)_60%,transparent))] p-6 sm:p-10">
             <Constellation className="absolute top-[-10%] right-[-25%] w-[110%] opacity-50" />
             <ValuePath className="relative" />
           </div>

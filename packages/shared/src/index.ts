@@ -3,5 +3,8 @@ export * from './members.js';
 export * from './auth.js';
 export * from './admin.js';
 export * from './blog.js';
+export * from './activity.js';
+export * from './analytics.js';
+export * from './newsletter.js';
 export * from './errors.js';
 export * from './health.js';

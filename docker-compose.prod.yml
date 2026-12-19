@@ -12,8 +12,18 @@ x-api-env: &api-env
   DATABASE_PROVIDER: postgresql
   DATABASE_URL: postgresql://${POSTGRES_USER:-strativu}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.prod}@postgres:5432/${POSTGRES_DB:-strativu_community}?schema=public
   CORS_ORIGINS: ${SITE_URL:?Set SITE_URL in .env.prod}
-  TRUST_PROXY: 'true'
+  TRUST_PROXY: ${TRUST_PROXY:-1}
   SWAGGER_ENABLED: 'false'
+  PROXY_SECRET: ${PROXY_SECRET:?Set PROXY_SECRET in .env.prod}
+  APP_SECRET: ${APP_SECRET:?Set APP_SECRET in .env.prod}
+  PUBLIC_SITE_URL: ${SITE_URL:?Set SITE_URL in .env.prod}
+  SMTP_HOST: ${SMTP_HOST:-}
+  SMTP_PORT: ${SMTP_PORT:-465}
+  SMTP_SECURE: ${SMTP_SECURE:-true}
+  SMTP_USER: ${SMTP_USER:-}
+  SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+  MAIL_FROM: ${MAIL_FROM:-Strativu Community <community@strativu.com>}
+  MAIL_REPLY_TO: ${MAIL_REPLY_TO:-contact@strativu.com}
   COOKIE_SECURE: ${COOKIE_SECURE:-true}
   ADMIN_EMAILS: ${ADMIN_EMAILS:-}
   SESSION_TTL_DAYS: ${SESSION_TTL_DAYS:-30}
@@ -62,7 +72,11 @@ services:
         condition: service_healthy
       migrate:
         condition: service_completed_successfully
-    # Not published: the browser reaches the API only through the web app's /api/v1 proxy.
+    # Published on localhost only, for a reverse proxy on this host (e.g. api.strativu.com when
+    # the website runs on Vercel). Requests without PROXY_SECRET are refused, so only the web app
+    # can use it.
+    ports:
+      - '${API_BIND:-127.0.0.1}:${API_PORT:-4000}:4000'
 
   web:
     build:
@@ -73,6 +87,9 @@ services:
         API_INTERNAL_URL: http://api:4000
     image: strativu-community-web:${IMAGE_TAG:-latest}
     restart: unless-stopped
+    environment:
+      API_INTERNAL_URL: http://api:4000
+      PROXY_SECRET: ${PROXY_SECRET:?Set PROXY_SECRET in .env.prod}
     ports:
       # Bound to localhost by default; the reverse proxy (TLS) in front forwards to this port.
       - '${WEB_BIND:-127.0.0.1}:${WEB_PORT:-3000}:3000'

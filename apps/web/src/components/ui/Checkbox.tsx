@@ -30,7 +30,7 @@ export function Checkbox({ label, error, className, ...props }: CheckboxProps) {
           <svg
             viewBox="0 0 16 16"
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 m-auto hidden size-4 text-fg peer-checked:block"
+            className="pointer-events-none absolute inset-0 m-auto hidden size-4 text-on-primary peer-checked:block"
           >
             <path
               d="M3.5 8.5l3 3 6-7"

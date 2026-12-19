@@ -9,6 +9,7 @@ import {
 import type { Response } from 'express';
 import { Authenticated, CurrentMember, CurrentSessionHash } from '#/auth/auth.guard.js';
 import { clearSessionCookie } from '#/auth/session-cookie.js';
+import { Client, type ClientContext } from '#/common/client-context.js';
 import { createZodDto } from '#/common/zod-validation.pipe.js';
 import { StrictThrottle } from '#/common/throttle.js';
 import { AppConfigService } from '#/config/app-config.service.js';
@@ -36,8 +37,9 @@ export class AccountController {
   async update(
     @CurrentMember() member: Member,
     @Body() body: UpdateProfileBody,
+    @Client() client: ClientContext,
   ): Promise<SessionUser> {
-    return toSessionUser(await this.account.updateProfile(member.id, body));
+    return toSessionUser(await this.account.updateProfile(member.id, body, client));
   }
 
   @Post('password')
@@ -50,8 +52,9 @@ export class AccountController {
     @CurrentMember() member: Member,
     @CurrentSessionHash() sessionHash: string,
     @Body() body: ChangePasswordBody,
+    @Client() client: ClientContext,
   ): Promise<void> {
-    return this.account.changePassword(member, sessionHash, body);
+    return this.account.changePassword(member, sessionHash, body, client);
   }
 
   @Delete()
@@ -62,9 +65,10 @@ export class AccountController {
   async remove(
     @CurrentMember() member: Member,
     @Body() body: DeleteAccountBody,
+    @Client() client: ClientContext,
     @Res({ passthrough: true }) res: Response,
   ): Promise<void> {
-    await this.account.deleteAccount(member, body.password);
+    await this.account.deleteAccount(member, body.password, client);
     clearSessionCookie(res, this.config);
   }
 }

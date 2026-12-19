@@ -65,7 +65,7 @@ export function AdminMemberControls({ member }: { member: AdminMember }) {
     setDeleteError(null);
     try {
       await adminDeleteMember(member.id);
-      router.replace('/admin');
+      router.replace('/admin/members');
     } catch (error) {
       setDeleting(false);
       setDeleteError(errorMessage(error));

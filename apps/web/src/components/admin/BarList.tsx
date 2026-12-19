@@ -28,19 +28,19 @@ export function BarList({ title, rows, formatValue, formatShare }: BarListProps)
           >
             <th
               scope="row"
-              className="w-[42%] pr-3 text-left font-normal text-fg-muted group-hover:text-fg"
+              className="w-[42%] max-w-0 truncate pr-3 text-left font-normal text-fg-muted group-hover:text-fg"
             >
               {row.label}
             </th>
             <td className="w-full">
               <div className="flex items-center gap-3">
-                <div className="h-2.5 flex-1 rounded-full bg-line/60" aria-hidden="true">
+                <div className="h-2 flex-1 rounded-full bg-surface-3" aria-hidden="true">
                   <div
-                    className="h-full rounded-full bg-accent transition-[filter] group-hover:brightness-125"
+                    className="h-full rounded-full bg-primary transition-opacity group-hover:opacity-80"
                     style={{ width: `${(row.value / max) * 100}%`, minWidth: row.value ? 4 : 0 }}
                   />
                 </div>
-                <span className="w-8 text-right font-semibold tabular-nums">
+                <span className="min-w-8 text-right font-semibold tabular-nums">
                   {formatValue(row.value)}
                 </span>
               </div>

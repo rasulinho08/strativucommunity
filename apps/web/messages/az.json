@@ -38,7 +38,8 @@
     "login": "Daxil olun",
     "profile": "Profil",
     "admin": "Admin",
-    "blog": "Bloq"
+    "blog": "Bloq",
+    "home": "Ana səhifə"
   },
   "languageSwitcher": {
     "label": "Dil",
@@ -52,7 +53,9 @@
     "copyright": "© {year} Strativu",
     "navHeading": "İcma",
     "home": "Ana səhifə",
-    "blog": "Bloq"
+    "blog": "Bloq",
+    "legalHeading": "Hüquqi",
+    "tagline": "Öyrən. Tanış ol. Qur."
   },
   "options": {
     "segments": {
@@ -307,7 +310,8 @@
       "previous": "Əvvəlki",
       "next": "Növbəti",
       "you": "(siz)",
-      "tableLabel": "Üzvlər cədvəli"
+      "tableLabel": "Üzvlər cədvəli",
+      "lead": "Üzvləri axtarın, süzün və ixrac edin. Üzvün sessiyalarını və fəaliyyətini görmək üçün onu açın."
     },
     "member": {
       "back": "Bütün üzvlər",
@@ -401,6 +405,293 @@
         "deleteConfirm": "Bəli, yazını sil",
         "deleting": "Silinir…"
       }
+    },
+    "nav": {
+      "label": "Admin bölmələri",
+      "title": "Admin",
+      "overview": "Ümumi baxış",
+      "live": "Canlı",
+      "analytics": "Analitika",
+      "members": "Üzvlər",
+      "activity": "Fəaliyyət jurnalı",
+      "sessions": "Sessiyalar",
+      "newsletter": "Bülleten",
+      "blog": "Bloq",
+      "audit": "Audit jurnalı"
+    },
+    "overview": {
+      "title": "Salam, {name}",
+      "lead": "İcmada nə baş verir: üzvlər, trafik, fəaliyyət və bülleten.",
+      "onlineNow": "{count} nəfər indi onlayn",
+      "kpiTitle": "Əsas göstəricilər",
+      "recentActivity": "Son hesab fəaliyyəti",
+      "seeAll": "Bütün jurnala baxın"
+    },
+    "kpi": {
+      "new": "yeni",
+      "newLabel": "Əvvəlki dövr üçün data yoxdur",
+      "changeLabel": "əvvəlki dövrə nisbətən {change} {direction, select, up {artım} other {azalma}}",
+      "members": "Üzvlər",
+      "newIn30": "30 gündə {count} yeni",
+      "online": "İndi onlayn",
+      "visitorsOnline": "saytda {count} ziyarətçi",
+      "activeMembers": "Aktiv üzvlər",
+      "dauWauMau": "gün / həftə / ay",
+      "signups30": "Qeydiyyat, 30 gün",
+      "views30": "Baxış, 30 gün",
+      "visitors30": "Ziyarətçi, 30 gün",
+      "subscribers": "Bülleten abunəçiləri",
+      "pending": "{count} təsdiq gözləyir",
+      "failedLogins30": "Uğursuz giriş, 30 gün",
+      "logins30": "{count} uğurlu giriş"
+    },
+    "analytics": {
+      "title": "Analitika",
+      "lead": "Öz serverimizdə, cookie-siz toplanan trafik statistikası. Ziyarətçilər hər gün anonim hash ilə sayılır; IP ünvanları saxlanmır.",
+      "rangeLabel": "Dövr",
+      "ranges": {
+        "24h": "24 saat",
+        "7d": "7 gün",
+        "30d": "30 gün",
+        "90d": "90 gün",
+        "365d": "12 ay"
+      },
+      "views": "Baxışlar",
+      "visitors": "Ziyarətçilər",
+      "signups": "Qeydiyyatlar",
+      "pagesPerVisitor": "Ziyarətçi başına səhifə",
+      "conversion": "Qeydiyyat faizi",
+      "conversionHint": "qeydiyyat ÷ ziyarətçi",
+      "visitorsNow": "indi saytda",
+      "trafficTitle": "Trafik, {range}",
+      "signupsTitle": "Yeni üzvlər",
+      "topPages": "Ən çox baxılan səhifələr",
+      "referrers": "Gəldikləri saytlar",
+      "utmSources": "Kampaniya mənbələri (utm_source)",
+      "utmCampaigns": "Kampaniyalar (utm_campaign)",
+      "devices": "Cihazlar",
+      "browsers": "Brauzerlər",
+      "os": "Əməliyyat sistemləri",
+      "countries": "Ölkələr",
+      "languages": "Sayt dili",
+      "noData": "Bu dövr üçün hələ data yoxdur.",
+      "noReferrers": "Hələ başqa saytlardan gələn yoxdur.",
+      "noUtm": "Hələ UTM teqli ziyarət yoxdur.",
+      "noCountries": "Ölkə yalnız hostinq bunu ötürəndə məlum olur.",
+      "privacyNote": "Do Not Track və ya Global Privacy Control aktiv olan ziyarətçilər, botlar və admin səhifələri sayılmır. Baxışlar serverdə təyin edilmiş saxlama müddətindən sonra silinir."
+    },
+    "activity": {
+      "title": "Fəaliyyət jurnalı",
+      "lead": "Qeydiyyat, giriş, uğursuz giriş, çıxış və digər hesab hadisələri. IP-lər maskalanmış saxlanır.",
+      "empty": "Uyğun hadisə yoxdur.",
+      "tableLabel": "Hesab hadisələri",
+      "columns": {
+        "time": "Nə vaxt",
+        "event": "Hadisə",
+        "who": "Kim",
+        "device": "Cihaz",
+        "ip": "IP / ölkə"
+      },
+      "types": {
+        "signup": "Qeydiyyat",
+        "login_success": "Giriş",
+        "login_failed": "Uğursuz giriş",
+        "logout": "Çıxış",
+        "password_changed": "Şifrə dəyişdi",
+        "profile_updated": "Profil yeniləndi",
+        "account_deleted": "Hesab silindi",
+        "session_revoked": "Admin çıxartdı"
+      },
+      "devices": {
+        "desktop": "Kompüter",
+        "mobile": "Telefon",
+        "tablet": "Planşet",
+        "bot": "Bot",
+        "unknown": "Naməlum"
+      },
+      "filtersLabel": "Hadisələri süzün",
+      "search": "Ad, e-poçt və ya IP ilə axtarın",
+      "type": "Hadisə",
+      "allTypes": "Bütün hadisələr",
+      "apply": "Tətbiq et",
+      "clear": "Təmizlə",
+      "count": "{count} hadisə"
+    },
+    "sessions": {
+      "title": "Sessiyalar",
+      "lead": "Üzvlərin daxil olduğu brauzerlər. Sessiyanı bağlasanız, həmin brauzer dərhal hesabdan çıxır.",
+      "empty": "Aktiv sessiya yoxdur.",
+      "tableLabel": "Aktiv sessiyalar",
+      "columns": {
+        "member": "Üzv",
+        "status": "Status",
+        "device": "Cihaz",
+        "lastActive": "Son aktivlik",
+        "signedIn": "Giriş",
+        "actions": "Əməliyyatlar"
+      },
+      "online": "Onlayn",
+      "idle": "Passiv",
+      "revoke": "Sessiyanı bağla",
+      "revoking": "Bağlanır…",
+      "confirm": "Bəli, çıxart",
+      "cancel": "Ləğv et",
+      "filterLabel": "Göstər",
+      "all": "Bütün sessiyalar",
+      "onlineOnly": "İndi onlayn",
+      "count": "{count} sessiya"
+    },
+    "memberActivity": {
+      "sessionsTitle": "{count, plural, =0 {Heç bir cihazda daxil olmayıb} other {# cihazda daxil olub}}",
+      "revokeAll": "Hər yerdən çıxart",
+      "failedWarning": "Son 24 saatda bu hesaba {count} uğursuz giriş cəhdi olub.",
+      "eventsTitle": "Son hesab hadisələri"
+    },
+    "live": {
+      "title": "Canlı",
+      "lead": "İndi saytda kim var. Hər 15 saniyədən bir yenilənir.",
+      "refreshFailed": "Yeniləmək alınmadı. Son data göstərilir.",
+      "updated": "Yeniləndi: {time}",
+      "refresh": "Yenilə",
+      "pause": "Dayandır",
+      "resume": "Davam et",
+      "visitors": "Onlayn ziyarətçi",
+      "members": "Onlayn üzv",
+      "onlineMembers": "Onlayn üzvlər",
+      "noMembers": "Hazırda daxil olmuş üzv yoxdur.",
+      "recentViews": "Son baxışlar (30 dəq)",
+      "noViews": "Son 30 dəqiqədə baxış olmayıb.",
+      "from": "{host} saytından"
+    },
+    "audit": {
+      "title": "Audit jurnalı",
+      "lead": "Adminlərin etdiyi bütün dəyişikliklər: üzvlər, sessiyalar, yazılar, kampaniyalar və ixraclar.",
+      "action": "Əməliyyat",
+      "allActions": "Bütün əməliyyatlar",
+      "apply": "Tətbiq et",
+      "clear": "Təmizlə",
+      "empty": "Hələ heç nə qeydə alınmayıb.",
+      "columns": {
+        "time": "Nə vaxt",
+        "admin": "Admin",
+        "action": "Əməliyyat",
+        "target": "Hədəf",
+        "ip": "IP"
+      },
+      "deletedAdmin": "Silinmiş admin",
+      "actions": {
+        "member_update": "Üzv dəyişdirildi",
+        "member_delete": "Üzv silindi",
+        "session_revoke": "Sessiya bağlandı",
+        "session_revoke_all": "Hər yerdən çıxarıldı",
+        "blog_create": "Yazı yaradıldı",
+        "blog_update": "Yazı redaktə edildi",
+        "blog_delete": "Yazı silindi",
+        "blog_import_medium": "Medium idxalı",
+        "blog_import_link": "LinkedIn kartı əlavə edildi",
+        "newsletter_campaign_create": "Kampaniya yaradıldı",
+        "newsletter_campaign_update": "Kampaniya redaktə edildi",
+        "newsletter_campaign_delete": "Kampaniya silindi",
+        "newsletter_campaign_send": "Kampaniya göndərildi",
+        "newsletter_campaign_test": "Test məktubu göndərildi",
+        "newsletter_subscriber_delete": "Abunəçi silindi",
+        "members_export": "Üzvlər ixrac edildi",
+        "newsletter_export": "Abunəçilər ixrac edildi"
+      }
+    },
+    "newsletter": {
+      "title": "Bülleten",
+      "lead": "Abunəçilər (ikiqat təsdiq) və e-poçt kampaniyaları.",
+      "newCampaign": "Yeni kampaniya",
+      "back": "Bülletenə qayıt",
+      "mailOk": "E-poçt göndərişi qurulub. Məktublar {from} ünvanından gedir.",
+      "mailMissing": "Serverdə e-poçt göndərişi (SMTP) qurulmayıb, ona görə təsdiq məktubları və kampaniyalar hələ göndərilə bilmir. Yeni abunələr “təsdiq gözləyir” statusunda qalır.",
+      "stats": {
+        "confirmed": "Abunəçilər",
+        "new30": "30 gündə yeni",
+        "pending": "Təsdiq gözləyir",
+        "pendingHint": "30 gündən sonra silinir",
+        "unsubscribed": "Abunəlikdən çıxıb"
+      },
+      "campaigns": "Kampaniyalar",
+      "noCampaigns": "Hələ kampaniya yoxdur.",
+      "sentOn": "Göndərildi: {date}",
+      "createdOn": "Yaradıldı: {date}",
+      "sentCount": "{total} nəfərdən {sent} göndərildi",
+      "campaignStatus": {
+        "draft": "Qaralama",
+        "sending": "Göndərilir",
+        "sent": "Göndərildi",
+        "failed": "Alınmadı"
+      },
+      "subscribers": "Abunəçilər",
+      "count": "({count})",
+      "export": "CSV ixrac et",
+      "filtersLabel": "Abunəçiləri süzün",
+      "search": "E-poçt ilə axtarın",
+      "status": "Status",
+      "allStatuses": "Hamısı",
+      "subscriberStatus": {
+        "pending": "Təsdiq gözləyir",
+        "confirmed": "Abunədir",
+        "unsubscribed": "Çıxıb"
+      },
+      "apply": "Tətbiq et",
+      "clear": "Təmizlə",
+      "noSubscribers": "Uyğun abunəçi yoxdur.",
+      "columns": {
+        "email": "E-poçt",
+        "status": "Status",
+        "language": "Dil",
+        "source": "Mənbə",
+        "date": "Tarix",
+        "actions": "Əməliyyatlar"
+      },
+      "member": "Üzv",
+      "delete": "Sil",
+      "deleteLabel": "{email} ünvanını sil",
+      "deleteConfirm": "Bəli, sil",
+      "cancel": "Ləğv et",
+      "editor": {
+        "newTitle": "Yeni kampaniya",
+        "formLabel": "Kampaniya",
+        "subject": "Mövzu",
+        "preheader": "Önizləmə mətni",
+        "preheaderHint": "Əksər poçt qutularında mövzunun yanında görünür.",
+        "audience": "Kimə",
+        "audienceAll": "Bütün abunəçilər ({count})",
+        "audienceLanguage": "{language} abunəçilər ({count})",
+        "content": "Mətn",
+        "contentHint": "Markdown: # başlıqlar, **qalın**, [keçidlər](https://…), siyahılar, şəkillər ![təsvir](https://…). Abunəlikdən çıxış keçidi avtomatik əlavə olunur.",
+        "create": "Qaralama yarat",
+        "saved": "Qaralama saxlanıldı.",
+        "preview": "Önizləmə",
+        "previewFrom": "Kimdən: Strativu Community",
+        "subjectPlaceholder": "Mövzu",
+        "previewEmpty": "Mətn burada görünəcək.",
+        "sendTitle": "Göndər",
+        "saveFirst": "Göndərməzdən əvvəl dəyişiklikləri saxlayın.",
+        "testEmail": "Testi bu ünvana göndər",
+        "sendTest": "Test göndər",
+        "testSending": "Test göndərilir…",
+        "testSent": "Test {email} ünvanına göndərildi.",
+        "sendBody": "{count, plural, =0 {Kampaniya hələ heç kimə getməyəcək: təsdiqlənmiş abunəçi yoxdur.} other {Kampaniya # təsdiqlənmiş abunəçiyə gedəcək.}} Bunu geri qaytarmaq olmur.",
+        "sendAll": "Hamıya göndər…",
+        "sendConfirm": "Bəli, {count} nəfərə göndər",
+        "sending": "Başlayır…",
+        "sendStarted": "Göndəriş başladı. Səhifəni bağlaya bilərsiniz, arxa planda davam edir.",
+        "mailNotConfigured": "Serverdə e-poçt göndərişi (SMTP) qurulmayıb, ona görə hələ göndərmək olmur.",
+        "notEditable": "Bu kampaniya artıq göndərilib və dəyişdirilə bilməz.",
+        "status": {
+          "sending": "Göndərilir…",
+          "sent": "Göndərildi",
+          "failed": "Göndəriş alınmadı"
+        },
+        "progress": "Göndəriş gedişi",
+        "counts": "{total} nəfərdən {sent} göndərildi, {failed} alınmadı",
+        "delete": "Kampaniyanı sil",
+        "deleteConfirm": "Bəli, sil"
+      }
     }
   },
   "channels": {
@@ -458,6 +749,342 @@
     "languages": {
       "az": "Azərbaycanca",
       "en": "English"
+    }
+  },
+  "theme": {
+    "toLight": "Açıq temaya keçin",
+    "toDark": "Qaranlıq temaya keçin"
+  },
+  "newsletter": {
+    "eyebrow": "Bülleten",
+    "title": "İcma xəbərləri, tədbirlər və ən yaxşı yazılar — ayda bir-iki dəfə",
+    "lead": "Spam yoxdur. İstənilən məktubdan bir kliklə abunəlikdən çıxa bilərsiniz.",
+    "form": {
+      "emailLabel": "E-poçt",
+      "placeholder": "siz@example.com",
+      "submit": "Abunə olun",
+      "sending": "Abunə olunur…",
+      "emailInvalid": "Düzgün e-poçt ünvanı yazın, məsələn ad@example.com.",
+      "consent": "Strativu Community bülletenini almağa razıyam. <privacy>Məxfilik siyasətinə</privacy> baxın.",
+      "consentRequired": "Bülletenə razılıq üçün xananı işarələyin.",
+      "success": "Az qaldı: sizə məktub göndərdik. Abunəliyi təsdiqləmək üçün məktubdakı keçidə klikləyin."
+    },
+    "invalidLink": "Bu keçid etibarsızdır və ya vaxtı keçib. İstənilən səhifənin aşağısındakı formadan yenidən abunə olun.",
+    "toBlog": "Bloqu oxuyun",
+    "confirm": {
+      "eyebrow": "Bülleten",
+      "title": "Abunəliyinizi təsdiqləyin",
+      "lead": "Bir klik və siyahıdasınız.",
+      "button": "Abunəliyi təsdiqlə",
+      "busy": "Təsdiqlənir…",
+      "doneTitle": "Abunə oldunuz.",
+      "doneBody": "Bülleten {email} ünvanına gələcək. İstənilən məktubdan abunəlikdən çıxa bilərsiniz."
+    },
+    "unsubscribe": {
+      "eyebrow": "Bülleten",
+      "title": "Abunəlikdən çıxın",
+      "lead": "Bu ünvana bülleten göndərməyi dayandıracağıq. İcma hesabınız (varsa) olduğu kimi qalır.",
+      "button": "Abunəlikdən çıx",
+      "busy": "Çıxılır…",
+      "doneTitle": "Abunəlikdən çıxdınız.",
+      "doneBody": "Artıq {email} ünvanına bülleten göndərməyəcəyik."
+    }
+  },
+  "legal": {
+    "eyebrow": "Hüquqi",
+    "contents": "Mündəricat",
+    "otherDocs": "Hüquqi sənədlər",
+    "nav": {
+      "privacy": "Məxfilik siyasəti",
+      "terms": "İstifadə şərtləri",
+      "cookies": "Cookie siyasəti"
+    },
+    "privacy": {
+      "title": "Məxfilik siyasəti",
+      "updated": "Son yenilənmə: 19 dekabr 2026",
+      "intro": "Bu siyasət Strativu Community saytının (community.strativu.com) hansı şəxsi məlumatları topladığını, nə üçün, nə qədər saxladığını və hansı hüquqlarınız olduğunu izah edir. Mümkün qədər az məlumat toplayırıq, analitikanı öz serverimizdə saxlayırıq və məlumatlarınızı heç vaxt satmırıq.",
+      "sections": [
+        {
+          "id": "controller",
+          "title": "Kim məsuliyyət daşıyır",
+          "paragraphs": [
+            "Məlumatların sahibi (operatoru) Strativu-dur, Bakı, Azərbaycan. Məlumatlarınızla bağlı istənilən sual və ya hüquqlarınızdan istifadə üçün contact@strativu.com ünvanına yazın.",
+            "Şəxsi məlumatları Azərbaycan Respublikasının “Fərdi məlumatlar haqqında” Qanununa, Avropa İttifaqındakı ziyarətçilər üçün isə Ümumi Məlumatların Qorunması Reqlamentinə (GDPR) uyğun emal edirik."
+          ]
+        },
+        {
+          "id": "data",
+          "title": "Nə toplayırıq",
+          "paragraphs": ["Hər funksiya üçün yalnız lazım olanı toplayırıq:"],
+          "items": [
+            "Hesab: adınız, e-poçt ünvanınız, sahəniz (məsələn, tələbə və ya proqramçı), maraqlarınız, əlaqə dili, şərtlərə razılıq verdiyiniz vaxt və sayta gəldiyiniz keçidin kampaniya teqləri (utm_source, utm_medium, utm_campaign). Şifrəniz yalnız argon2id hash kimi saxlanır; biz onu oxuya bilmirik.",
+            "Giriş sessiyaları: cookie-də təsadüfi sessiya tokeni (biz yalnız onun hash-ini saxlayırıq), nə vaxt daxil olduğunuz və son aktivliyiniz, brauzer, cihaz növü və əməliyyat sistemi, son hissəsi silinmiş IP ünvanınız (məsələn, 85.132.10.0) və onun aid olduğu ölkə.",
+            "Təhlükəsizlik jurnalı: qeydiyyat, giriş, uğursuz giriş, çıxış, şifrə dəyişikliyi və hesabın silinməsi; hər biri vaxt, istifadə edilən e-poçt, cihaz növü, maskalanmış IP və ölkə ilə. Bu, hesablara hücumları görməyə kömək edir.",
+            "Bülleten: e-poçt ünvanınız, dil, harada abunə olduğunuz və nə vaxt abunə olduğunuz, təsdiqlədiyiniz və ya çıxdığınız.",
+            "Sayt statistikası: hansı səhifənin açıldığı, gəldiyiniz sayt (yalnız domeni), kampaniya teqləri, cihaz növü, brauzer, əməliyyat sistemi, ölkə və səhifənin dili. Bunlar cookie-siz toplanır, 5-ci bölməyə baxın.",
+            "Bizə e-poçtla göndərdiyiniz məktublar."
+          ]
+        },
+        {
+          "id": "purposes",
+          "title": "Nə üçün və hansı əsasla istifadə edirik",
+          "items": [
+            "İcma hesabınızı yaratmaq, idarə etmək və üzvlərə aid səhifələri göstərmək üçün: istədiyiniz xidməti göstərmək üçün lazımdır (müqavilə).",
+            "Bülleten göndərmək üçün: yalnız razılığınızla. Razılığı xananı işarələyib e-poçtla təsdiqləyərək verirsiniz və istənilən vaxt geri götürə bilərsiniz.",
+            "Hesabların və saytın təhlükəsizliyi, sui-istifadənin qarşısını almaq və təkrar giriş cəhdlərini məhdudlaşdırmaq üçün: təhlükəsiz xidmətdə qanuni marağımız.",
+            "Hansı səhifələrin faydalı olduğunu və ziyarətçilərin haradan gəldiyini ümumi şəkildə anlamaq və icmanı yaxşılaşdırmaq üçün: qanuni marağımız. Bu statistika sizi tanımağa imkan vermir.",
+            "Qanuni öhdəlikləri yerinə yetirmək üçün (əgər varsa)."
+          ]
+        },
+        {
+          "id": "analytics",
+          "title": "Cookie-siz statistika",
+          "paragraphs": [
+            "Google Analytics və ya hər hansı üçüncü tərəf izləyicisindən istifadə etmirik. Statistikamız öz serverimizdə işləyir və brauzerinizdə heç bir cookie və ya identifikator saxlamır.",
+            "Ziyarətçiləri gündəlik saymaq üçün server IP ünvanınızı və brauzer məlumatını hər gün dəyişən gizli açarla birləşdirir və yalnız alınan birtərəfli kodu saxlayır. IP ünvanınızın özü saxlanmır, koddan onu bərpa etmək olmur və açar hər gün dəyişdiyi üçün sizi başqa gündə tanıya və ya saytlar arasında izləyə bilmirik.",
+            "Brauzeriniz Do Not Track və ya Global Privacy Control siqnalı göndərirsə, ziyarətiniz ümumiyyətlə qeydə alınmır."
+          ]
+        },
+        {
+          "id": "cookies",
+          "title": "Cookie-lər və brauzer yaddaşı",
+          "paragraphs": [
+            "Yalnız saytın işləməsi üçün lazım olanlardan istifadə edirik: giriş cookie-si, həmçinin tema seçiminiz və sayta gəldiyiniz səhifənin kampaniya teqləri üçün brauzer yaddaşı. Reklam və ya izləmə cookie-lərindən istifadə etmirik, ona görə cookie banneri lazım deyil. Ətraflı məlumat cookie siyasətindədir."
+          ]
+        },
+        {
+          "id": "sharing",
+          "title": "Məlumatları kim emal edir",
+          "paragraphs": [
+            "Şəxsi məlumatları satmırıq və icarəyə vermirik. Onları yalnız saytın bir hissəsini bizim üçün işlədən və onları qorumağa müqavilə ilə borclu olan xidmət təminatçıları ilə paylaşırıq:"
+          ],
+          "items": [
+            "Vercel Inc. saytın özünü (açdığınız səhifələri) host edir.",
+            "Contabo GmbH-dan icarəyə götürdüyümüz öz serverimiz tətbiqi və üzv, bülleten və statistika məlumatlarının saxlandığı verilənlər bazasını işlədir.",
+            "Cloudflare, Inc. domen ad sistemini (DNS) təmin edir.",
+            "Zoho Corporation e-poçtlarımızı (bülleten təsdiqləri və kampaniyalar) göndərir."
+          ]
+        },
+        {
+          "id": "transfers",
+          "title": "Beynəlxalq ötürmə",
+          "paragraphs": [
+            "Bu təminatçıların bəziləri məlumatları Azərbaycandan kənarda, məsələn, Avropa İttifaqında və ya ABŞ-da emal edə bilər. Belə halda təminatçının təqdim etdiyi qoruma vasitələrinə, məsələn, standart müqavilə şərtlərinə əsaslanırıq."
+          ]
+        },
+        {
+          "id": "retention",
+          "title": "Məlumatları nə qədər saxlayırıq",
+          "items": [
+            "Hesab məlumatları: hesabınız olduğu müddətcə. Hesabı silən kimi dərhal silinir.",
+            "Giriş sessiyaları: çıxış edənə və ya sessiyanın vaxtı bitənə qədər (standart olaraq 30 gün).",
+            "Təhlükəsizlik jurnalı: 365 gün.",
+            "Sayt statistikası: təxminən 13 ay (400 gün), sonra avtomatik silinir.",
+            "Bülleten: abunəlikdən çıxana və ya silinməsini istəyənə qədər. Heç vaxt təsdiqlənməyən abunələr 30 gündən sonra silinir.",
+            "Adminlərin etdiyi dəyişikliklərin qeydləri: 2 il."
+          ]
+        },
+        {
+          "id": "rights",
+          "title": "Hüquqlarınız",
+          "paragraphs": ["İstənilən vaxt:"],
+          "items": [
+            "profil səhifənizdə məlumatlarınıza baxa və onları düzəldə bilərsiniz;",
+            "hesabınızı və onun məlumatlarını profil səhifənizdən özünüz silə bilərsiniz;",
+            "istənilən bülleten məktubundakı keçidlə abunəlikdən çıxa bilərsiniz;",
+            "contact@strativu.com ünvanına yazaraq məlumatlarınızın surətini, düzəldilməsini, silinməsini, emalının məhdudlaşdırılmasını və ya ona etiraz etməyi, həmçinin onları daşına bilən formatda almağı tələb edə bilərsiniz;",
+            "verdiyiniz razılığı geri götürə bilərsiniz (bu, əvvəl edilənlərə təsir etmir);",
+            "ölkənizin fərdi məlumatların qorunması orqanına şikayət edə bilərsiniz."
+          ],
+          "note": "Müraciətlərə 30 gün ərzində cavab veririk."
+        },
+        {
+          "id": "security",
+          "title": "Məlumatları necə qoruyuruq",
+          "paragraphs": [
+            "Bütün trafik HTTPS ilə şifrələnir. Şifrələr argon2id ilə hash olunur, sessiya tokenləri yalnız hash kimi saxlanır, giriş cəhdləri məhdudlaşdırılır, IP ünvanları saxlanmazdan əvvəl maskalanır. Üzv məlumatlarını yalnız az sayda admin görə bilər və onların etdiyi hər dəyişiklik qeydə alınır."
+          ]
+        },
+        {
+          "id": "children",
+          "title": "Gənclər",
+          "paragraphs": [
+            "İcma tələbələrə açıqdır. 16 yaşdan kiçiksinizsə, hesab yaratmazdan və ya abunə olmazdan əvvəl valideyninizin və ya qəyyumunuzun razılığını alın."
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "Bu siyasətdə dəyişikliklər",
+          "paragraphs": [
+            "Siyasəti dəyişsək, yuxarıdakı tarixi yeniləyəcəyik, vacib dəyişikliklər barədə isə dəyişiklik qüvvəyə minməzdən əvvəl üzvlərə e-poçtla və ya saytda məlumat verəcəyik."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "Əlaqə",
+          "paragraphs": ["Strativu, Bakı, Azərbaycan — contact@strativu.com"]
+        }
+      ]
+    },
+    "terms": {
+      "title": "İstifadə şərtləri",
+      "updated": "Son yenilənmə: 19 dekabr 2026",
+      "intro": "Bu şərtlər community.strativu.com saytından və Strativu Community-dən istifadə etdiyiniz zaman tətbiq olunur. Hesab yaratmaqla və ya saytdan istifadə etməklə onlarla razılaşırsınız.",
+      "sections": [
+        {
+          "id": "about",
+          "title": "İcma haqqında",
+          "paragraphs": [
+            "Strativu Community tələbələr, proqramçılar, kibertəhlükəsizlik mütəxəssisləri, məhsul yaradanlar, təsisçilər və mentorlar üçün pulsuz icmadır və Strativu (Bakı, Azərbaycan) tərəfindən idarə olunur. Bilik paylaşırıq, tədbirlər təşkil edirik və insanları bir-biri ilə tanış edirik."
+          ]
+        },
+        {
+          "id": "account",
+          "title": "Hesabınız",
+          "items": [
+            "Doğru məlumat verin və onu yenilənmiş saxlayın.",
+            "Şifrənizi gizli saxlayın; hesabınızla edilənlərə görə siz məsuliyyət daşıyırsınız.",
+            "Hər kəs üçün bir hesab.",
+            "16 yaşdan kiçiksinizsə, saytdan istifadəniz üçün valideyninizin və ya qəyyumunuzun razılığı lazımdır.",
+            "Hesabınızı istənilən vaxt profil səhifənizdən silə bilərsiniz."
+          ]
+        },
+        {
+          "id": "conduct",
+          "title": "Bir-birimizə münasibət",
+          "paragraphs": [
+            "Hörmətli, təhlükəsiz və faydalı icma istəyirik. Aşağıdakılar qadağandır:"
+          ],
+          "items": [
+            "kimisə incitmək, hədələmək, təhqir etmək və ya ayrı-seçkilik etmək;",
+            "spam, heç kimin istəmədiyi reklam və ya yanıldıcı məzmun paylaşmaq;",
+            "başqalarının şəxsi məlumatlarını icazəsiz paylaşmaq;",
+            "qanunu pozmaq, başqalarının hüquqlarını pozmaq və ya zərərli proqram yaymaq;",
+            "hesablara və ya sistemlərə daxil olmağa çalışmaq və ya saytın işini pozmaq (təhlükəsizlik araşdırması yalnız yazılı icazəmizlə: contact@strativu.com)."
+          ]
+        },
+        {
+          "id": "content",
+          "title": "Məzmun",
+          "paragraphs": [
+            "Bloq yazıları və saytdakı digər materiallar müəlliflərinə və ya Strativu-ya məxsusdur. Onları oxuya və keçidlərini paylaşa bilərsiniz; tam surətini çıxarmaq üçün müəllifin icazəsi lazımdır. Medium və ya LinkedIn-dən gətirilən yazılar müəlliflərin əsəri olaraq qalır və orijinala keçid verir.",
+            "Dərc etmək üçün bizə məzmun göndərsəniz, onu paylaşmaq hüququnuz olduğunu təsdiqləyir və onu adınızla saytda və kanallarımızda dərc etməyimizə icazə verirsiniz."
+          ]
+        },
+        {
+          "id": "brand",
+          "title": "Adlar və loqolar",
+          "paragraphs": [
+            "“Strativu”, “Strativu Community” və onların loqoları Strativu-ya məxsusdur. İcazəmiz olmadan onlardan sizi dəstəklədiyimizi göstərən şəkildə istifadə etməyin."
+          ]
+        },
+        {
+          "id": "availability",
+          "title": "Əlçatanlıq və dəyişikliklər",
+          "paragraphs": [
+            "Saytın işləməsi üçün çalışırıq, lakin onu “olduğu kimi” təqdim edirik və həmişə fasiləsiz və xətasız işləyəcəyinə zəmanət verə bilmirik. Funksiyaları, tədbirləri və ya saytı dəyişə və ya dayandıra bilərik."
+          ]
+        },
+        {
+          "id": "liability",
+          "title": "Məsuliyyət",
+          "paragraphs": [
+            "Saytdakı məzmun məlumat və öyrənmə məqsədlidir; peşəkar məsləhət deyil. Qanunun icazə verdiyi həddə Strativu saytdan istifadədən yaranan dolayı zərərlərə görə məsuliyyət daşımır. Bu şərtlərdəki heç nə qanunla məhdudlaşdırıla bilməyən məsuliyyəti məhdudlaşdırmır."
+          ]
+        },
+        {
+          "id": "termination",
+          "title": "Hesabın dayandırılması",
+          "paragraphs": [
+            "Kimsə bu şərtləri ciddi və ya təkrar pozarsa, onun hesabını dayandıra və ya silə bilərik. Mümkün olduqda əvvəlcə səbəbini bildirəcəyik."
+          ]
+        },
+        {
+          "id": "law",
+          "title": "Tətbiq olunan hüquq",
+          "paragraphs": [
+            "Bu şərtlər Azərbaycan Respublikasının qanunvericiliyi ilə tənzimlənir. Fikir ayrılığını əvvəlcə danışıqla həll etməyə çalışacağıq; əks halda mübahisələrə Bakı məhkəmələri baxır. Bu, yaşadığınız yerdə istehlakçı kimi malik olduğunuz hüquqlara təsir etmir."
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "Şərtlərdə dəyişikliklər",
+          "paragraphs": [
+            "Bu şərtləri yeniləyə bilərik. Yuxarıdakı tarixi dəyişəcək, vacib dəyişikliklər barədə üzvlərə əvvəlcədən məlumat verəcəyik."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "Əlaqə",
+          "paragraphs": ["Şərtlərlə bağlı suallar: contact@strativu.com"]
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Cookie siyasəti",
+      "updated": "Son yenilənmə: 19 dekabr 2026",
+      "intro": "Bunu qısa saxlayırıq, çünki deyiləsi az şey var: sayt yalnız bir cookie istifadə edir, o da sizi hesabda saxlamaq üçün. Burada heç nə sizi izləmir və ya reklam üçün istifadə olunmur.",
+      "sections": [
+        {
+          "id": "what",
+          "title": "Brauzerinizdə nə saxlayırıq",
+          "table": {
+            "head": ["Ad", "Növ", "Məqsəd", "Müddət"],
+            "rows": [
+              [
+                "strativu_session",
+                "Cookie (zəruri)",
+                "Sizi hesabda saxlayır. Təsadüfi token saxlayır; HttpOnly, yalnız bu sayta göndərilir.",
+                "Çıxış edənə qədər, ən çox 30 gün"
+              ],
+              [
+                "strativu-theme",
+                "Local storage",
+                "Açıq və ya qaranlıq temanı seçdiyinizi yadda saxlayır.",
+                "Siz silənə qədər"
+              ],
+              [
+                "strativu:utm",
+                "Session storage",
+                "Sayta gəldiyiniz səhifənin kampaniya teqlərini yadda saxlayır ki, qeydiyyatla birlikdə saxlanılsın.",
+                "Tabı bağlayana qədər"
+              ],
+              [
+                "strativu:signup-draft",
+                "Session storage",
+                "Dili dəyişsəniz, qeydiyyat formasında yazdıqlarınızı saxlayır.",
+                "Tabı bağlayana və ya qeydiyyatı bitirənə qədər"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "none",
+          "title": "Nədən istifadə etmirik",
+          "paragraphs": [
+            "Analitika cookie-ləri, reklam və ya sosial şəbəkə izləyiciləri və üçüncü tərəf skriptləri yoxdur. Statistikamız öz serverimizdə, cookie-siz toplanır (məxfilik siyasətinə baxın)."
+          ]
+        },
+        {
+          "id": "consent",
+          "title": "Niyə cookie banneri yoxdur",
+          "paragraphs": [
+            "Yuxarıdakıların hamısı istifadə etdiyiniz funksiyalar üçün zəruridir və ya yalnız rahatlığınız üçün öz brauzerinizdə saxlanır, ona görə qanun bunlar üçün razılıq tələb etmir."
+          ]
+        },
+        {
+          "id": "control",
+          "title": "Necə idarə etmək olar",
+          "paragraphs": [
+            "Bunları istənilən vaxt brauzer ayarlarından silə bilərsiniz. Sessiya cookie-sini silsəniz, hesabdan çıxacaqsınız."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "Əlaqə",
+          "paragraphs": ["contact@strativu.com"]
+        }
+      ]
     }
   }
 }

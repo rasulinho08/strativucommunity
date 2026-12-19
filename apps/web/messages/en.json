@@ -38,7 +38,8 @@
     "login": "Log in",
     "profile": "Profile",
     "admin": "Admin",
-    "blog": "Blog"
+    "blog": "Blog",
+    "home": "Home"
   },
   "languageSwitcher": {
     "label": "Language",
@@ -52,7 +53,9 @@
     "copyright": "© {year} Strativu",
     "navHeading": "Community",
     "home": "Home",
-    "blog": "Blog"
+    "blog": "Blog",
+    "legalHeading": "Legal",
+    "tagline": "Learn. Connect. Build."
   },
   "options": {
     "segments": {
@@ -307,7 +310,8 @@
       "previous": "Previous",
       "next": "Next",
       "you": "(you)",
-      "tableLabel": "Members table"
+      "tableLabel": "Members table",
+      "lead": "Search, filter and export members. Open a member to see their sessions and activity."
     },
     "member": {
       "back": "All members",
@@ -401,6 +405,293 @@
         "deleteConfirm": "Yes, delete the post",
         "deleting": "Deleting…"
       }
+    },
+    "nav": {
+      "label": "Admin sections",
+      "title": "Admin",
+      "overview": "Overview",
+      "live": "Live",
+      "analytics": "Analytics",
+      "members": "Members",
+      "activity": "Activity log",
+      "sessions": "Sessions",
+      "newsletter": "Newsletter",
+      "blog": "Blog",
+      "audit": "Audit log"
+    },
+    "overview": {
+      "title": "Hello, {name}",
+      "lead": "What is happening in the community: members, traffic, activity and the newsletter.",
+      "onlineNow": "{count, plural, one {# online now} other {# online now}}",
+      "kpiTitle": "Key numbers",
+      "recentActivity": "Recent account activity",
+      "seeAll": "See the full log"
+    },
+    "kpi": {
+      "new": "new",
+      "newLabel": "No data for the previous period",
+      "changeLabel": "{direction, select, up {up} other {down}} {change} on the previous period",
+      "members": "Members",
+      "newIn30": "{count} new in 30 days",
+      "online": "Online now",
+      "visitorsOnline": "{count, plural, one {# visitor} other {# visitors}} on the site",
+      "activeMembers": "Active members",
+      "dauWauMau": "day / week / month",
+      "signups30": "Sign-ups, 30 days",
+      "views30": "Page views, 30 days",
+      "visitors30": "Visitors, 30 days",
+      "subscribers": "Newsletter subscribers",
+      "pending": "{count} awaiting confirmation",
+      "failedLogins30": "Failed logins, 30 days",
+      "logins30": "{count} successful logins"
+    },
+    "analytics": {
+      "title": "Analytics",
+      "lead": "Cookie-free traffic statistics collected on our own server. Visitors are counted per day with an anonymous hash; no IP addresses are stored.",
+      "rangeLabel": "Period",
+      "ranges": {
+        "24h": "24 hours",
+        "7d": "7 days",
+        "30d": "30 days",
+        "90d": "90 days",
+        "365d": "12 months"
+      },
+      "views": "Page views",
+      "visitors": "Visitors",
+      "signups": "Sign-ups",
+      "pagesPerVisitor": "Pages per visitor",
+      "conversion": "Sign-up rate",
+      "conversionHint": "sign-ups ÷ visitors",
+      "visitorsNow": "visitors right now",
+      "trafficTitle": "Traffic, {range}",
+      "signupsTitle": "New members",
+      "topPages": "Top pages",
+      "referrers": "Referrers",
+      "utmSources": "Campaign sources (utm_source)",
+      "utmCampaigns": "Campaigns (utm_campaign)",
+      "devices": "Devices",
+      "browsers": "Browsers",
+      "os": "Operating systems",
+      "countries": "Countries",
+      "languages": "Site language",
+      "noData": "No data for this period yet.",
+      "noReferrers": "No visits from other sites yet.",
+      "noUtm": "No visits with UTM tags yet.",
+      "noCountries": "Country is only known when the hosting edge provides it.",
+      "privacyNote": "Visitors with Do Not Track or Global Privacy Control turned on, bots and admin pages are not counted. Page views are deleted after the retention period set on the server."
+    },
+    "activity": {
+      "title": "Activity log",
+      "lead": "Sign-ups, logins, failed logins, logouts and other account events. IPs are stored masked.",
+      "empty": "No events match.",
+      "tableLabel": "Account events",
+      "columns": {
+        "time": "When",
+        "event": "Event",
+        "who": "Who",
+        "device": "Device",
+        "ip": "IP / country"
+      },
+      "types": {
+        "signup": "Signed up",
+        "login_success": "Logged in",
+        "login_failed": "Failed login",
+        "logout": "Logged out",
+        "password_changed": "Password changed",
+        "profile_updated": "Profile updated",
+        "account_deleted": "Account deleted",
+        "session_revoked": "Signed out by admin"
+      },
+      "devices": {
+        "desktop": "Desktop",
+        "mobile": "Phone",
+        "tablet": "Tablet",
+        "bot": "Bot",
+        "unknown": "Unknown"
+      },
+      "filtersLabel": "Filter events",
+      "search": "Search by name, email or IP",
+      "type": "Event",
+      "allTypes": "All events",
+      "apply": "Apply",
+      "clear": "Clear",
+      "count": "{count, plural, one {# event} other {# events}}"
+    },
+    "sessions": {
+      "title": "Sessions",
+      "lead": "Browsers where members are signed in. End a session to sign that browser out immediately.",
+      "empty": "No active sessions.",
+      "tableLabel": "Active sessions",
+      "columns": {
+        "member": "Member",
+        "status": "Status",
+        "device": "Device",
+        "lastActive": "Last active",
+        "signedIn": "Signed in",
+        "actions": "Actions"
+      },
+      "online": "Online",
+      "idle": "Idle",
+      "revoke": "End session",
+      "revoking": "Ending…",
+      "confirm": "Yes, sign out",
+      "cancel": "Cancel",
+      "filterLabel": "Show",
+      "all": "All sessions",
+      "onlineOnly": "Online now",
+      "count": "{count, plural, one {# session} other {# sessions}}"
+    },
+    "memberActivity": {
+      "sessionsTitle": "Signed in on {count, plural, =0 {no devices} one {# device} other {# devices}}",
+      "revokeAll": "Sign out everywhere",
+      "failedWarning": "{count, plural, one {# failed login} other {# failed logins}} for this account in the last 24 hours.",
+      "eventsTitle": "Recent account events"
+    },
+    "live": {
+      "title": "Live",
+      "lead": "Who is on the site right now. Updates every 15 seconds.",
+      "refreshFailed": "Couldn't refresh. Showing the last data.",
+      "updated": "Updated {time}",
+      "refresh": "Refresh",
+      "pause": "Pause",
+      "resume": "Resume",
+      "visitors": "Visitors online",
+      "members": "Members online",
+      "onlineMembers": "Members online",
+      "noMembers": "No signed-in members right now.",
+      "recentViews": "Latest page views (30 min)",
+      "noViews": "No page views in the last 30 minutes.",
+      "from": "from {host}"
+    },
+    "audit": {
+      "title": "Audit log",
+      "lead": "Everything admins changed: members, sessions, posts, campaigns and exports.",
+      "action": "Action",
+      "allActions": "All actions",
+      "apply": "Apply",
+      "clear": "Clear",
+      "empty": "Nothing recorded yet.",
+      "columns": {
+        "time": "When",
+        "admin": "Admin",
+        "action": "Action",
+        "target": "Target",
+        "ip": "IP"
+      },
+      "deletedAdmin": "Deleted admin",
+      "actions": {
+        "member_update": "Member changed",
+        "member_delete": "Member deleted",
+        "session_revoke": "Session ended",
+        "session_revoke_all": "Signed out everywhere",
+        "blog_create": "Post created",
+        "blog_update": "Post edited",
+        "blog_delete": "Post deleted",
+        "blog_import_medium": "Medium import",
+        "blog_import_link": "LinkedIn card added",
+        "newsletter_campaign_create": "Campaign created",
+        "newsletter_campaign_update": "Campaign edited",
+        "newsletter_campaign_delete": "Campaign deleted",
+        "newsletter_campaign_send": "Campaign sent",
+        "newsletter_campaign_test": "Test email sent",
+        "newsletter_subscriber_delete": "Subscriber erased",
+        "members_export": "Members exported",
+        "newsletter_export": "Subscribers exported"
+      }
+    },
+    "newsletter": {
+      "title": "Newsletter",
+      "lead": "Subscribers (double opt-in) and email campaigns.",
+      "newCampaign": "New campaign",
+      "back": "Back to the newsletter",
+      "mailOk": "Email sending is set up. Emails go from {from}.",
+      "mailMissing": "Email sending is not set up on the server (SMTP), so confirmation emails and campaigns can't be sent yet. New sign-ups wait as “awaiting confirmation”.",
+      "stats": {
+        "confirmed": "Subscribers",
+        "new30": "New in 30 days",
+        "pending": "Awaiting confirmation",
+        "pendingHint": "deleted after 30 days",
+        "unsubscribed": "Unsubscribed"
+      },
+      "campaigns": "Campaigns",
+      "noCampaigns": "No campaigns yet.",
+      "sentOn": "Sent {date}",
+      "createdOn": "Created {date}",
+      "sentCount": "{sent} of {total} sent",
+      "campaignStatus": {
+        "draft": "Draft",
+        "sending": "Sending",
+        "sent": "Sent",
+        "failed": "Failed"
+      },
+      "subscribers": "Subscribers",
+      "count": "({count})",
+      "export": "Export CSV",
+      "filtersLabel": "Filter subscribers",
+      "search": "Search by email",
+      "status": "Status",
+      "allStatuses": "All",
+      "subscriberStatus": {
+        "pending": "Awaiting confirmation",
+        "confirmed": "Subscribed",
+        "unsubscribed": "Unsubscribed"
+      },
+      "apply": "Apply",
+      "clear": "Clear",
+      "noSubscribers": "No subscribers match.",
+      "columns": {
+        "email": "Email",
+        "status": "Status",
+        "language": "Language",
+        "source": "Source",
+        "date": "Date",
+        "actions": "Actions"
+      },
+      "member": "Member",
+      "delete": "Erase",
+      "deleteLabel": "Erase {email}",
+      "deleteConfirm": "Yes, erase",
+      "cancel": "Cancel",
+      "editor": {
+        "newTitle": "New campaign",
+        "formLabel": "Campaign",
+        "subject": "Subject",
+        "preheader": "Preview text",
+        "preheaderHint": "Shown next to the subject in most inboxes.",
+        "audience": "Send to",
+        "audienceAll": "All subscribers ({count})",
+        "audienceLanguage": "{language} subscribers ({count})",
+        "content": "Text",
+        "contentHint": "Markdown: # headings, **bold**, [links](https://…), lists, images ![alt](https://…). An unsubscribe link is added automatically.",
+        "create": "Create draft",
+        "saved": "Draft saved.",
+        "preview": "Preview",
+        "previewFrom": "From: Strativu Community",
+        "subjectPlaceholder": "Subject",
+        "previewEmpty": "The text will appear here.",
+        "sendTitle": "Send",
+        "saveFirst": "Save your changes before sending.",
+        "testEmail": "Send a test to",
+        "sendTest": "Send test",
+        "testSending": "Sending test…",
+        "testSent": "Test sent to {email}.",
+        "sendBody": "The campaign will go to {count, plural, =0 {no one yet: there are no confirmed subscribers} one {# confirmed subscriber} other {# confirmed subscribers}}. It can't be undone.",
+        "sendAll": "Send to everyone…",
+        "sendConfirm": "Yes, send to {count}",
+        "sending": "Starting…",
+        "sendStarted": "Sending has started. You can leave this page; it carries on in the background.",
+        "mailNotConfigured": "Email sending is not set up on the server (SMTP), so this can't be sent yet.",
+        "notEditable": "This campaign was already sent and can't be changed.",
+        "status": {
+          "sending": "Sending…",
+          "sent": "Sent",
+          "failed": "Sending failed"
+        },
+        "progress": "Sending progress",
+        "counts": "{sent} sent, {failed} failed, of {total}",
+        "delete": "Delete campaign",
+        "deleteConfirm": "Yes, delete"
+      }
     }
   },
   "channels": {
@@ -458,6 +749,340 @@
     "languages": {
       "az": "Azərbaycanca",
       "en": "English"
+    }
+  },
+  "theme": {
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme"
+  },
+  "newsletter": {
+    "eyebrow": "Newsletter",
+    "title": "Community news, events and the best posts — once or twice a month",
+    "lead": "No spam, and you can unsubscribe with one click from any email.",
+    "form": {
+      "emailLabel": "Email",
+      "placeholder": "you@example.com",
+      "submit": "Subscribe",
+      "sending": "Subscribing…",
+      "emailInvalid": "Enter a valid email address, like name@example.com.",
+      "consent": "I agree to receive the Strativu Community newsletter. See the <privacy>privacy policy</privacy>.",
+      "consentRequired": "Tick the box to agree to the newsletter.",
+      "success": "Almost done: we've sent you an email. Click the link in it to confirm your subscription."
+    },
+    "invalidLink": "This link is invalid or has expired. Subscribe again from the form at the bottom of any page.",
+    "toBlog": "Read the blog",
+    "confirm": {
+      "eyebrow": "Newsletter",
+      "title": "Confirm your subscription",
+      "lead": "One click and you're on the list.",
+      "button": "Confirm subscription",
+      "busy": "Confirming…",
+      "doneTitle": "You're subscribed.",
+      "doneBody": "The newsletter will go to {email}. You can unsubscribe from any email."
+    },
+    "unsubscribe": {
+      "eyebrow": "Newsletter",
+      "title": "Unsubscribe",
+      "lead": "We'll stop sending the newsletter to this address. Your community account (if you have one) stays as it is.",
+      "button": "Unsubscribe",
+      "busy": "Unsubscribing…",
+      "doneTitle": "You're unsubscribed.",
+      "doneBody": "We won't send the newsletter to {email} any more."
+    }
+  },
+  "legal": {
+    "eyebrow": "Legal",
+    "contents": "Contents",
+    "otherDocs": "Legal documents",
+    "nav": {
+      "privacy": "Privacy policy",
+      "terms": "Terms of use",
+      "cookies": "Cookie policy"
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "updated": "Last updated: 19 December 2026",
+      "intro": "This policy explains what personal data the Strativu Community website (community.strativu.com) collects, why, how long we keep it and what rights you have. We collect as little as we can, keep our own analytics on our own server, and never sell your data.",
+      "sections": [
+        {
+          "id": "controller",
+          "title": "Who is responsible",
+          "paragraphs": [
+            "The data controller is Strativu, Baku, Azerbaijan. For any question about your data, or to use your rights, write to contact@strativu.com.",
+            "We process personal data in line with the Law of the Republic of Azerbaijan “On Personal Data” and, for visitors in the European Union, the General Data Protection Regulation (GDPR)."
+          ]
+        },
+        {
+          "id": "data",
+          "title": "What we collect",
+          "paragraphs": ["We only collect what each feature needs:"],
+          "items": [
+            "Account: your name, email address, background (for example student or developer), interests, contact language, the time you agreed to the terms, and the campaign tags (utm_source, utm_medium, utm_campaign) of the link you arrived through. Your password is stored only as an argon2id hash; we can't read it.",
+            "Sign-in sessions: a random session token in a cookie (we store only its hash), when you signed in and were last active, your browser type, device type and operating system, your IP address with the last part removed (for example 85.132.10.0) and the country it belongs to.",
+            "Security log: sign-ups, logins, failed logins, logouts, password changes and account deletion, each with the time, the email used, device type, masked IP and country. This helps us spot attacks on accounts.",
+            "Newsletter: your email address, language, where you subscribed, and when you subscribed, confirmed or unsubscribed.",
+            "Website statistics: which page was opened, the website you came from (only its domain), campaign tags, device type, browser, operating system, country and page language. These are collected without cookies, see section 5.",
+            "Messages you send us by email."
+          ]
+        },
+        {
+          "id": "purposes",
+          "title": "Why we use it and on what basis",
+          "items": [
+            "To create and run your community account and show you member-only pages: this is needed to provide the service you asked for (contract).",
+            "To send the newsletter: only with your consent, which you give by ticking the box and confirming by email. You can withdraw it at any time.",
+            "To keep accounts and the website secure, prevent abuse and limit repeated login attempts: our legitimate interest in a safe service.",
+            "To understand, in aggregate, which pages are useful and where visitors come from, so we can improve the community: our legitimate interest. These statistics can't identify you.",
+            "To meet legal obligations, if any apply."
+          ]
+        },
+        {
+          "id": "analytics",
+          "title": "Cookie-free statistics",
+          "paragraphs": [
+            "We don't use Google Analytics or any other third-party tracker. Our statistics run on our own server and set no cookies or other identifiers in your browser.",
+            "To count visitors per day, the server combines your IP address and browser identification with a secret key that changes every day and keeps only the resulting one-way code. Your IP address itself is not stored, the code can't be turned back into it, and because the key changes daily we can't recognise you on another day or follow you across sites.",
+            "If your browser sends a Do Not Track or Global Privacy Control signal, we don't record your visit at all."
+          ]
+        },
+        {
+          "id": "cookies",
+          "title": "Cookies and browser storage",
+          "paragraphs": [
+            "We only use what the site needs to work: the sign-in cookie, and storage in your browser for your theme choice and for the campaign tags of the page you landed on. We don't use advertising or tracking cookies, so no cookie banner is needed. Details are in the cookie policy."
+          ]
+        },
+        {
+          "id": "sharing",
+          "title": "Who processes data for us",
+          "paragraphs": [
+            "We don't sell or rent personal data. We share it only with service providers that run parts of the website for us, under contracts that oblige them to protect it:"
+          ],
+          "items": [
+            "Vercel Inc. hosts the website itself (pages you open).",
+            "Our own server, rented from Contabo GmbH, runs the application and the database where member, newsletter and statistics data are stored.",
+            "Cloudflare, Inc. provides the domain name system (DNS).",
+            "Zoho Corporation sends our emails (newsletter confirmations and campaigns)."
+          ]
+        },
+        {
+          "id": "transfers",
+          "title": "International transfers",
+          "paragraphs": [
+            "Some of these providers may process data outside Azerbaijan, for example in the European Union or the United States. Where that happens we rely on the safeguards the provider offers, such as standard contractual clauses."
+          ]
+        },
+        {
+          "id": "retention",
+          "title": "How long we keep data",
+          "items": [
+            "Account data: for as long as you have an account. When you delete it, it is removed immediately.",
+            "Sign-in sessions: until you log out or the session expires (30 days by default).",
+            "Security log: 365 days.",
+            "Website statistics: about 13 months (400 days), then deleted automatically.",
+            "Newsletter: until you unsubscribe or ask us to delete it. Sign-ups that are never confirmed are deleted after 30 days.",
+            "Records of what our admins changed: 2 years."
+          ]
+        },
+        {
+          "id": "rights",
+          "title": "Your rights",
+          "paragraphs": ["You can at any time:"],
+          "items": [
+            "see and correct your profile on your profile page;",
+            "delete your account and its data yourself from your profile page;",
+            "unsubscribe from the newsletter with the link in any newsletter email;",
+            "ask us for a copy of your data, to correct or erase it, to restrict or object to its use, or to receive it in a portable format, by writing to contact@strativu.com;",
+            "withdraw consent you gave, without affecting what we did before;",
+            "complain to the data protection authority of your country."
+          ],
+          "note": "We answer requests within 30 days."
+        },
+        {
+          "id": "security",
+          "title": "How we protect data",
+          "paragraphs": [
+            "All traffic is encrypted with HTTPS. Passwords are hashed with argon2id, session tokens are stored only as hashes, sign-in attempts are rate-limited, and IP addresses are masked before storage. Only a small number of admins can see member data, and every change they make is recorded."
+          ]
+        },
+        {
+          "id": "children",
+          "title": "Young people",
+          "paragraphs": [
+            "The community is open to students. If you are under 16, please ask a parent or guardian to agree before you create an account or subscribe."
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "Changes to this policy",
+          "paragraphs": [
+            "If we change this policy, we will update the date at the top and, for important changes, tell members by email or on the website before the change takes effect."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "Contact",
+          "paragraphs": ["Strativu, Baku, Azerbaijan — contact@strativu.com"]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of use",
+      "updated": "Last updated: 19 December 2026",
+      "intro": "These terms apply when you use community.strativu.com and the Strativu Community. By creating an account or using the site you agree to them.",
+      "sections": [
+        {
+          "id": "about",
+          "title": "About the community",
+          "paragraphs": [
+            "Strativu Community is a free community for students, developers, cybersecurity specialists, product builders, founders and mentors, run by Strativu (Baku, Azerbaijan). We share knowledge, organise events and connect people."
+          ]
+        },
+        {
+          "id": "account",
+          "title": "Your account",
+          "items": [
+            "Give true information and keep it up to date.",
+            "Keep your password secret; you are responsible for what happens under your account.",
+            "One account per person.",
+            "If you are under 16, a parent or guardian must agree to your use of the site.",
+            "You can delete your account at any time from your profile page."
+          ]
+        },
+        {
+          "id": "conduct",
+          "title": "How we treat each other",
+          "paragraphs": ["We want a respectful, safe and useful community. You must not:"],
+          "items": [
+            "harass, threaten, insult or discriminate against anyone;",
+            "post spam, advertising nobody asked for, or misleading content;",
+            "share other people's personal data without their permission;",
+            "break the law, infringe others' rights, or share malware;",
+            "try to break into accounts or systems, or disrupt the website (security research only with our written permission: write to contact@strativu.com)."
+          ]
+        },
+        {
+          "id": "content",
+          "title": "Content",
+          "paragraphs": [
+            "Blog posts and other materials on the site belong to their authors or to Strativu. You may read and share links to them; copying them in full needs the author's permission. Posts imported from Medium or LinkedIn remain the authors' work and link to the original.",
+            "If you send us content to publish, you confirm you have the right to share it and allow us to publish it on the site and our channels with your name."
+          ]
+        },
+        {
+          "id": "brand",
+          "title": "Names and logos",
+          "paragraphs": [
+            "“Strativu”, “Strativu Community” and their logos belong to Strativu. Don't use them in a way that suggests we endorse you without our permission."
+          ]
+        },
+        {
+          "id": "availability",
+          "title": "Availability and changes",
+          "paragraphs": [
+            "We work to keep the site available, but we provide it “as is” and can't promise it will always work without interruptions or errors. We may change or stop features, events or the site."
+          ]
+        },
+        {
+          "id": "liability",
+          "title": "Liability",
+          "paragraphs": [
+            "Content on the site is for information and learning; it is not professional advice. To the extent the law allows, Strativu is not liable for indirect losses that come from using the site. Nothing in these terms limits liability that cannot be limited by law."
+          ]
+        },
+        {
+          "id": "termination",
+          "title": "Suspension",
+          "paragraphs": [
+            "If someone seriously or repeatedly breaks these terms, we may suspend or delete their account. Where reasonable, we will tell the person why first."
+          ]
+        },
+        {
+          "id": "law",
+          "title": "Applicable law",
+          "paragraphs": [
+            "These terms are governed by the law of the Republic of Azerbaijan. We'll try to settle any disagreement by talking first; otherwise the courts of Baku have jurisdiction, without affecting any rights you have as a consumer where you live."
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "Changes to these terms",
+          "paragraphs": [
+            "We may update these terms. We'll change the date at the top and, for important changes, tell members in advance."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "Contact",
+          "paragraphs": ["Questions about these terms: contact@strativu.com"]
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Cookie policy",
+      "updated": "Last updated: 19 December 2026",
+      "intro": "We keep this short because there's little to say: the site uses one cookie, and only to keep you signed in. Nothing here tracks you or is used for advertising.",
+      "sections": [
+        {
+          "id": "what",
+          "title": "What we store in your browser",
+          "table": {
+            "head": ["Name", "Type", "Purpose", "Kept for"],
+            "rows": [
+              [
+                "strativu_session",
+                "Cookie (essential)",
+                "Keeps you signed in. Holds a random token; HttpOnly, sent only to this site.",
+                "Until you log out, up to 30 days"
+              ],
+              [
+                "strativu-theme",
+                "Local storage",
+                "Remembers whether you chose the light or dark theme.",
+                "Until you clear it"
+              ],
+              [
+                "strativu:utm",
+                "Session storage",
+                "Remembers the campaign tags of the page you arrived on, so they can be saved with your sign-up.",
+                "Until you close the tab"
+              ],
+              [
+                "strativu:signup-draft",
+                "Session storage",
+                "Keeps what you typed in the sign-up form if you switch language.",
+                "Until you close the tab or finish signing up"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "none",
+          "title": "What we don't use",
+          "paragraphs": [
+            "No analytics cookies, no advertising or social media trackers, and no third-party scripts. Our statistics are collected on our own server without cookies (see the privacy policy)."
+          ]
+        },
+        {
+          "id": "consent",
+          "title": "Why there is no cookie banner",
+          "paragraphs": [
+            "Everything above is strictly necessary for the features you use or is stored only for your convenience in your own browser, so the law doesn't require consent for it."
+          ]
+        },
+        {
+          "id": "control",
+          "title": "Controlling it",
+          "paragraphs": [
+            "You can delete these items in your browser settings at any time. If you delete the session cookie you'll be signed out."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "Contact",
+          "paragraphs": ["contact@strativu.com"]
+        }
+      ]
     }
   }
 }

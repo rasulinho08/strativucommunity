@@ -4,6 +4,7 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { SESSION_COOKIE } from '@strativu/shared';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
+import { clientContextMiddleware } from './common/client-context.js';
 import { AppConfigService } from './config/app-config.service.js';
 
 export const API_PREFIX = 'api/v1';
@@ -15,11 +16,13 @@ export const API_PREFIX = 'api/v1';
 export function configureApp(app: NestExpressApplication): INestApplication {
   const config = app.get(AppConfigService);
 
-  if (config.get('TRUST_PROXY')) app.set('trust proxy', 1);
+  const hops = config.get('TRUST_PROXY');
+  if (hops > 0) app.set('trust proxy', hops);
 
   app.setGlobalPrefix(API_PREFIX);
   app.use(helmet());
   app.use(cookieParser());
+  app.use(clientContextMiddleware(config));
   app.useBodyParser('json', { limit: '50kb' });
   // The web app normally reaches the API through its own /api/v1 proxy (same origin), so CORS
   // only matters for direct cross-origin calls. Credentials allow the session cookie.

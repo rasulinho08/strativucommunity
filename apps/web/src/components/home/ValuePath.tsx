@@ -32,7 +32,7 @@ export function ValuePath({ className }: { className?: string }) {
                   'block animate-node-in rounded-full border-2 border-canvas',
                   NODE_SIZE[index],
                   index === STAGES.length - 1
-                    ? 'bg-accent shadow-[0_0_0_6px_rgb(34_197_255/0.15),0_0_32px_rgb(34_197_255/0.55)]'
+                    ? 'bg-accent shadow-[0_0_0_6px_color-mix(in_oklab,var(--color-accent)_15%,transparent),0_0_32px_color-mix(in_oklab,var(--color-accent)_55%,transparent)]'
                     : 'bg-linear-to-br from-accent to-primary',
                 )}
                 style={{ animationDelay: NODE_DELAY[index] }}

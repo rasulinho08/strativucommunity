@@ -79,7 +79,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
       <div className="overflow-hidden rounded-panel border border-line bg-surface/50">
         <div
           aria-hidden="true"
-          className="relative h-28 overflow-hidden bg-[radial-gradient(90%_140%_at_10%_0%,rgb(34_197_255/0.35),transparent_55%),radial-gradient(80%_120%_at_90%_100%,rgb(11_98_214/0.55),transparent_60%)] bg-surface sm:h-36 md:h-44"
+          className="relative h-28 overflow-hidden bg-[radial-gradient(90%_140%_at_10%_0%,color-mix(in_oklab,var(--color-accent)_35%,transparent),transparent_55%),radial-gradient(80%_120%_at_90%_100%,color-mix(in_oklab,var(--color-primary)_55%,transparent),transparent_60%)] bg-surface sm:h-36 md:h-44"
         >
           <Constellation className="absolute top-1/2 right-[2%] h-[170%] w-auto -translate-y-1/2" />
         </div>

@@ -1,17 +1,8 @@
-import {
-  Body,
-  Controller,
-  Get,
-  Headers,
-  HttpCode,
-  HttpStatus,
-  Post,
-  Req,
-  Res,
-} from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, HttpStatus, Post, Req, Res } from '@nestjs/common';
 import { ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import type { SessionUser } from '@strativu/shared';
 import type { Request, Response } from 'express';
+import { Client, type ClientContext } from '#/common/client-context.js';
 import { StrictThrottle } from '#/common/throttle.js';
 import { AppConfigService } from '#/config/app-config.service.js';
 import type { Member } from '#/generated/prisma/client.js';
@@ -38,10 +29,10 @@ export class AuthController {
   @ApiResponse({ status: 409, description: 'MEMBER_EMAIL_EXISTS' })
   async signup(
     @Body() body: SignupBody,
-    @Headers('user-agent') userAgent: string | undefined,
+    @Client() client: ClientContext,
     @Res({ passthrough: true }) res: Response,
   ): Promise<SessionUser> {
-    const result = await this.auth.signup(body, userAgent);
+    const result = await this.auth.signup(body, client);
     setSessionCookie(res, this.config, result.token, result.expiresAt);
     return toSessionUser(result.member);
   }
@@ -55,10 +46,10 @@ export class AuthController {
   @ApiResponse({ status: 401, description: 'INVALID_CREDENTIALS' })
   async login(
     @Body() body: LoginBody,
-    @Headers('user-agent') userAgent: string | undefined,
+    @Client() client: ClientContext,
     @Res({ passthrough: true }) res: Response,
   ): Promise<SessionUser> {
-    const result = await this.auth.login(body, userAgent);
+    const result = await this.auth.login(body, client);
     setSessionCookie(res, this.config, result.token, result.expiresAt);
     return toSessionUser(result.member);
   }
@@ -66,9 +57,13 @@ export class AuthController {
   @Post('logout')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'Sign out of this browser' })
-  async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response): Promise<void> {
+  async logout(
+    @Req() req: Request,
+    @Client() client: ClientContext,
+    @Res({ passthrough: true }) res: Response,
+  ): Promise<void> {
     const token = readSessionToken(req);
-    if (token) await this.auth.logout(token);
+    if (token) await this.auth.logout(token, client);
     clearSessionCookie(res, this.config);
   }
 
