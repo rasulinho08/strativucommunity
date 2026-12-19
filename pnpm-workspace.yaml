@@ -1,0 +1,14 @@
+packages:
+  - apps/*
+  - packages/*
+
+# pnpm blocks dependency build scripts by default. Only allow what is needed.
+allowBuilds:
+  esbuild: true
+  '@swc/core': true
+  prisma: true
+  '@prisma/engines': true
+  # Ships prebuilt binaries; its script only compiles from source as a fallback.
+  '@parcel/watcher': false
+  # Telemetry only, not needed.
+  '@scarf/scarf': false

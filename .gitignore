@@ -1,0 +1,33 @@
+# deps
+node_modules/
+
+# builds
+dist/
+.next/
+out/
+.turbo/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# generated
+apps/api/src/generated/
+
+# env (commit only .env.example)
+.env
+.env.*
+!.env.example
+!.env.prod.example
+
+# logs / os / editor
+*.log
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# local SQLite databases
+*.db
+*.db-journal
+*.db-wal
+*.db-shm

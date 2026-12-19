@@ -1,0 +1,366 @@
+{
+  "metadata": {
+    "siteName": "Strativu Community",
+    "titleTemplate": "%s | Strativu Community",
+    "homeTitle": "Strativu Community: learn, connect and build in Azerbaijan",
+    "description": "Azerbaijan's community for students, developers, cybersecurity specialists, product builders, founders and mentors. Learn, meet the right people and build together.",
+    "signupTitle": "Join the community",
+    "signupDescription": "Create your Strativu Community account. It takes about a minute.",
+    "loginTitle": "Log in",
+    "loginDescription": "Log in to your Strativu Community account.",
+    "welcomeTitle": "Welcome to the community",
+    "profileTitle": "Your profile",
+    "adminTitle": "Admin panel",
+    "notFoundTitle": "Page not found",
+    "ogImageAlt": "Strativu Community logo"
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "logoHomeLabel": "Strativu Community home",
+    "opensInNewTab": "(opens in a new tab)",
+    "backHome": "Back to home",
+    "optional": "optional",
+    "save": "Save changes",
+    "saving": "Saving…",
+    "saved": "Changes saved.",
+    "cancel": "Cancel",
+    "notSet": "Not set",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
+  },
+  "header": {
+    "navLabel": "Main",
+    "accountNavLabel": "Account",
+    "join": "Join",
+    "login": "Log in",
+    "profile": "Profile",
+    "admin": "Admin"
+  },
+  "languageSwitcher": {
+    "label": "Language",
+    "az": "Azərbaycanca",
+    "en": "English"
+  },
+  "footer": {
+    "about": "Strativu Community is run by Strativu, an AI-native venture studio based in Azerbaijan.",
+    "channelsHeading": "Channels",
+    "contactHeading": "Contact",
+    "copyright": "© {year} Strativu",
+    "navHeading": "Community",
+    "home": "Home"
+  },
+  "options": {
+    "segments": {
+      "student": "Student",
+      "developer": "Developer",
+      "cybersecurity": "Cybersecurity specialist",
+      "product_builder": "Product builder",
+      "founder": "Founder",
+      "mentor": "Mentor",
+      "expert": "Industry expert"
+    },
+    "interests": {
+      "ai": "AI and machine learning",
+      "cybersecurity": "Cybersecurity",
+      "software_engineering": "Software engineering",
+      "product": "Product management",
+      "startups": "Startups",
+      "data": "Data and analytics",
+      "design": "Design",
+      "career": "Career growth"
+    },
+    "journeyStages": {
+      "follower": "Follower",
+      "member": "Member",
+      "active": "Active member",
+      "contributor": "Contributor",
+      "project_team": "Project team"
+    },
+    "roles": {
+      "member": "Member",
+      "admin": "Admin"
+    }
+  },
+  "fields": {
+    "name": "Full name",
+    "email": "Email",
+    "emailHint": "We only use it for community updates and to log you in.",
+    "password": "Password",
+    "passwordHint": "At least 8 characters. A short phrase is easy to remember and hard to guess.",
+    "segment": "Which best describes you?",
+    "interests": "What are you interested in?",
+    "interestsHint": "Choose any that apply.",
+    "language": "Preferred language",
+    "languageHint": "The language we use when we contact you."
+  },
+  "validation": {
+    "nameTooShort": "Enter your full name (at least 2 characters).",
+    "nameTooLong": "Use 100 characters or fewer.",
+    "emailInvalid": "Enter an email address like name@example.com.",
+    "passwordRequired": "Enter your password.",
+    "passwordTooShort": "Use at least 8 characters.",
+    "passwordTooLong": "Use 128 characters or fewer.",
+    "segmentRequired": "Choose the option that describes you best.",
+    "interestsTooMany": "Choose up to 10 interests.",
+    "languageRequired": "Choose a language.",
+    "consentRequired": "Tick this box to join. We need your permission to store your details.",
+    "generic": "Check this field.",
+    "summary": "Check the highlighted fields and try again."
+  },
+  "errors": {
+    "rateLimited": "Too many attempts in a short time. Wait a minute, then try again.",
+    "network": "We couldn't reach the server. Check your connection and try again.",
+    "validation": "Some details didn't pass our checks. Review the form and try again.",
+    "unauthenticated": "Your session has ended. Log in again to continue.",
+    "generic": "Something went wrong on our side and nothing was saved. Try again in a few minutes or write to {email}."
+  },
+  "home": {
+    "hero": {
+      "title": "Learn, connect and build with Azerbaijan's tech community",
+      "lead": "Strativu Community brings together students, developers, cybersecurity specialists, product builders, founders and mentors who want to do meaningful work together.",
+      "cta": "Join the community",
+      "ctaNote": "Registration takes about a minute."
+    },
+    "path": {
+      "label": "How the community grows: from knowledge to an ecosystem",
+      "knowledge": {
+        "title": "Knowledge",
+        "body": "Learn from talks, hands-on sessions and people who have already done the work."
+      },
+      "connection": {
+        "title": "Connection",
+        "body": "Meet people in Azerbaijan who care about the same problems you do."
+      },
+      "trust": {
+        "title": "Trust",
+        "body": "Work on real things together. Trust grows from what people actually ship."
+      },
+      "ecosystem": {
+        "title": "Ecosystem",
+        "body": "Turn ideas into projects and teams, with Strativu's venture studio behind you."
+      }
+    },
+    "audience": {
+      "title": "Who it's for",
+      "lead": "If you build with technology, or want to, there is a place for you here.",
+      "student": {
+        "title": "Students",
+        "body": "Go beyond the syllabus and meet people already working in the field."
+      },
+      "developer": {
+        "title": "Developers",
+        "body": "Share what you build, get feedback, and find projects worth your time."
+      },
+      "cybersecurity": {
+        "title": "Cybersecurity specialists",
+        "body": "Swap techniques, talk through real incidents and grow the local security scene."
+      },
+      "product_builder": {
+        "title": "Product builders",
+        "body": "Test ideas with real users and work alongside engineers and designers."
+      },
+      "founder": {
+        "title": "Founders",
+        "body": "Find co-founders, early team members and honest feedback."
+      },
+      "mentor": {
+        "title": "Mentors",
+        "body": "Pass on what you know and help new projects get off the ground."
+      }
+    },
+    "events": {
+      "title": "Upcoming events",
+      "emptyTitle": "No events scheduled yet",
+      "emptyBody": "We announce new meetups and workshops to members and on our channels."
+    },
+    "cta": {
+      "title": "Your next project starts with the right people",
+      "body": "Join students, developers, security specialists, founders and mentors building in Azerbaijan.",
+      "button": "Join the community"
+    },
+    "dock": {
+      "label": "quick links",
+      "toggle": "Show or hide our channels"
+    },
+    "articles": {
+      "title": "Articles from our community",
+      "pause": "Pause motion",
+      "play": "Resume motion"
+    }
+  },
+  "signup": {
+    "title": "Join Strativu Community",
+    "lead": "Create your account so we can invite you to the right events and introduce you to the right people.",
+    "next": {
+      "title": "What happens next",
+      "step1": "Your account is created and you become a member.",
+      "step2": "You get links to our official channels right away.",
+      "step3": "You can update your profile at any time."
+    },
+    "privacy": "We only use your details to run the community. You can delete your account from your profile at any time, or write to <email>{address}</email>.",
+    "formLabel": "Create your account",
+    "consent": "I agree that Strativu may store these details to manage my membership and contact me about community activities.",
+    "submit": "Join the community",
+    "submitting": "Creating your account…",
+    "haveAccount": "Already a member? <link>Log in</link>",
+    "duplicateTitle": "This email is already registered",
+    "duplicateBody": "Log in with this email instead.",
+    "duplicateCta": "Log in",
+    "duplicateField": "This email is already registered.",
+    "sections": {
+      "account": "Your account",
+      "about": "About you"
+    }
+  },
+  "login": {
+    "title": "Log in",
+    "lead": "Welcome back. Log in to see and update your profile.",
+    "formLabel": "Log in to your account",
+    "submit": "Log in",
+    "submitting": "Logging in…",
+    "invalid": "Email or password is incorrect. Check both and try again.",
+    "forgot": "Forgot your password? Write to <email>{address}</email> and we'll help you get back in.",
+    "noAccount": "New here? <link>Join the community</link>"
+  },
+  "welcome": {
+    "title": "Welcome to Strativu Community",
+    "body": "Your account is ready. Next, join the channels where we announce events and talk day to day.",
+    "channelsLabel": "Official channels",
+    "profileCta": "Go to your profile"
+  },
+  "profile": {
+    "title": "Your profile",
+    "memberSince": "Member since {date}",
+    "stage": "Stage: {stage}",
+    "adminBadge": "Admin",
+    "adminCta": "Open the admin panel",
+    "logout": "Log out",
+    "loggingOut": "Logging out…",
+    "details": {
+      "title": "Your details",
+      "emailNote": "Your email is {email}. To change it, write to <link>{address}</link>."
+    },
+    "password": {
+      "title": "Change password",
+      "lead": "Changing your password logs you out on your other devices.",
+      "current": "Current password",
+      "new": "New password",
+      "submit": "Change password",
+      "submitting": "Changing…",
+      "done": "Password changed. You've been logged out on your other devices.",
+      "wrongCurrent": "Your current password is incorrect."
+    },
+    "delete": {
+      "title": "Delete account",
+      "body": "This permanently deletes your account and your membership record. It can't be undone.",
+      "start": "Delete my account…",
+      "confirmLabel": "Enter your password to confirm",
+      "submit": "Delete my account",
+      "submitting": "Deleting…",
+      "wrongPassword": "The password is incorrect.",
+      "lastAdmin": "You're the only admin. Make someone else an admin before deleting your account."
+    },
+    "nav": {
+      "label": "Profile sections",
+      "details": "Details",
+      "security": "Security",
+      "account": "Account"
+    }
+  },
+  "admin": {
+    "title": "Admin panel",
+    "lead": "Everyone who has joined Strativu Community.",
+    "stats": {
+      "label": "Overview",
+      "total": "Members",
+      "last7": "Joined in the last 7 days",
+      "last30": "Joined in the last 30 days",
+      "bySegment": "By background",
+      "byStage": "By stage"
+    },
+    "members": {
+      "title": "Members",
+      "filtersLabel": "Filter members",
+      "search": "Search by name or email",
+      "segment": "Background",
+      "allSegments": "Everyone",
+      "apply": "Apply filters",
+      "clear": "Clear filters",
+      "export": "Export CSV",
+      "count": "{count, plural, one {# member} other {# members}}",
+      "columns": {
+        "name": "Name",
+        "email": "Email",
+        "segment": "Background",
+        "stage": "Stage",
+        "role": "Role",
+        "joined": "Joined"
+      },
+      "empty": "No members match these filters. Try a different search or clear the filters.",
+      "pagination": "Pages",
+      "page": "Page {page} of {total}",
+      "previous": "Previous",
+      "next": "Next",
+      "you": "(you)",
+      "tableLabel": "Members table"
+    },
+    "member": {
+      "back": "All members",
+      "detailsTitle": "Details",
+      "interests": "Interests",
+      "language": "Preferred language",
+      "joined": "Joined",
+      "consent": "Consent given",
+      "lastLogin": "Last login",
+      "never": "Never",
+      "utmSource": "UTM source",
+      "utmMedium": "UTM medium",
+      "utmCampaign": "UTM campaign",
+      "account": "Account",
+      "hasPassword": "Has a password",
+      "noPassword": "No password (registered before accounts existed)",
+      "manageTitle": "Manage",
+      "stage": "Stage",
+      "role": "Role",
+      "saved": "Saved.",
+      "lastAdmin": "There must always be at least one admin.",
+      "deleteTitle": "Delete member",
+      "deleteBody": "Deletes {name}'s account and membership record. It can't be undone.",
+      "deleteStart": "Delete member…",
+      "deleteConfirm": "Yes, delete {name}",
+      "deleting": "Deleting…"
+    }
+  },
+  "channels": {
+    "whatsapp": {
+      "name": "WhatsApp group",
+      "description": "Day-to-day chat and quick announcements.",
+      "action": "Join the WhatsApp group"
+    },
+    "linkedin": {
+      "name": "LinkedIn group",
+      "description": "Professional discussions and opportunities.",
+      "action": "Join the LinkedIn group"
+    },
+    "instagram": {
+      "name": "Instagram",
+      "description": "Photos and highlights from our events.",
+      "action": "Follow on Instagram"
+    },
+    "x": {
+      "name": "X",
+      "description": "News and short updates.",
+      "action": "Follow on X"
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you're looking for doesn't exist or has moved."
+  },
+  "errorPage": {
+    "title": "This page didn't load",
+    "body": "Something went wrong while loading this page. Try again in a moment. If it keeps happening, write to {email}.",
+    "retry": "Try again",
+    "reference": "Reference"
+  }
+}

@@ -1,0 +1,366 @@
+{
+  "metadata": {
+    "siteName": "Strativu Community",
+    "titleTemplate": "%s | Strativu Community",
+    "homeTitle": "Strativu Community: Azərbaycanda öyrənin, tanış olun, birlikdə qurun",
+    "description": "Tələbələr, proqramçılar, kibertəhlükəsizlik mütəxəssisləri, məhsul yaradanlar, təsisçilər və mentorlar üçün Azərbaycan icması. Öyrənin, doğru insanlarla tanış olun və birlikdə qurun.",
+    "signupTitle": "İcmaya qoşulun",
+    "signupDescription": "Strativu Community hesabınızı yaradın. Təxminən bir dəqiqə çəkir.",
+    "loginTitle": "Daxil olun",
+    "loginDescription": "Strativu Community hesabınıza daxil olun.",
+    "welcomeTitle": "İcmaya xoş gəlmisiniz",
+    "profileTitle": "Profiliniz",
+    "adminTitle": "Admin panel",
+    "notFoundTitle": "Səhifə tapılmadı",
+    "ogImageAlt": "Strativu Community loqosu"
+  },
+  "common": {
+    "skipToContent": "Əsas məzmuna keçin",
+    "logoHomeLabel": "Strativu Community ana səhifəsi",
+    "opensInNewTab": "(yeni pəncərədə açılır)",
+    "backHome": "Ana səhifəyə qayıdın",
+    "optional": "istəyə bağlı",
+    "save": "Dəyişiklikləri yadda saxla",
+    "saving": "Saxlanılır…",
+    "saved": "Dəyişikliklər yadda saxlanıldı.",
+    "cancel": "Ləğv et",
+    "notSet": "Qeyd olunmayıb",
+    "showPassword": "Parolu göstər",
+    "hidePassword": "Parolu gizlət"
+  },
+  "header": {
+    "navLabel": "Əsas menyu",
+    "accountNavLabel": "Hesab",
+    "join": "Qoşulun",
+    "login": "Daxil olun",
+    "profile": "Profil",
+    "admin": "Admin"
+  },
+  "languageSwitcher": {
+    "label": "Dil",
+    "az": "Azərbaycanca",
+    "en": "English"
+  },
+  "footer": {
+    "about": "Strativu Community-ni Azərbaycanda fəaliyyət göstərən AI-native venture studiyası Strativu idarə edir.",
+    "channelsHeading": "Kanallarımız",
+    "contactHeading": "Əlaqə",
+    "copyright": "© {year} Strativu",
+    "navHeading": "İcma",
+    "home": "Ana səhifə"
+  },
+  "options": {
+    "segments": {
+      "student": "Tələbə",
+      "developer": "Proqramçı",
+      "cybersecurity": "Kibertəhlükəsizlik mütəxəssisi",
+      "product_builder": "Məhsul yaradan",
+      "founder": "Təsisçi",
+      "mentor": "Mentor",
+      "expert": "Sahə eksperti"
+    },
+    "interests": {
+      "ai": "Süni intellekt və maşın öyrənməsi",
+      "cybersecurity": "Kibertəhlükəsizlik",
+      "software_engineering": "Proqram mühəndisliyi",
+      "product": "Məhsul idarəetməsi",
+      "startups": "Startaplar",
+      "data": "Data və analitika",
+      "design": "Dizayn",
+      "career": "Karyera inkişafı"
+    },
+    "journeyStages": {
+      "follower": "İzləyici",
+      "member": "Üzv",
+      "active": "Aktiv üzv",
+      "contributor": "Töhfə verən",
+      "project_team": "Layihə komandası"
+    },
+    "roles": {
+      "member": "Üzv",
+      "admin": "Admin"
+    }
+  },
+  "fields": {
+    "name": "Ad və soyad",
+    "email": "E-poçt",
+    "emailHint": "Yalnız icma yenilikləri və hesabınıza daxil olmaq üçün istifadə edirik.",
+    "password": "Parol",
+    "passwordHint": "Ən azı 8 simvol. Qısa bir ifadə həm asan yadda qalır, həm də təxmin etmək çətin olur.",
+    "segment": "Sizi ən yaxşı hansı təsvir edir?",
+    "interests": "Nələr sizə maraqlıdır?",
+    "interestsHint": "Uyğun olanların hamısını seçin.",
+    "language": "Ünsiyyət dili",
+    "languageHint": "Sizinlə əlaqə saxlayarkən istifadə edəcəyimiz dil."
+  },
+  "validation": {
+    "nameTooShort": "Ad və soyadınızı daxil edin (ən azı 2 simvol).",
+    "nameTooLong": "100 simvoldan çox olmamalıdır.",
+    "emailInvalid": "E-poçt ünvanını ad@example.com formatında daxil edin.",
+    "passwordRequired": "Parolunuzu daxil edin.",
+    "passwordTooShort": "Ən azı 8 simvol istifadə edin.",
+    "passwordTooLong": "128 simvoldan çox olmamalıdır.",
+    "segmentRequired": "Sizi ən yaxşı təsvir edən variantı seçin.",
+    "interestsTooMany": "Ən çox 10 maraq seçin.",
+    "languageRequired": "Dil seçin.",
+    "consentRequired": "Qoşulmaq üçün bu xananı işarələyin. Məlumatlarınızı saxlamaq üçün razılığınız lazımdır.",
+    "generic": "Bu sahəni yoxlayın.",
+    "summary": "Qeyd olunmuş sahələri yoxlayıb yenidən cəhd edin."
+  },
+  "errors": {
+    "rateLimited": "Qısa müddətdə çox cəhd edildi. Bir dəqiqə gözləyib yenidən cəhd edin.",
+    "network": "Serverlə əlaqə qurmaq alınmadı. İnternet bağlantınızı yoxlayıb yenidən cəhd edin.",
+    "validation": "Bəzi məlumatlar yoxlamadan keçmədi. Formu nəzərdən keçirib yenidən cəhd edin.",
+    "unauthenticated": "Sessiyanız bitib. Davam etmək üçün yenidən daxil olun.",
+    "generic": "Bizim tərəfdə xəta baş verdi və heç nə yadda saxlanılmadı. Bir neçə dəqiqədən sonra yenidən cəhd edin və ya {email} ünvanına yazın."
+  },
+  "home": {
+    "hero": {
+      "title": "Azərbaycanın texnologiya icması ilə öyrənin, tanış olun, birlikdə qurun",
+      "lead": "Strativu Community birlikdə dəyərli işlər görmək istəyən tələbələri, proqramçıları, kibertəhlükəsizlik mütəxəssislərini, məhsul yaradanları, təsisçiləri və mentorları bir araya gətirir.",
+      "cta": "İcmaya qoşulun",
+      "ctaNote": "Qeydiyyat təxminən bir dəqiqə çəkir."
+    },
+    "path": {
+      "label": "İcma necə böyüyür: bilikdən ekosistemə",
+      "knowledge": {
+        "title": "Bilik",
+        "body": "Çıxışlardan, praktiki məşğələlərdən və bu yolu artıq keçmiş insanlardan öyrənin."
+      },
+      "connection": {
+        "title": "Əlaqə",
+        "body": "Azərbaycanda sizinlə eyni məsələlərə maraq göstərən insanlarla tanış olun."
+      },
+      "trust": {
+        "title": "Etibar",
+        "body": "Birlikdə real işlər görün. Etibar insanların ortaya qoyduğu nəticədən yaranır."
+      },
+      "ecosystem": {
+        "title": "Ekosistem",
+        "body": "Strativu venture studiyasının dəstəyi ilə ideyaları layihəyə və komandaya çevirin."
+      }
+    },
+    "audience": {
+      "title": "Kimlər üçündür",
+      "lead": "Texnologiya ilə nəsə yaradırsınızsa və ya buna başlamaq istəyirsinizsə, burada sizə də yer var.",
+      "student": {
+        "title": "Tələbələr",
+        "body": "Dərs proqramı ilə kifayətlənməyin, sahədə artıq çalışan insanlarla tanış olun."
+      },
+      "developer": {
+        "title": "Proqramçılar",
+        "body": "Yaratdıqlarınızı paylaşın, rəy alın və vaxtınıza dəyən layihələr tapın."
+      },
+      "cybersecurity": {
+        "title": "Kibertəhlükəsizlik mütəxəssisləri",
+        "body": "Təcrübə mübadiləsi edin, real insidentləri müzakirə edin və yerli kibertəhlükəsizlik mühitini gücləndirin."
+      },
+      "product_builder": {
+        "title": "Məhsul yaradanlar",
+        "body": "İdeyaları real istifadəçilərlə yoxlayın, mühəndis və dizaynerlərlə çiyin-çiyinə işləyin."
+      },
+      "founder": {
+        "title": "Təsisçilər",
+        "body": "Həmtəsisçi, ilk komanda üzvləri və səmimi rəy tapın."
+      },
+      "mentor": {
+        "title": "Mentorlar",
+        "body": "Bildiklərinizi bölüşün və yeni layihələrin ayağa qalxmasına kömək edin."
+      }
+    },
+    "events": {
+      "title": "Qarşıdan gələn tədbirlər",
+      "emptyTitle": "Hələ planlaşdırılmış tədbir yoxdur",
+      "emptyBody": "Yeni görüş və seminarları üzvlərə və kanallarımızda elan edirik."
+    },
+    "cta": {
+      "title": "Növbəti layihəniz doğru insanlarla başlayır",
+      "body": "Azərbaycanda texnologiya ilə məşğul olan tələbə, proqramçı, kibertəhlükəsizlik mütəxəssisi, təsisçi və mentorlara qoşulun.",
+      "button": "İcmaya qoşulun"
+    },
+    "dock": {
+      "label": "sürətli keçid",
+      "toggle": "Kanallarımızı aç və ya bağla"
+    },
+    "articles": {
+      "title": "İcmamızdan məqalələr",
+      "pause": "Hərəkəti dayandır",
+      "play": "Hərəkəti davam etdir"
+    }
+  },
+  "signup": {
+    "title": "Strativu Community-yə qoşulun",
+    "lead": "Hesabınızı yaradın ki, sizi uyğun tədbirlərə dəvət edək və doğru insanlarla tanış edək.",
+    "next": {
+      "title": "Sonra nə olacaq",
+      "step1": "Hesabınız yaradılır və icmanın üzvü olursunuz.",
+      "step2": "Rəsmi kanallarımızın linklərini dərhal əldə edirsiniz.",
+      "step3": "Profilinizi istənilən vaxt yeniləyə bilərsiniz."
+    },
+    "privacy": "Məlumatlarınızdan yalnız icmanın işi üçün istifadə edirik. Hesabınızı istənilən vaxt profilinizdən silə və ya <email>{address}</email> ünvanına yaza bilərsiniz.",
+    "formLabel": "Hesabınızı yaradın",
+    "consent": "Strativu-nun bu məlumatları üzvlüyümü idarə etmək və icma fəaliyyətləri barədə mənimlə əlaqə saxlamaq üçün saxlamasına razıyam.",
+    "submit": "İcmaya qoşulun",
+    "submitting": "Hesabınız yaradılır…",
+    "haveAccount": "Artıq üzvsünüz? <link>Daxil olun</link>",
+    "duplicateTitle": "Bu e-poçt artıq qeydiyyatdan keçib",
+    "duplicateBody": "Bunun əvəzinə bu e-poçtla daxil olun.",
+    "duplicateCta": "Daxil olun",
+    "duplicateField": "Bu e-poçt artıq qeydiyyatdan keçib.",
+    "sections": {
+      "account": "Hesabınız",
+      "about": "Haqqınızda"
+    }
+  },
+  "login": {
+    "title": "Daxil olun",
+    "lead": "Yenidən xoş gəlmisiniz. Profilinizə baxmaq və onu yeniləmək üçün daxil olun.",
+    "formLabel": "Hesabınıza daxil olun",
+    "submit": "Daxil olun",
+    "submitting": "Daxil olunur…",
+    "invalid": "E-poçt və ya parol yanlışdır. Hər ikisini yoxlayıb yenidən cəhd edin.",
+    "forgot": "Parolunuzu unutmusunuz? <email>{address}</email> ünvanına yazın, hesabınıza qayıtmağınıza kömək edək.",
+    "noAccount": "Burada yenisiniz? <link>İcmaya qoşulun</link>"
+  },
+  "welcome": {
+    "title": "Strativu Community-yə xoş gəlmisiniz",
+    "body": "Hesabınız hazırdır. İndi tədbirləri elan etdiyimiz və gündəlik ünsiyyət qurduğumuz kanallara qoşulun.",
+    "channelsLabel": "Rəsmi kanallar",
+    "profileCta": "Profilinizə keçin"
+  },
+  "profile": {
+    "title": "Profiliniz",
+    "memberSince": "{date} tarixindən üzv",
+    "stage": "Mərhələ: {stage}",
+    "adminBadge": "Admin",
+    "adminCta": "Admin paneli açın",
+    "logout": "Hesabdan çıxın",
+    "loggingOut": "Çıxış edilir…",
+    "details": {
+      "title": "Məlumatlarınız",
+      "emailNote": "E-poçtunuz: {email}. Onu dəyişmək üçün <link>{address}</link> ünvanına yazın."
+    },
+    "password": {
+      "title": "Parolu dəyişin",
+      "lead": "Parolu dəyişdikdə digər cihazlarınızda hesabdan çıxış ediləcək.",
+      "current": "Hazırkı parol",
+      "new": "Yeni parol",
+      "submit": "Parolu dəyişin",
+      "submitting": "Dəyişdirilir…",
+      "done": "Parol dəyişdirildi. Digər cihazlarınızda hesabdan çıxış edildi.",
+      "wrongCurrent": "Hazırkı parol yanlışdır."
+    },
+    "delete": {
+      "title": "Hesabı silin",
+      "body": "Bu, hesabınızı və üzvlük qeydinizi həmişəlik silir. Geri qaytarmaq mümkün deyil.",
+      "start": "Hesabımı silmək istəyirəm…",
+      "confirmLabel": "Təsdiqləmək üçün parolunuzu daxil edin",
+      "submit": "Hesabımı sil",
+      "submitting": "Silinir…",
+      "wrongPassword": "Parol yanlışdır.",
+      "lastAdmin": "Siz yeganə adminsiniz. Hesabınızı silməzdən əvvəl başqasını admin edin."
+    },
+    "nav": {
+      "label": "Profil bölmələri",
+      "details": "Məlumatlar",
+      "security": "Təhlükəsizlik",
+      "account": "Hesab"
+    }
+  },
+  "admin": {
+    "title": "Admin panel",
+    "lead": "Strativu Community-yə qoşulan hər kəs.",
+    "stats": {
+      "label": "Ümumi baxış",
+      "total": "Üzvlər",
+      "last7": "Son 7 gündə qoşulub",
+      "last30": "Son 30 gündə qoşulub",
+      "bySegment": "Fəaliyyət sahəsinə görə",
+      "byStage": "Mərhələyə görə"
+    },
+    "members": {
+      "title": "Üzvlər",
+      "filtersLabel": "Üzvləri filtrləyin",
+      "search": "Ad və ya e-poçtla axtarın",
+      "segment": "Fəaliyyət sahəsi",
+      "allSegments": "Hamısı",
+      "apply": "Filtrləri tətbiq et",
+      "clear": "Filtrləri təmizlə",
+      "export": "CSV kimi yüklə",
+      "count": "{count} üzv",
+      "columns": {
+        "name": "Ad",
+        "email": "E-poçt",
+        "segment": "Fəaliyyət sahəsi",
+        "stage": "Mərhələ",
+        "role": "Rol",
+        "joined": "Qoşulub"
+      },
+      "empty": "Bu filtrlərə uyğun üzv yoxdur. Başqa axtarış edin və ya filtrləri təmizləyin.",
+      "pagination": "Səhifələr",
+      "page": "Səhifə {page} / {total}",
+      "previous": "Əvvəlki",
+      "next": "Növbəti",
+      "you": "(siz)",
+      "tableLabel": "Üzvlər cədvəli"
+    },
+    "member": {
+      "back": "Bütün üzvlər",
+      "detailsTitle": "Məlumatlar",
+      "interests": "Maraqlar",
+      "language": "Ünsiyyət dili",
+      "joined": "Qoşulub",
+      "consent": "Razılıq verilib",
+      "lastLogin": "Son giriş",
+      "never": "Heç vaxt",
+      "utmSource": "UTM mənbəyi",
+      "utmMedium": "UTM kanalı",
+      "utmCampaign": "UTM kampaniyası",
+      "account": "Hesab",
+      "hasPassword": "Parolu var",
+      "noPassword": "Parolu yoxdur (hesablardan əvvəl qeydiyyatdan keçib)",
+      "manageTitle": "İdarə edin",
+      "stage": "Mərhələ",
+      "role": "Rol",
+      "saved": "Yadda saxlanıldı.",
+      "lastAdmin": "Həmişə ən azı bir admin olmalıdır.",
+      "deleteTitle": "Üzvü silin",
+      "deleteBody": "{name} adlı üzvün hesabı və üzvlük qeydi silinəcək. Geri qaytarmaq mümkün deyil.",
+      "deleteStart": "Üzvü silmək istəyirəm…",
+      "deleteConfirm": "Bəli, {name} silinsin",
+      "deleting": "Silinir…"
+    }
+  },
+  "channels": {
+    "whatsapp": {
+      "name": "WhatsApp qrupu",
+      "description": "Gündəlik söhbətlər və qısa elanlar.",
+      "action": "WhatsApp qrupuna qoşulun"
+    },
+    "linkedin": {
+      "name": "LinkedIn qrupu",
+      "description": "Peşəkar müzakirələr və imkanlar.",
+      "action": "LinkedIn qrupuna qoşulun"
+    },
+    "instagram": {
+      "name": "Instagram",
+      "description": "Tədbirlərimizdən foto və maraqlı anlar.",
+      "action": "Instagram-da izləyin"
+    },
+    "x": {
+      "name": "X",
+      "description": "Xəbərlər və qısa yeniliklər.",
+      "action": "X-də izləyin"
+    }
+  },
+  "notFound": {
+    "title": "Səhifə tapılmadı",
+    "body": "Axtardığınız səhifə mövcud deyil və ya başqa ünvana köçürülüb."
+  },
+  "errorPage": {
+    "title": "Səhifə yüklənmədi",
+    "body": "Səhifəni yükləyərkən xəta baş verdi. Bir az sonra yenidən cəhd edin. Problem təkrarlanarsa, {email} ünvanına yazın.",
+    "retry": "Yenidən cəhd edin",
+    "reference": "İstinad"
+  }
+}

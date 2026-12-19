@@ -1,0 +1,49 @@
+import type { INestApplication } from '@nestjs/common';
+import type { NestExpressApplication } from '@nestjs/platform-express';
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { SESSION_COOKIE } from '@strativu/shared';
+import cookieParser from 'cookie-parser';
+import helmet from 'helmet';
+import { AppConfigService } from './config/app-config.service.js';
+
+export const API_PREFIX = 'api/v1';
+
+/**
+ * Global HTTP setup shared by main.ts and the e2e tests, so tests exercise the real
+ * prefix, CORS, security headers and body limits.
+ */
+export function configureApp(app: NestExpressApplication): INestApplication {
+  const config = app.get(AppConfigService);
+
+  if (config.get('TRUST_PROXY')) app.set('trust proxy', 1);
+
+  app.setGlobalPrefix(API_PREFIX);
+  app.use(helmet());
+  app.use(cookieParser());
+  app.useBodyParser('json', { limit: '50kb' });
+  // The web app normally reaches the API through its own /api/v1 proxy (same origin), so CORS
+  // only matters for direct cross-origin calls. Credentials allow the session cookie.
+  app.enableCors({
+    origin: config.get('CORS_ORIGINS'),
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Accept'],
+    maxAge: 600,
+  });
+  app.enableShutdownHooks();
+
+  if (config.get('SWAGGER_ENABLED')) {
+    const document = SwaggerModule.createDocument(
+      app,
+      new DocumentBuilder()
+        .setTitle('Strativu Community API')
+        .setDescription('Public API for the Strativu Community website.')
+        .setVersion('1.0')
+        .addCookieAuth(SESSION_COOKIE)
+        .build(),
+    );
+    SwaggerModule.setup('api/docs', app, document);
+  }
+
+  return app;
+}

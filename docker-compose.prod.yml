@@ -1,0 +1,84 @@
+# Production-style stack: PostgreSQL + one-off migration + API + web.
+#
+#   cp .env.prod.example .env.prod      # then fill in the values
+#   docker compose --env-file .env.prod -f docker-compose.prod.yml up -d --build
+#
+# The dev docker-compose.yml (Postgres only) is unchanged and is not used here.
+name: strativu-community
+
+x-api-env: &api-env
+  NODE_ENV: production
+  PORT: '4000'
+  DATABASE_PROVIDER: postgresql
+  DATABASE_URL: postgresql://${POSTGRES_USER:-strativu}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.prod}@postgres:5432/${POSTGRES_DB:-strativu_community}?schema=public
+  CORS_ORIGINS: ${SITE_URL:?Set SITE_URL in .env.prod}
+  TRUST_PROXY: 'true'
+  SWAGGER_ENABLED: 'false'
+  COOKIE_SECURE: ${COOKIE_SECURE:-true}
+  ADMIN_EMAILS: ${ADMIN_EMAILS:-}
+  SESSION_TTL_DAYS: ${SESSION_TTL_DAYS:-30}
+  THROTTLE_LIMIT: ${THROTTLE_LIMIT:-300}
+  MEMBERS_CREATE_LIMIT: ${MEMBERS_CREATE_LIMIT:-5}
+
+services:
+  postgres:
+    image: postgres:19-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-strativu}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.prod}
+      POSTGRES_DB: ${POSTGRES_DB:-strativu_community}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    # No published ports: only the other containers on this compose network can reach the database.
+
+  # Applies pending Prisma migrations, then exits. The API starts only after it succeeds.
+  migrate:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    image: strativu-community-api:${IMAGE_TAG:-latest}
+    command: ['pnpm', 'db:deploy']
+    restart: 'no'
+    environment: *api-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    image: strativu-community-api:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment: *api-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    # Not published: the browser reaches the API only through the web app's /api/v1 proxy.
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_SITE_URL: ${SITE_URL:?Set SITE_URL in .env.prod}
+        API_INTERNAL_URL: http://api:4000
+    image: strativu-community-web:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    ports:
+      # Bound to localhost by default; the reverse proxy (TLS) in front forwards to this port.
+      - '${WEB_BIND:-127.0.0.1}:${WEB_PORT:-3000}:3000'
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  pgdata:
