@@ -4,6 +4,7 @@ import {
   type AdminStats,
   type AnalyticsOverview,
   type AuthEventList,
+  type CommunityOverview,
   type NewsletterStats,
 } from '@strativu/shared';
 import type { Metadata } from 'next';
@@ -40,11 +41,12 @@ export default async function AdminOverviewPage({
   setRequestLocale(locale);
   const me = await requireAdmin(locale, '/admin');
 
-  const [stats, analytics, events, newsletter] = await Promise.all([
+  const [stats, analytics, events, newsletter, community] = await Promise.all([
     serverApi<AdminStats>('/admin/stats'),
     serverApi<AnalyticsOverview>('/admin/analytics/overview?range=30d'),
     serverApi<AuthEventList>('/admin/activity/events?page=1'),
     serverApi<NewsletterStats>('/admin/newsletter/stats'),
+    serverApi<CommunityOverview>('/admin/community/overview').catch(() => null),
   ]);
 
   const t = await getTranslations();
@@ -131,6 +133,79 @@ export default async function AdminOverviewPage({
           />
         </dl>
       </section>
+
+      {community ? (
+        <section aria-labelledby="community-title" className="flex flex-col gap-3">
+          <h2 id="community-title" className="text-heading font-semibold">
+            {t('admin.community.title')}
+          </h2>
+          <dl className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
+            <KpiTile
+              label={t('admin.community.upcomingEvents')}
+              value={number(community.events.upcoming)}
+              hint={t('admin.community.registrations30', {
+                count: community.events.registrations30d,
+              })}
+            />
+            <KpiTile
+              label={t('admin.community.attendance')}
+              value={
+                community.events.attendanceRate === null
+                  ? '—'
+                  : share(community.events.attendanceRate)
+              }
+              hint={t('admin.community.attendanceHint')}
+            />
+            <KpiTile
+              label={t('admin.community.mentors')}
+              value={number(community.mentorship.mentors)}
+              hint={t('admin.community.pendingApplications', {
+                count: community.mentorship.pendingApplications,
+              })}
+              tone={community.mentorship.pendingApplications > 0 ? 'bad' : 'neutral'}
+            />
+            <KpiTile
+              label={t('admin.community.mentorship30')}
+              value={`${number(community.mentorship.requests30d)} / ${number(community.mentorship.completed30d)}`}
+              hint={t('admin.community.mentorshipHint')}
+            />
+            <KpiTile
+              label={t('admin.community.rating')}
+              value={
+                community.feedback.averageRating === null
+                  ? '—'
+                  : `${community.feedback.averageRating} / 5`
+              }
+              hint={t('admin.community.feedback30', { count: community.feedback.count30d })}
+            />
+            <KpiTile
+              label="NPS"
+              value={community.feedback.nps === null ? '—' : number(community.feedback.nps)}
+              hint={t('admin.community.npsHint')}
+            />
+            <KpiTile
+              label={t('admin.community.points30')}
+              value={number(community.points.awarded30d)}
+              hint={t('admin.community.earners', { count: community.points.activeEarners30d })}
+            />
+            <KpiTile
+              label={t('admin.community.pendingPosts')}
+              value={number(community.blog.pendingReview)}
+              hint={t('admin.community.pendingPostsHint')}
+              tone={community.blog.pendingReview > 0 ? 'bad' : 'neutral'}
+            />
+          </dl>
+          {community.topTrackEvents.length ? (
+            <TopList
+              title={t('admin.community.topEvents')}
+              rows={community.topTrackEvents}
+              emptyText={t('admin.analytics.noData')}
+              formatValue={number}
+              formatShare={share}
+            />
+          ) : null}
+        </section>
+      ) : null}
 
       <section className="rounded-panel border border-line bg-surface p-5 shadow-1 sm:p-6">
         <TrendChart

@@ -47,6 +47,18 @@ export function AuthNav() {
   const firstName = user.name.split(/\s+/)[0] ?? user.name;
   return (
     <nav aria-label={t('accountNavLabel')} className="flex items-center gap-2">
+      <div className="hidden sm:block">
+        <Link
+          href="/dashboard"
+          aria-current={pathname.startsWith('/dashboard') ? 'page' : undefined}
+          className={cn(
+            buttonClasses({ variant: 'secondary' }),
+            'aria-[current=page]:border-accent',
+          )}
+        >
+          {t('dashboard')}
+        </Link>
+      </div>
       {user.role === 'admin' ? (
         // On phones the admin panel is reached from the profile page.
         <div className="hidden sm:block">

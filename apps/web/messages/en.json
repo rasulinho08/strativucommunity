@@ -39,7 +39,11 @@
     "profile": "Profile",
     "admin": "Admin",
     "blog": "Blog",
-    "home": "Home"
+    "home": "Home",
+    "events": "Events",
+    "mentors": "Mentors",
+    "members": "Members",
+    "dashboard": "Dashboard"
   },
   "languageSwitcher": {
     "label": "Language",
@@ -179,7 +183,8 @@
     "events": {
       "title": "Upcoming events",
       "emptyTitle": "No events scheduled yet",
-      "emptyBody": "We announce new meetups and workshops to members and on our channels."
+      "emptyBody": "We announce new meetups and workshops to members and on our channels.",
+      "all": "See all events"
     },
     "cta": {
       "title": "Your next project starts with the right people",
@@ -194,6 +199,31 @@
       "title": "Articles from our community",
       "pause": "Pause motion",
       "play": "Resume motion"
+    },
+    "pillars": {
+      "eyebrow": "Membership",
+      "title": "Everything you get as a member",
+      "lead": "One account opens all of it. Every action builds your public profile and earns points.",
+      "events": {
+        "title": "Events",
+        "body": "Meetups and workshops in Baku and online, with one-click registration."
+      },
+      "mentors": {
+        "title": "Mentorship",
+        "body": "Ask experienced people for a session on the topic you're stuck on."
+      },
+      "blog": {
+        "title": "Blog",
+        "body": "Read the community's posts and publish your own."
+      },
+      "profile": {
+        "title": "Profile & people",
+        "body": "A public profile with your skills, badges and contributions."
+      },
+      "mentorsTitle": "Meet some of our mentors",
+      "allMentors": "All mentors",
+      "mentorsEmpty": "We're welcoming our first mentors. Have experience to share with students and juniors?",
+      "becomeMentor": "Become a mentor"
     }
   },
   "signup": {
@@ -272,7 +302,40 @@
       "label": "Profile sections",
       "details": "Details",
       "security": "Security",
-      "account": "Account"
+      "account": "Account",
+      "public": "Public profile"
+    },
+    "public": {
+      "title": "Public profile",
+      "lead": "What other members see on your profile page and in the member directory.",
+      "saved": "Saved. Your profile is {completeness}% complete.",
+      "handleTaken": "That username is taken. Try another.",
+      "invalid": "Please check the fields: links must start with https://.",
+      "completeness": "Profile completeness",
+      "handle": "Username",
+      "handleHint": "Your profile address: /members/username. Lowercase letters, numbers and hyphens.",
+      "headline": "Headline",
+      "headlineHint": "E.g. Backend developer at a fintech, interested in security",
+      "bio": "About you",
+      "location": "City",
+      "skills": "Skills",
+      "skillsHint": "Separate with commas",
+      "links": "Links",
+      "website": "Website",
+      "visibility": "Who can see your profile",
+      "visibilities": {
+        "public": "Everyone",
+        "members": "Members only",
+        "private": "Only me"
+      },
+      "visibilityHints": {
+        "public": "Anyone on the internet, including search engines.",
+        "members": "Only signed-in community members.",
+        "private": "Hidden from the directory and leaderboard."
+      },
+      "saving": "Saving…",
+      "save": "Save public profile",
+      "view": "View my profile"
     }
   },
   "admin": {
@@ -418,7 +481,10 @@
       "sessions": "Sessions",
       "newsletter": "Newsletter",
       "blog": "Blog",
-      "audit": "Audit log"
+      "audit": "Audit log",
+      "events": "Events",
+      "mentors": "Mentors",
+      "feedback": "Feedback"
     },
     "overview": {
       "title": "Hello, {name}",
@@ -693,6 +759,132 @@
         "delete": "Delete campaign",
         "deleteConfirm": "Yes, delete"
       }
+    },
+    "events": {
+      "title": "Events",
+      "lead": "Create events, manage registrations and check people in at the door.",
+      "new": "New event",
+      "empty": "No events yet. Create the first one.",
+      "edit": "Edit event",
+      "viewPublic": "View public page",
+      "col": {
+        "event": "Event",
+        "date": "Date",
+        "registered": "Registered",
+        "attended": "Attended",
+        "rating": "Rating"
+      },
+      "stats": {
+        "registered": "Registered",
+        "waitlisted": "Waitlist",
+        "attended": "Attended",
+        "cancelled": "Cancelled",
+        "showUp": "Show-up rate",
+        "rating": "Rating"
+      },
+      "registrations": {
+        "title": "Registrations",
+        "csv": "Download CSV",
+        "search": "Search by name or email",
+        "member": "Member",
+        "status": "Status",
+        "registeredAt": "Registered",
+        "actions": "Actions",
+        "checkIn": "Check in",
+        "noShow": "No-show",
+        "promote": "Give a seat",
+        "empty": "No registrations."
+      },
+      "registrationStatuses": {
+        "registered": "Registered",
+        "waitlisted": "Waitlist",
+        "cancelled": "Cancelled",
+        "attended": "Attended",
+        "no_show": "No-show"
+      },
+      "form": {
+        "title": "Title",
+        "type": "Type",
+        "format": "Format",
+        "status": "Status",
+        "statuses": {
+          "draft": "Draft",
+          "published": "Published",
+          "cancelled": "Cancelled"
+        },
+        "startsAt": "Starts",
+        "bakuTime": "Baku time (UTC+4)",
+        "endsAt": "Ends",
+        "location": "Venue / address",
+        "onlineUrl": "Online link",
+        "onlineUrlHint": "Shown only to registered members.",
+        "capacity": "Capacity",
+        "capacityHint": "Leave empty for unlimited. Extra people go to the waitlist.",
+        "host": "Host",
+        "summary": "Short summary",
+        "description": "Description",
+        "markdown": "Markdown supported.",
+        "cover": "Cover image URL",
+        "language": "Language",
+        "slug": "URL slug",
+        "slugHint": "Leave empty to generate from the title.",
+        "registrationOpen": "Registration is open",
+        "saving": "Saving…",
+        "save": "Save changes",
+        "create": "Create event",
+        "delete": "Delete event",
+        "deleteConfirm": "Delete this event and all its registrations? This can't be undone.",
+        "saved": "Saved.",
+        "invalid": "Please check the fields: the end must be after the start, and links must start with https://."
+      }
+    },
+    "mentors": {
+      "title": "Mentors",
+      "lead": "Review applications and manage active mentors.",
+      "filterLabel": "Filter by status",
+      "empty": "Nothing here.",
+      "approve": "Approve",
+      "reject": "Reject",
+      "pause": "Pause",
+      "meta": "{sessions} sessions completed · {capacity} per month · rating {rating}"
+    },
+    "feedback": {
+      "title": "Feedback",
+      "lead": "Ratings and comments from events, mentoring sessions and the monthly platform survey.",
+      "nps": "Platform NPS",
+      "responses": "{count, plural, one {# answer} other {# answers}}",
+      "kinds": {
+        "event": "Events",
+        "mentor": "Mentors",
+        "mentee": "Mentees",
+        "platform": "Platform"
+      },
+      "distribution": "Ratings by stars",
+      "filterLabel": "Filter feedback",
+      "all": "All",
+      "lowOnly": "3 stars or fewer",
+      "empty": "No feedback yet.",
+      "ratingLabel": "{rating} out of 5",
+      "anonymous": "Anonymous"
+    },
+    "community": {
+      "title": "Community",
+      "upcomingEvents": "Upcoming events",
+      "registrations30": "{count} registrations in 30 days",
+      "attendance": "Attendance rate",
+      "attendanceHint": "Checked in ÷ registered, last 30 days",
+      "mentors": "Active mentors",
+      "pendingApplications": "{count} applications waiting",
+      "mentorship30": "Mentorship (30 days)",
+      "mentorshipHint": "Requests / completed sessions",
+      "rating": "Average rating",
+      "feedback30": "{count} feedback in 30 days",
+      "npsHint": "From the monthly platform survey",
+      "points30": "Points awarded (30 days)",
+      "earners": "{count} members earned points",
+      "pendingPosts": "Posts to review",
+      "pendingPostsHint": "Submitted by members",
+      "topEvents": "Most frequent actions (30 days)"
     }
   },
   "channels": {
@@ -816,11 +1008,13 @@
         {
           "id": "data",
           "title": "What we collect",
-          "paragraphs": [
-            "We only collect what each feature needs:"
-          ],
+          "paragraphs": ["We only collect what each feature needs:"],
           "items": [
             "Account: your name, email address, background (for example student or developer), interests, contact language, the time you agreed to the terms, and the campaign tags (utm_source, utm_medium, utm_campaign) of the link you arrived through. Your password is stored only as an argon2id hash; we can't read it.",
+            "Community profile: the username, headline, bio, city, skills and links you choose to add, and who may see them (everyone, members, or only you).",
+            "Events, mentorship and feedback: the events you register for and whether you attended; mentorship requests you send or receive with their topic, message and status; mentor applications; and the ratings, tags and comments you give (you can send feedback anonymously, then other members and mentors don't see your name, though we keep the link to your account to prevent duplicates).",
+            "Points and badges: which community actions earned you points (for example attending an event), so we can show your level and the leaderboard.",
+            "Product statistics: when you're signed in, the buttons you use on the site (for example \"register\" or \"share\") are stored with your account so we can measure which features help members. Signed-out visitors' clicks are stored without any identifier.",
             "Sign-in sessions: a random session token in a cookie (we store only its hash), when you signed in and were last active, your browser type, device type and operating system, your IP address with the last part removed (for example 85.132.10.0) and the country it belongs to.",
             "Security log: sign-ups, logins, failed logins, logouts, password changes and account deletion, each with the time, the email used, device type, masked IP and country. This helps us spot attacks on accounts.",
             "Newsletter: your email address, language, where you subscribed, and when you subscribed, confirmed or unsubscribed.",
@@ -833,6 +1027,7 @@
           "title": "Why we use it and on what basis",
           "items": [
             "To create and run your community account and show you member-only pages: this is needed to provide the service you asked for (contract).",
+            "To run events, mentorship, the member directory and the leaderboard, and to measure which community features work: needed to provide the service (contract) and our legitimate interest in improving it. You control your profile's visibility, and a private profile is left out of the directory and leaderboard.",
             "To send the newsletter: only with your consent, which you give by ticking the box and confirming by email. You can withdraw it at any time.",
             "To keep accounts and the website secure, prevent abuse and limit repeated login attempts: our legitimate interest in a safe service.",
             "To understand, in aggregate, which pages are useful and where visitors come from, so we can improve the community: our legitimate interest. These statistics can't identify you.",
@@ -890,9 +1085,7 @@
         {
           "id": "rights",
           "title": "Your rights",
-          "paragraphs": [
-            "You can at any time:"
-          ],
+          "paragraphs": ["You can at any time:"],
           "items": [
             "see and correct your profile on your profile page;",
             "delete your account and its data yourself from your profile page;",
@@ -927,9 +1120,7 @@
         {
           "id": "contact",
           "title": "Contact",
-          "paragraphs": [
-            "Strativu, Baku, Azerbaijan — contact@strativu.com"
-          ]
+          "paragraphs": ["Strativu, Baku, Azerbaijan — contact@strativu.com"]
         }
       ]
     },
@@ -959,9 +1150,7 @@
         {
           "id": "conduct",
           "title": "How we treat each other",
-          "paragraphs": [
-            "We want a respectful, safe and useful community. You must not:"
-          ],
+          "paragraphs": ["We want a respectful, safe and useful community. You must not:"],
           "items": [
             "harass, threaten, insult or discriminate against anyone;",
             "post spam, advertising nobody asked for, or misleading content;",
@@ -1023,9 +1212,7 @@
         {
           "id": "contact",
           "title": "Contact",
-          "paragraphs": [
-            "Questions about these terms: contact@strativu.com"
-          ]
+          "paragraphs": ["Questions about these terms: contact@strativu.com"]
         }
       ]
     },
@@ -1038,12 +1225,7 @@
           "id": "what",
           "title": "What we store in your browser",
           "table": {
-            "head": [
-              "Name",
-              "Type",
-              "Purpose",
-              "Kept for"
-            ],
+            "head": ["Name", "Type", "Purpose", "Kept for"],
             "rows": [
               [
                 "strativu_session",
@@ -1096,11 +1278,350 @@
         {
           "id": "contact",
           "title": "Contact",
-          "paragraphs": [
-            "contact@strativu.com"
-          ]
+          "paragraphs": ["contact@strativu.com"]
         }
       ]
     }
+  },
+  "events": {
+    "eyebrow": "Events",
+    "title": "Meet the community",
+    "lead": "Meetups, workshops and talks in Baku and online. Register in one click, add it to your calendar, and rate it afterwards.",
+    "filterLabel": "Show events",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "unavailable": "Events can't be loaded right now. Please try again in a minute.",
+    "emptyTitle": "No events scheduled yet",
+    "emptyPast": "No past events yet",
+    "emptyBody": "The first ones are being planned. Join the community or subscribe to the newsletter to hear first.",
+    "types": {
+      "meetup": "Meetup",
+      "workshop": "Workshop",
+      "webinar": "Webinar",
+      "talk": "Talk",
+      "hackathon": "Hackathon",
+      "networking": "Networking"
+    },
+    "formats": {
+      "offline": "In person",
+      "online": "Online",
+      "hybrid": "Hybrid"
+    },
+    "cancelled": "Cancelled",
+    "waitlistOnly": "Waitlist only",
+    "seatsLeft": "{count, plural, one {# seat left} other {# seats left}}",
+    "going": "{count, plural, =0 {Be the first to register} one {# going} other {# going}}",
+    "closed": "Registration for this event is closed.",
+    "youAttended": "You attended this event",
+    "youAreGoing": "You're registered",
+    "youAreWaitlisted": "You're on the waitlist. We'll move you up automatically if a seat opens.",
+    "cancelledNotice": "This event has been cancelled.",
+    "ended": "This event has ended.",
+    "loginToRegister": "Log in to register",
+    "working": "One moment…",
+    "leaveWaitlist": "Leave the waitlist",
+    "cancelRegistration": "Cancel my registration",
+    "joinWaitlist": "Join the waitlist",
+    "register": "Register",
+    "joinOnline": "Join online",
+    "addToCalendar": "Add to calendar (.ics)",
+    "back": "All events",
+    "ratingLabel": "Rated {rating} out of 5",
+    "reviews": "{rating} from {count, plural, one {# review} other {# reviews}}",
+    "rateTitle": "How was it?",
+    "when": "When",
+    "bakuTime": "Baku time",
+    "where": "Where",
+    "alsoOnline": "Also streamed online",
+    "host": "Host",
+    "attendance": "Attendance",
+    "seats": "{registered} of {capacity} seats taken",
+    "waitlistCount": "{count} on the waitlist"
+  },
+  "mentors": {
+    "eyebrow": "Mentorship",
+    "title": "Learn from people a few steps ahead",
+    "lead": "Engineers, security specialists, product people and founders who give their time to the community. Pick a topic, send a short request, and meet online or in Baku.",
+    "becomeMentor": "Become a mentor",
+    "filterLabel": "Filter by expertise",
+    "all": "All",
+    "unavailable": "Mentors can't be loaded right now. Please try again in a minute.",
+    "emptyTitle": "No mentors here yet",
+    "emptyBody": "We're onboarding the first mentors. If you've got experience to share, apply — it takes five minutes.",
+    "badge": "Mentor",
+    "at": " at ",
+    "available": "Available",
+    "expertise": "Expertise",
+    "experience": "Experience",
+    "years": "{count, plural, one {# year} other {# years}}",
+    "sessions": "Sessions",
+    "rating": "Rating",
+    "ratingLabel": "Rated {rating} out of 5",
+    "apply": {
+      "eyebrow": "Mentor programme",
+      "title": "Share what you know",
+      "lead": "Mentors set their own topics and how many sessions a month they can give. We review every application to keep quality high.",
+      "why1": "Help students and early-career people avoid the mistakes you made.",
+      "why2": "Get a public mentor profile with sessions and ratings.",
+      "why3": "Meet the people building Azerbaijan's tech scene.",
+      "status": {
+        "pending": "Application under review",
+        "approved": "Approved mentor",
+        "rejected": "Not approved this time",
+        "paused": "Paused"
+      },
+      "expertise": "Areas of expertise",
+      "expertiseHint": "Separate with commas, e.g. Backend, Cybersecurity, Career",
+      "topics": "What can you help with?",
+      "topicsHint": "A few sentences mentees will see on your profile.",
+      "role": "Current role",
+      "company": "Company",
+      "years": "Years of experience",
+      "capacity": "Sessions per month",
+      "capacityHint": "We stop showing you as available when you reach this.",
+      "availability": "When are you usually free?",
+      "availabilityHint": "E.g. weekday evenings, Saturday mornings",
+      "formats": "Session format",
+      "online": "Online",
+      "offline": "In person (Baku)",
+      "languages": "Languages",
+      "saved": "Your mentor profile is updated.",
+      "sent": "Thanks! We'll review your application and email you.",
+      "invalid": "Please check the fields: add at least one area of expertise, a description, a format and a language.",
+      "sending": "Sending…",
+      "save": "Save mentor profile",
+      "submit": "Send application"
+    },
+    "request": {
+      "notAccepting": "This mentor isn't taking new requests right now.",
+      "login": "Log in to request a session",
+      "sent": "Request sent. You'll get an email when the mentor replies.",
+      "alreadyOpen": "You already have an open request with this mentor.",
+      "invalid": "Please add a topic and a message of at least 20 characters.",
+      "topic": "Topic",
+      "message": "Your message",
+      "messageHint": "Say where you are now and what you'd like to get out of the session.",
+      "sending": "Sending…",
+      "submit": "Request a session"
+    }
+  },
+  "members": {
+    "eyebrow": "People",
+    "title": "Members",
+    "lead": "Find people by skill, field or name. Profiles are visible to members unless their owner makes them public.",
+    "leadSignedOut": "You're seeing public profiles only. Log in to see everyone who shares their profile with members.",
+    "searchLabel": "Search members",
+    "search": "Name, headline or skill",
+    "segment": "Field",
+    "allSegments": "All fields",
+    "apply": "Search",
+    "unavailable": "Members can't be loaded right now. Please try again in a minute.",
+    "empty": "No members match this search.",
+    "count": "{count, plural, one {# member} other {# members}}",
+    "skills": "Skills",
+    "profile": {
+      "stats": {
+        "points": "Points",
+        "events": "Events attended",
+        "posts": "Posts",
+        "mentoring": "Mentoring sessions"
+      },
+      "joined": "Joined {date}",
+      "about": "About",
+      "skills": "Skills",
+      "posts": "Posts",
+      "mentorTitle": "Mentoring",
+      "availability": "Usually free"
+    }
+  },
+  "gamification": {
+    "level": "Level {level}",
+    "points": "{count, plural, one {# point} other {# points}}",
+    "maxLevel": "Top level reached",
+    "toNext": "{points} points to level {level}",
+    "progressLabel": "Progress to the next level",
+    "badges": {
+      "label": "Badges",
+      "early_member": {
+        "name": "Early member",
+        "hint": "Joined in the community's first months"
+      },
+      "profile_complete": {
+        "name": "Complete profile",
+        "hint": "Filled in every part of the profile"
+      },
+      "first_event": {
+        "name": "First event",
+        "hint": "Attended a community event"
+      },
+      "regular": {
+        "name": "Regular",
+        "hint": "Attended five or more events"
+      },
+      "writer": {
+        "name": "Writer",
+        "hint": "Published a post on the blog"
+      },
+      "mentor": {
+        "name": "Mentor",
+        "hint": "Gave a mentoring session"
+      },
+      "mentee": {
+        "name": "Mentee",
+        "hint": "Completed a mentoring session"
+      },
+      "helpful": {
+        "name": "Helpful",
+        "hint": "Gave feedback five or more times"
+      }
+    },
+    "actions": {
+      "signup": "Joined the community",
+      "profile_completed": "Completed the profile",
+      "event_registered": "Registered for an event",
+      "event_attended": "Attended an event",
+      "feedback_given": "Gave feedback",
+      "post_published": "Published a post",
+      "mentorship_completed": "Completed a mentoring session",
+      "mentor_session_given": "Gave a mentoring session",
+      "newsletter_confirmed": "Confirmed the newsletter"
+    }
+  },
+  "dashboard": {
+    "eyebrow": "Dashboard",
+    "title": "Dashboard",
+    "greeting": "Hi, {name}",
+    "lead": "Your events, mentorship, posts and progress in one place.",
+    "progress": "Your progress",
+    "pointsLabel": "points",
+    "noBadges": "Attend an event or complete your profile to earn your first badge.",
+    "seeLeaderboard": "See the leaderboard",
+    "profileTitle": "Public profile",
+    "completeness": "Profile completeness",
+    "completeHint": "A complete profile helps mentors and other members know who you are.",
+    "completeDone": "Your profile is complete.",
+    "editProfile": "Edit profile",
+    "viewProfile": "View profile",
+    "feedbackDue": "Tell us how it went",
+    "upcoming": "Your upcoming events",
+    "allEvents": "All events",
+    "noUpcoming": "You haven't registered for any upcoming events.",
+    "asMentee": "My mentorship requests",
+    "findMentor": "Find a mentor",
+    "asMentor": "Requests to me",
+    "becomeMentor": "Become a mentor",
+    "mentorPitch": "Have experience to share? Apply to become a mentor.",
+    "posts": "My posts",
+    "writePost": "Write a post",
+    "noPosts": "Share what you've learned: write a post for the community blog.",
+    "recentPoints": "Recent points",
+    "noPoints": "No points yet.",
+    "platformFeedback": "How are we doing?",
+    "platformFeedbackLead": "Once a month you can tell us what's working and what isn't. We read every answer.",
+    "mentorship": {
+      "emptyMentor": "No requests yet.",
+      "emptyMentee": "You haven't asked a mentor yet.",
+      "status": {
+        "pending": "Waiting",
+        "accepted": "Accepted",
+        "declined": "Declined",
+        "completed": "Completed",
+        "cancelled": "Cancelled"
+      },
+      "accept": "Accept",
+      "decline": "Decline",
+      "complete": "Mark as done",
+      "cancel": "Cancel request",
+      "rateMentor": "Rate the mentor",
+      "rateMentee": "Rate the session"
+    }
+  },
+  "leaderboard": {
+    "eyebrow": "Leaderboard",
+    "title": "Most active members",
+    "lead": "Points come from showing up, helping others and sharing knowledge — never from buying anything.",
+    "periodLabel": "Period",
+    "allTime": "All time",
+    "last30": "Last 30 days",
+    "unavailable": "The leaderboard can't be loaded right now.",
+    "empty": "No points earned yet. Be the first.",
+    "pts": "points",
+    "howTitle": "How points work",
+    "howLead": "Each action counts once per event, post or session."
+  },
+  "blogSubmit": {
+    "eyebrow": "Community blog",
+    "title": "Write a post",
+    "lead": "Tutorials, write-ups from events, career stories, lessons from your project. Our editors review every post before it goes live.",
+    "rule1": "Write in Azerbaijani or English, at least 200 characters.",
+    "rule2": "Your own work only. Link sources when you quote.",
+    "rule3": "You earn points once the post is published.",
+    "sentTitle": "Thanks! Your post is with our editors.",
+    "sentBody": "You'll see its status on your dashboard. We usually review within a few days.",
+    "invalid": "Please check the title (at least 5 characters) and the text (at least 200 characters).",
+    "titleLabel": "Title",
+    "excerpt": "Short summary",
+    "excerptHint": "One or two sentences shown on the blog list.",
+    "preview": "Preview",
+    "content": "Text (Markdown)",
+    "edit": "Back to editing",
+    "showPreview": "Preview",
+    "emptyPreview": "Nothing to preview yet.",
+    "contentHint": "Markdown: **bold**, ## headings, - lists, [links](https://…). {count} characters.",
+    "cover": "Cover image URL",
+    "language": "Language",
+    "sending": "Sending…",
+    "submit": "Send for review"
+  },
+  "feedback": {
+    "thanks": "Thank you!",
+    "thanksBody": "Your feedback helps us make the next one better.",
+    "ratingRequired": "Please choose a rating from 1 to 5 stars.",
+    "exists": "You've already left feedback for this.",
+    "notAllowed": "Only people who took part can leave feedback here.",
+    "question": {
+      "event": "How would you rate this event?",
+      "mentor": "How useful was the session with your mentor?",
+      "mentee": "How did the session go?",
+      "platform": "How satisfied are you with the community?"
+    },
+    "stars": "{count, plural, one {# star} other {# stars}}",
+    "npsQuestion": "How likely are you to recommend Strativu Community to a friend?",
+    "npsLow": "Not likely",
+    "npsHigh": "Very likely",
+    "tagsLabel": "What stood out? (optional)",
+    "tags": {
+      "content": "Content",
+      "speakers": "Speakers",
+      "networking": "Networking",
+      "organisation": "Organisation",
+      "venue": "Venue",
+      "clear": "Clear explanations",
+      "practical": "Practical advice",
+      "motivating": "Motivating",
+      "well_prepared": "Well prepared",
+      "prepared": "Came prepared",
+      "engaged": "Engaged",
+      "clear_goals": "Clear goals",
+      "events": "Events",
+      "mentors": "Mentors",
+      "blog": "Blog",
+      "people": "People"
+    },
+    "comment": "Anything else?",
+    "optional": "optional",
+    "anonymous": "Send anonymously",
+    "sending": "Sending…",
+    "submit": "Send feedback"
+  },
+  "share": {
+    "label": "Share",
+    "linkedin": "LinkedIn",
+    "x": "X",
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "newTab": "(opens in a new tab)",
+    "copy": "Copy link",
+    "copied": "Link copied"
   }
 }

@@ -3,7 +3,7 @@ import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'quiet' | 'danger';
-export type ButtonSize = 'md' | 'lg';
+export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const base =
   'inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap ' +
@@ -21,6 +21,7 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 const sizes: Record<ButtonSize, string> = {
+  sm: 'min-h-9 px-4 text-sm',
   md: 'min-h-11 px-5 text-[0.9375rem]',
   lg: 'min-h-12 px-7 text-[0.96875rem]',
 };

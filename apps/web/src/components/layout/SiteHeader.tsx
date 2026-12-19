@@ -10,6 +10,9 @@ import { ThemeToggle } from './ThemeToggle';
 
 const NAV = [
   { href: '/', key: 'home' },
+  { href: '/events', key: 'events' },
+  { href: '/mentors', key: 'mentors' },
+  { href: '/members', key: 'members' },
   { href: '/blog', key: 'blog' },
 ] as const;
 
@@ -24,12 +27,12 @@ export function SiteHeader() {
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
 
   const navLinks = NAV.map((item) => (
-    <li key={item.href}>
+    <li key={item.href} className="shrink-0">
       <Link
         href={item.href}
         aria-current={isActive(item.href) ? 'page' : undefined}
         className={cn(
-          'inline-flex min-h-10 items-center rounded-full px-4 text-[0.9375rem] text-fg-muted transition-colors hover:text-fg',
+          'inline-flex min-h-10 items-center rounded-full px-4 whitespace-nowrap text-[0.9375rem] text-fg-muted transition-colors hover:text-fg',
           'aria-[current=page]:bg-surface-3/70 aria-[current=page]:text-fg',
         )}
       >
@@ -44,7 +47,7 @@ export function SiteHeader() {
         <Link href="/" aria-label={tCommon('logoHomeLabel')} className="shrink-0 rounded-md">
           <Logo height={28} priority className="h-5 w-auto min-[360px]:h-6 sm:h-7" />
         </Link>
-        <nav aria-label={t('navLabel')} className="hidden md:block">
+        <nav aria-label={t('navLabel')} className="hidden lg:block">
           <ul className="flex items-center gap-1">{navLinks}</ul>
         </nav>
         <div className="flex items-center gap-1 sm:gap-2">
@@ -53,8 +56,10 @@ export function SiteHeader() {
           <AuthNav />
         </div>
       </div>
-      <nav aria-label={t('navLabel')} className="mx-auto mt-2 max-w-[72rem] md:hidden">
-        <ul className="flex items-center justify-center gap-1">{navLinks}</ul>
+      <nav aria-label={t('navLabel')} className="mx-auto mt-2 max-w-[72rem] lg:hidden">
+        <ul className="flex items-center gap-1 overflow-x-auto px-1 [scrollbar-width:none] min-[480px]:justify-center">
+          {navLinks}
+        </ul>
       </nav>
     </header>
   );

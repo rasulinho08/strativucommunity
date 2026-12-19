@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
 import { Markdown } from '@/components/blog/Markdown';
+import { ShareButtons } from '@/components/community/ShareButtons';
+import { publicEnv } from '@/lib/env';
 import { Badge } from '@/components/ui/Badge';
 import { ButtonLink, buttonClasses } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
@@ -118,6 +120,11 @@ export default async function BlogPostPage({ params }: { params: Params }) {
             ) : null}
           </>
         )}
+
+        <ShareButtons
+          url={`${publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, '')}/${locale}/blog/${post.slug}`}
+          title={post.title}
+        />
 
         <ButtonLink href="/blog" variant="secondary" className="self-start">
           {t('backToBlog')}

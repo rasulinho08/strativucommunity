@@ -39,7 +39,11 @@
     "profile": "Profil",
     "admin": "Admin",
     "blog": "Bloq",
-    "home": "Ana səhifə"
+    "home": "Ana səhifə",
+    "events": "Tədbirlər",
+    "mentors": "Mentorlar",
+    "members": "Üzvlər",
+    "dashboard": "Panel"
   },
   "languageSwitcher": {
     "label": "Dil",
@@ -179,7 +183,8 @@
     "events": {
       "title": "Qarşıdan gələn tədbirlər",
       "emptyTitle": "Hələ planlaşdırılmış tədbir yoxdur",
-      "emptyBody": "Yeni görüş və seminarları üzvlərə və kanallarımızda elan edirik."
+      "emptyBody": "Yeni görüş və seminarları üzvlərə və kanallarımızda elan edirik.",
+      "all": "Bütün tədbirlər"
     },
     "cta": {
       "title": "Növbəti layihəniz doğru insanlarla başlayır",
@@ -194,6 +199,31 @@
       "title": "İcmamızdan məqalələr",
       "pause": "Hərəkəti dayandır",
       "play": "Hərəkəti davam etdir"
+    },
+    "pillars": {
+      "eyebrow": "Üzvlük",
+      "title": "Üzv olaraq əldə etdikləriniz",
+      "lead": "Bir hesab hamısını açır. Hər addım açıq profilinizi zənginləşdirir və xal qazandırır.",
+      "events": {
+        "title": "Tədbirlər",
+        "body": "Bakıda və onlayn görüşlər və workshoplar, bir kliklə qeydiyyat."
+      },
+      "mentors": {
+        "title": "Mentorluq",
+        "body": "Çətinlik çəkdiyiniz mövzuda təcrübəli insanlardan görüş istəyin."
+      },
+      "blog": {
+        "title": "Bloq",
+        "body": "İcmanın yazılarını oxuyun və özünüzünkünü dərc edin."
+      },
+      "profile": {
+        "title": "Profil və insanlar",
+        "body": "Bacarıqlarınız, nişanlarınız və töhfələrinizlə açıq profil."
+      },
+      "mentorsTitle": "Mentorlarımızdan bəziləri",
+      "allMentors": "Bütün mentorlar",
+      "mentorsEmpty": "İlk mentorlarımızı qəbul edirik. Tələbələr və juniorlarla bölüşəcək təcrübəniz var?",
+      "becomeMentor": "Mentor olun"
     }
   },
   "signup": {
@@ -272,7 +302,40 @@
       "label": "Profil bölmələri",
       "details": "Məlumatlar",
       "security": "Təhlükəsizlik",
-      "account": "Hesab"
+      "account": "Hesab",
+      "public": "Açıq profil"
+    },
+    "public": {
+      "title": "Açıq profil",
+      "lead": "Digər üzvlərin profil səhifənizdə və üzvlər siyahısında gördükləri.",
+      "saved": "Saxlanıldı. Profiliniz {completeness}% doludur.",
+      "handleTaken": "Bu istifadəçi adı artıq tutulub. Başqasını yoxlayın.",
+      "invalid": "Sahələri yoxlayın: keçidlər https:// ilə başlamalıdır.",
+      "completeness": "Profilin dolğunluğu",
+      "handle": "İstifadəçi adı",
+      "handleHint": "Profil ünvanınız: /members/istifadəçi-adı. Kiçik hərflər, rəqəmlər və defis.",
+      "headline": "Başlıq",
+      "headlineHint": "Məs.: Fintech şirkətində backend developer, təhlükəsizliklə maraqlanır",
+      "bio": "Haqqınızda",
+      "location": "Şəhər",
+      "skills": "Bacarıqlar",
+      "skillsHint": "Vergüllə ayırın",
+      "links": "Keçidlər",
+      "website": "Vebsayt",
+      "visibility": "Profilinizi kim görə bilər",
+      "visibilities": {
+        "public": "Hamı",
+        "members": "Yalnız üzvlər",
+        "private": "Yalnız mən"
+      },
+      "visibilityHints": {
+        "public": "İnternetdə hər kəs, axtarış sistemləri də daxil.",
+        "members": "Yalnız daxil olmuş icma üzvləri.",
+        "private": "Üzvlər siyahısında və reytinqdə görünmür."
+      },
+      "saving": "Saxlanılır…",
+      "save": "Açıq profili saxla",
+      "view": "Profilimə bax"
     }
   },
   "admin": {
@@ -418,7 +481,10 @@
       "sessions": "Sessiyalar",
       "newsletter": "Bülleten",
       "blog": "Bloq",
-      "audit": "Audit jurnalı"
+      "audit": "Audit jurnalı",
+      "events": "Tədbirlər",
+      "mentors": "Mentorlar",
+      "feedback": "Rəylər"
     },
     "overview": {
       "title": "Salam, {name}",
@@ -693,6 +759,132 @@
         "delete": "Kampaniyanı sil",
         "deleteConfirm": "Bəli, sil"
       }
+    },
+    "events": {
+      "title": "Tədbirlər",
+      "lead": "Tədbir yaradın, qeydiyyatları idarə edin və girişdə iştirakçıları qeyd edin.",
+      "new": "Yeni tədbir",
+      "empty": "Hələ tədbir yoxdur. İlkini yaradın.",
+      "edit": "Tədbiri redaktə et",
+      "viewPublic": "Açıq səhifəyə bax",
+      "col": {
+        "event": "Tədbir",
+        "date": "Tarix",
+        "registered": "Qeydiyyat",
+        "attended": "İştirak",
+        "rating": "Reytinq"
+      },
+      "stats": {
+        "registered": "Qeydiyyat",
+        "waitlisted": "Gözləmə",
+        "attended": "İştirak",
+        "cancelled": "Ləğv",
+        "showUp": "Gəlmə faizi",
+        "rating": "Reytinq"
+      },
+      "registrations": {
+        "title": "Qeydiyyatlar",
+        "csv": "CSV yüklə",
+        "search": "Ad və ya e-poçt ilə axtar",
+        "member": "Üzv",
+        "status": "Status",
+        "registeredAt": "Qeydiyyat tarixi",
+        "actions": "Əməliyyatlar",
+        "checkIn": "Gəldi",
+        "noShow": "Gəlmədi",
+        "promote": "Yer ver",
+        "empty": "Qeydiyyat yoxdur."
+      },
+      "registrationStatuses": {
+        "registered": "Qeydiyyatda",
+        "waitlisted": "Gözləmədə",
+        "cancelled": "Ləğv edib",
+        "attended": "Gəlib",
+        "no_show": "Gəlməyib"
+      },
+      "form": {
+        "title": "Başlıq",
+        "type": "Növ",
+        "format": "Format",
+        "status": "Status",
+        "statuses": {
+          "draft": "Qaralama",
+          "published": "Dərc edilib",
+          "cancelled": "Ləğv edilib"
+        },
+        "startsAt": "Başlayır",
+        "bakuTime": "Bakı vaxtı (UTC+4)",
+        "endsAt": "Bitir",
+        "location": "Məkan / ünvan",
+        "onlineUrl": "Onlayn keçid",
+        "onlineUrlHint": "Yalnız qeydiyyatdan keçənlərə göstərilir.",
+        "capacity": "Yer sayı",
+        "capacityHint": "Limitsiz üçün boş saxlayın. Artıq gələnlər gözləmə siyahısına düşür.",
+        "host": "Təşkilatçı",
+        "summary": "Qısa xülasə",
+        "description": "Təsvir",
+        "markdown": "Markdown dəstəklənir.",
+        "cover": "Örtük şəklinin URL-i",
+        "language": "Dil",
+        "slug": "URL",
+        "slugHint": "Boş saxlasanız, başlıqdan yaradılacaq.",
+        "registrationOpen": "Qeydiyyat açıqdır",
+        "saving": "Saxlanılır…",
+        "save": "Dəyişiklikləri saxla",
+        "create": "Tədbiri yarat",
+        "delete": "Tədbiri sil",
+        "deleteConfirm": "Bu tədbir və bütün qeydiyyatları silinsin? Bunu geri qaytarmaq olmaz.",
+        "saved": "Saxlanıldı.",
+        "invalid": "Sahələri yoxlayın: bitmə vaxtı başlamadan sonra olmalı, keçidlər https:// ilə başlamalıdır."
+      }
+    },
+    "mentors": {
+      "title": "Mentorlar",
+      "lead": "Müraciətlərə baxın və aktiv mentorları idarə edin.",
+      "filterLabel": "Statusa görə süzgəc",
+      "empty": "Burada heç nə yoxdur.",
+      "approve": "Təsdiqlə",
+      "reject": "Rədd et",
+      "pause": "Dayandır",
+      "meta": "{sessions} görüş tamamlanıb · ayda {capacity} · reytinq {rating}"
+    },
+    "feedback": {
+      "title": "Rəylər",
+      "lead": "Tədbirlərdən, mentor görüşlərindən və aylıq platforma sorğusundan gələn qiymətlər və şərhlər.",
+      "nps": "Platforma NPS",
+      "responses": "{count} cavab",
+      "kinds": {
+        "event": "Tədbirlər",
+        "mentor": "Mentorlar",
+        "mentee": "Mentilər",
+        "platform": "Platforma"
+      },
+      "distribution": "Ulduzlara görə qiymətlər",
+      "filterLabel": "Rəyləri süz",
+      "all": "Hamısı",
+      "lowOnly": "3 ulduz və aşağı",
+      "empty": "Hələ rəy yoxdur.",
+      "ratingLabel": "5 üzərindən {rating}",
+      "anonymous": "Anonim"
+    },
+    "community": {
+      "title": "İcma",
+      "upcomingEvents": "Qarşıdakı tədbirlər",
+      "registrations30": "30 gündə {count} qeydiyyat",
+      "attendance": "İştirak faizi",
+      "attendanceHint": "Gələnlər ÷ qeydiyyatdan keçənlər, son 30 gün",
+      "mentors": "Aktiv mentorlar",
+      "pendingApplications": "{count} müraciət gözləyir",
+      "mentorship30": "Mentorluq (30 gün)",
+      "mentorshipHint": "Sorğular / tamamlanmış görüşlər",
+      "rating": "Orta reytinq",
+      "feedback30": "30 gündə {count} rəy",
+      "npsHint": "Aylıq platforma sorğusundan",
+      "points30": "Verilən xallar (30 gün)",
+      "earners": "{count} üzv xal qazanıb",
+      "pendingPosts": "Yoxlanılacaq yazılar",
+      "pendingPostsHint": "Üzvlərin göndərdiyi",
+      "topEvents": "Ən çox edilən hərəkətlər (30 gün)"
     }
   },
   "channels": {
@@ -816,11 +1008,13 @@
         {
           "id": "data",
           "title": "Nə toplayırıq",
-          "paragraphs": [
-            "Hər funksiya üçün yalnız lazım olanı toplayırıq:"
-          ],
+          "paragraphs": ["Hər funksiya üçün yalnız lazım olanı toplayırıq:"],
           "items": [
             "Hesab: adınız, e-poçt ünvanınız, sahəniz (məsələn, tələbə və ya proqramçı), maraqlarınız, əlaqə dili, şərtlərə razılıq verdiyiniz vaxt və sayta gəldiyiniz keçidin kampaniya teqləri (utm_source, utm_medium, utm_campaign). Şifrəniz yalnız argon2id hash kimi saxlanır; biz onu oxuya bilmirik.",
+            "İcma profili: əlavə etməyi seçdiyiniz istifadəçi adı, başlıq, bioqrafiya, şəhər, bacarıqlar və keçidlər, həmçinin onları kimin görə biləcəyi (hamı, üzvlər və ya yalnız siz).",
+            "Tədbirlər, mentorluq və rəylər: yazıldığınız tədbirlər və iştirak edib-etmədiyiniz; göndərdiyiniz və ya aldığınız mentor sorğuları, onların mövzusu, mesajı və statusu; mentor müraciətləri; bildirdiyiniz qiymətlər, etiketlər və şərhlər (rəyi anonim göndərə bilərsiniz, onda digər üzvlər və mentorlar adınızı görmür, lakin təkrarların qarşısını almaq üçün hesabınızla əlaqəni saxlayırıq).",
+            "Xallar və nişanlar: hansı icma hərəkətlərinin (məsələn, tədbirdə iştirak) sizə xal qazandırdığı, səviyyənizi və reytinq cədvəlini göstərmək üçün.",
+            "Məhsul statistikası: daxil olduğunuz zaman saytda istifadə etdiyiniz düymələr (məsələn, \"qeydiyyatdan keç\" və ya \"paylaş\") hesabınızla birlikdə saxlanılır ki, hansı funksiyaların üzvlərə kömək etdiyini ölçək. Daxil olmamış ziyarətçilərin klikləri heç bir identifikator olmadan saxlanılır.",
             "Giriş sessiyaları: cookie-də təsadüfi sessiya tokeni (biz yalnız onun hash-ini saxlayırıq), nə vaxt daxil olduğunuz və son aktivliyiniz, brauzer, cihaz növü və əməliyyat sistemi, son hissəsi silinmiş IP ünvanınız (məsələn, 85.132.10.0) və onun aid olduğu ölkə.",
             "Təhlükəsizlik jurnalı: qeydiyyat, giriş, uğursuz giriş, çıxış, şifrə dəyişikliyi və hesabın silinməsi; hər biri vaxt, istifadə edilən e-poçt, cihaz növü, maskalanmış IP və ölkə ilə. Bu, hesablara hücumları görməyə kömək edir.",
             "Bülleten: e-poçt ünvanınız, dil, harada abunə olduğunuz və nə vaxt abunə olduğunuz, təsdiqlədiyiniz və ya çıxdığınız.",
@@ -833,6 +1027,7 @@
           "title": "Nə üçün və hansı əsasla istifadə edirik",
           "items": [
             "İcma hesabınızı yaratmaq, idarə etmək və üzvlərə aid səhifələri göstərmək üçün: istədiyiniz xidməti göstərmək üçün lazımdır (müqavilə).",
+            "Tədbirləri, mentorluğu, üzvlər siyahısını və reytinq cədvəlini idarə etmək, həmçinin hansı icma funksiyalarının işlədiyini ölçmək üçün: xidməti göstərmək üçün zəruridir (müqavilə) və onu təkmilləşdirməkdə qanuni marağımızdır. Profilinizin görünməsini siz idarə edirsiniz, gizli profil üzvlər siyahısına və reytinqə daxil edilmir.",
             "Bülleten göndərmək üçün: yalnız razılığınızla. Razılığı xananı işarələyib e-poçtla təsdiqləyərək verirsiniz və istənilən vaxt geri götürə bilərsiniz.",
             "Hesabların və saytın təhlükəsizliyi, sui-istifadənin qarşısını almaq və təkrar giriş cəhdlərini məhdudlaşdırmaq üçün: təhlükəsiz xidmətdə qanuni marağımız.",
             "Hansı səhifələrin faydalı olduğunu və ziyarətçilərin haradan gəldiyini ümumi şəkildə anlamaq və icmanı yaxşılaşdırmaq üçün: qanuni marağımız. Bu statistika sizi tanımağa imkan vermir.",
@@ -890,9 +1085,7 @@
         {
           "id": "rights",
           "title": "Hüquqlarınız",
-          "paragraphs": [
-            "İstənilən vaxt:"
-          ],
+          "paragraphs": ["İstənilən vaxt:"],
           "items": [
             "profil səhifənizdə məlumatlarınıza baxa və onları düzəldə bilərsiniz;",
             "hesabınızı və onun məlumatlarını profil səhifənizdən özünüz silə bilərsiniz;",
@@ -927,9 +1120,7 @@
         {
           "id": "contact",
           "title": "Əlaqə",
-          "paragraphs": [
-            "Strativu, Bakı, Azərbaycan — contact@strativu.com"
-          ]
+          "paragraphs": ["Strativu, Bakı, Azərbaycan — contact@strativu.com"]
         }
       ]
     },
@@ -1023,9 +1214,7 @@
         {
           "id": "contact",
           "title": "Əlaqə",
-          "paragraphs": [
-            "Şərtlərlə bağlı suallar: contact@strativu.com"
-          ]
+          "paragraphs": ["Şərtlərlə bağlı suallar: contact@strativu.com"]
         }
       ]
     },
@@ -1038,12 +1227,7 @@
           "id": "what",
           "title": "Brauzerinizdə nə saxlayırıq",
           "table": {
-            "head": [
-              "Ad",
-              "Növ",
-              "Məqsəd",
-              "Müddət"
-            ],
+            "head": ["Ad", "Növ", "Məqsəd", "Müddət"],
             "rows": [
               [
                 "strativu_session",
@@ -1096,11 +1280,350 @@
         {
           "id": "contact",
           "title": "Əlaqə",
-          "paragraphs": [
-            "contact@strativu.com"
-          ]
+          "paragraphs": ["contact@strativu.com"]
         }
       ]
     }
+  },
+  "events": {
+    "eyebrow": "Tədbirlər",
+    "title": "İcma ilə tanış olun",
+    "lead": "Bakıda və onlayn görüşlər, workshoplar və çıxışlar. Bir kliklə qeydiyyatdan keçin, təqviminizə əlavə edin, sonra isə qiymətləndirin.",
+    "filterLabel": "Tədbirləri göstər",
+    "upcoming": "Qarşıdakı",
+    "past": "Keçmiş",
+    "unavailable": "Tədbirləri indi yükləmək mümkün olmadı. Bir dəqiqədən sonra yenidən cəhd edin.",
+    "emptyTitle": "Hələ planlaşdırılmış tədbir yoxdur",
+    "emptyPast": "Hələ keçmiş tədbir yoxdur",
+    "emptyBody": "İlk tədbirlər hazırlanır. İcmaya qoşulun və ya bülletenə abunə olun ki, ilk siz xəbər tutasınız.",
+    "types": {
+      "meetup": "Görüş",
+      "workshop": "Workshop",
+      "webinar": "Vebinar",
+      "talk": "Çıxış",
+      "hackathon": "Hakaton",
+      "networking": "Networking"
+    },
+    "formats": {
+      "offline": "Əyani",
+      "online": "Onlayn",
+      "hybrid": "Hibrid"
+    },
+    "cancelled": "Ləğv edilib",
+    "waitlistOnly": "Yalnız gözləmə siyahısı",
+    "seatsLeft": "{count} yer qalıb",
+    "going": "{count, plural, =0 {İlk qeydiyyatdan keçən siz olun} other {# nəfər gəlir}}",
+    "closed": "Bu tədbir üçün qeydiyyat bağlıdır.",
+    "youAttended": "Bu tədbirdə iştirak etmisiniz",
+    "youAreGoing": "Qeydiyyatdan keçmisiniz",
+    "youAreWaitlisted": "Gözləmə siyahısındasınız. Yer boşalsa, avtomatik olaraq qeydiyyata keçəcəksiniz.",
+    "cancelledNotice": "Bu tədbir ləğv edilib.",
+    "ended": "Bu tədbir başa çatıb.",
+    "loginToRegister": "Qeydiyyat üçün daxil olun",
+    "working": "Bir az gözləyin…",
+    "leaveWaitlist": "Gözləmə siyahısından çıx",
+    "cancelRegistration": "Qeydiyyatımı ləğv et",
+    "joinWaitlist": "Gözləmə siyahısına yazıl",
+    "register": "Qeydiyyatdan keç",
+    "joinOnline": "Onlayn qoşul",
+    "addToCalendar": "Təqvimə əlavə et (.ics)",
+    "back": "Bütün tədbirlər",
+    "ratingLabel": "5 üzərindən {rating}",
+    "reviews": "{count} rəydən {rating}",
+    "rateTitle": "Necə keçdi?",
+    "when": "Nə vaxt",
+    "bakuTime": "Bakı vaxtı",
+    "where": "Harada",
+    "alsoOnline": "Onlayn yayım da var",
+    "host": "Təşkilatçı",
+    "attendance": "İştirak",
+    "seats": "{capacity} yerdən {registered}-i tutulub",
+    "waitlistCount": "Gözləmə siyahısında {count} nəfər"
+  },
+  "mentors": {
+    "eyebrow": "Mentorluq",
+    "title": "Sizdən bir neçə addım irəlidə olanlardan öyrənin",
+    "lead": "Vaxtını icmaya ayıran mühəndislər, kibertəhlükəsizlik mütəxəssisləri, məhsul adamları və təsisçilər. Mövzu seçin, qısa sorğu göndərin, onlayn və ya Bakıda görüşün.",
+    "becomeMentor": "Mentor olun",
+    "filterLabel": "Sahəyə görə süzgəc",
+    "all": "Hamısı",
+    "unavailable": "Mentorları indi yükləmək mümkün olmadı. Bir dəqiqədən sonra yenidən cəhd edin.",
+    "emptyTitle": "Hələ mentor yoxdur",
+    "emptyBody": "İlk mentorları qəbul edirik. Bölüşəcək təcrübəniz varsa, müraciət edin — beş dəqiqə çəkir.",
+    "badge": "Mentor",
+    "at": ", ",
+    "available": "Müsaiddir",
+    "expertise": "Sahələr",
+    "experience": "Təcrübə",
+    "years": "{count} il",
+    "sessions": "Görüşlər",
+    "rating": "Reytinq",
+    "ratingLabel": "5 üzərindən {rating}",
+    "apply": {
+      "eyebrow": "Mentor proqramı",
+      "title": "Bildiklərinizi bölüşün",
+      "lead": "Mentorlar mövzularını və ayda neçə görüş keçirə biləcəklərini özləri seçir. Keyfiyyəti qorumaq üçün hər müraciətə baxırıq.",
+      "why1": "Tələbələrə və karyerasının əvvəlində olanlara sizin etdiyiniz səhvlərdən qaçmağa kömək edin.",
+      "why2": "Görüşləriniz və reytinqinizlə açıq mentor profili əldə edin.",
+      "why3": "Azərbaycanın texnologiya mühitini quran insanlarla tanış olun.",
+      "status": {
+        "pending": "Müraciət yoxlanılır",
+        "approved": "Təsdiqlənmiş mentor",
+        "rejected": "Bu dəfə təsdiqlənmədi",
+        "paused": "Dayandırılıb"
+      },
+      "expertise": "Ixtisas sahələri",
+      "expertiseHint": "Vergüllə ayırın, məs.: Backend, Kibertəhlükəsizlik, Karyera",
+      "topics": "Nədə kömək edə bilərsiniz?",
+      "topicsHint": "Mentilərin profilinizdə görəcəyi bir neçə cümlə.",
+      "role": "Hazırkı vəzifə",
+      "company": "Şirkət",
+      "years": "Təcrübə (il)",
+      "capacity": "Ayda görüş sayı",
+      "capacityHint": "Bu saya çatanda sizi müsaid kimi göstərmirik.",
+      "availability": "Adətən nə vaxt boşsunuz?",
+      "availabilityHint": "Məs.: həftəiçi axşamlar, şənbə səhərləri",
+      "formats": "Görüş formatı",
+      "online": "Onlayn",
+      "offline": "Əyani (Bakı)",
+      "languages": "Dillər",
+      "saved": "Mentor profiliniz yeniləndi.",
+      "sent": "Təşəkkürlər! Müraciətinizə baxıb sizə e-poçt göndərəcəyik.",
+      "invalid": "Sahələri yoxlayın: ən azı bir ixtisas sahəsi, təsvir, format və dil əlavə edin.",
+      "sending": "Göndərilir…",
+      "save": "Mentor profilini saxla",
+      "submit": "Müraciəti göndər"
+    },
+    "request": {
+      "notAccepting": "Bu mentor hazırda yeni sorğu qəbul etmir.",
+      "login": "Görüş istəmək üçün daxil olun",
+      "sent": "Sorğu göndərildi. Mentor cavab verəndə sizə e-poçt gələcək.",
+      "alreadyOpen": "Bu mentorla artıq açıq sorğunuz var.",
+      "invalid": "Mövzu və ən azı 20 simvolluq mesaj yazın.",
+      "topic": "Mövzu",
+      "message": "Mesajınız",
+      "messageHint": "Hazırda harada olduğunuzu və görüşdən nə gözlədiyinizi yazın.",
+      "sending": "Göndərilir…",
+      "submit": "Görüş istə"
+    }
+  },
+  "members": {
+    "eyebrow": "İnsanlar",
+    "title": "Üzvlər",
+    "lead": "İnsanları bacarığa, sahəyə və ya ada görə tapın. Profillər üzvlərə görünür, sahibi açıq etməyibsə.",
+    "leadSignedOut": "Yalnız açıq profilləri görürsünüz. Profilini üzvlərlə bölüşən hər kəsi görmək üçün daxil olun.",
+    "searchLabel": "Üzv axtarışı",
+    "search": "Ad, başlıq və ya bacarıq",
+    "segment": "Sahə",
+    "allSegments": "Bütün sahələr",
+    "apply": "Axtar",
+    "unavailable": "Üzvləri indi yükləmək mümkün olmadı. Bir dəqiqədən sonra yenidən cəhd edin.",
+    "empty": "Bu axtarışa uyğun üzv tapılmadı.",
+    "count": "{count} üzv",
+    "skills": "Bacarıqlar",
+    "profile": {
+      "stats": {
+        "points": "Xal",
+        "events": "İştirak etdiyi tədbirlər",
+        "posts": "Yazılar",
+        "mentoring": "Mentor görüşləri"
+      },
+      "joined": "{date} qoşulub",
+      "about": "Haqqında",
+      "skills": "Bacarıqlar",
+      "posts": "Yazılar",
+      "mentorTitle": "Mentorluq",
+      "availability": "Adətən boş olduğu vaxt"
+    }
+  },
+  "gamification": {
+    "level": "Səviyyə {level}",
+    "points": "{count} xal",
+    "maxLevel": "Ən yüksək səviyyədəsiniz",
+    "toNext": "Səviyyə {level} üçün {points} xal",
+    "progressLabel": "Növbəti səviyyəyə irəliləyiş",
+    "badges": {
+      "label": "Nişanlar",
+      "early_member": {
+        "name": "İlk üzvlərdən",
+        "hint": "İcmanın ilk aylarında qoşulub"
+      },
+      "profile_complete": {
+        "name": "Tam profil",
+        "hint": "Profilin bütün hissələrini doldurub"
+      },
+      "first_event": {
+        "name": "İlk tədbir",
+        "hint": "İcma tədbirində iştirak edib"
+      },
+      "regular": {
+        "name": "Daimi iştirakçı",
+        "hint": "Beş və ya daha çox tədbirdə iştirak edib"
+      },
+      "writer": {
+        "name": "Müəllif",
+        "hint": "Bloqda yazı dərc edib"
+      },
+      "mentor": {
+        "name": "Mentor",
+        "hint": "Mentor görüşü keçirib"
+      },
+      "mentee": {
+        "name": "Menti",
+        "hint": "Mentor görüşünü tamamlayıb"
+      },
+      "helpful": {
+        "name": "Fəal rəyçi",
+        "hint": "Beş və ya daha çox rəy bildirib"
+      }
+    },
+    "actions": {
+      "signup": "İcmaya qoşuldu",
+      "profile_completed": "Profili tamamladı",
+      "event_registered": "Tədbirə yazıldı",
+      "event_attended": "Tədbirdə iştirak etdi",
+      "feedback_given": "Rəy bildirdi",
+      "post_published": "Yazı dərc etdi",
+      "mentorship_completed": "Mentor görüşünü tamamladı",
+      "mentor_session_given": "Mentor görüşü keçirdi",
+      "newsletter_confirmed": "Bülleteni təsdiqlədi"
+    }
+  },
+  "dashboard": {
+    "eyebrow": "Panel",
+    "title": "Panel",
+    "greeting": "Salam, {name}",
+    "lead": "Tədbirləriniz, mentorluq, yazılarınız və irəliləyişiniz bir yerdə.",
+    "progress": "İrəliləyişiniz",
+    "pointsLabel": "xal",
+    "noBadges": "İlk nişanınızı qazanmaq üçün tədbirə gəlin və ya profilinizi tamamlayın.",
+    "seeLeaderboard": "Reytinq cədvəlinə baxın",
+    "profileTitle": "Açıq profil",
+    "completeness": "Profilin dolğunluğu",
+    "completeHint": "Tam profil mentorlara və digər üzvlərə sizi tanımağa kömək edir.",
+    "completeDone": "Profiliniz tamdır.",
+    "editProfile": "Profili redaktə et",
+    "viewProfile": "Profilə bax",
+    "feedbackDue": "Necə keçdiyini bizə deyin",
+    "upcoming": "Qarşıdakı tədbirləriniz",
+    "allEvents": "Bütün tədbirlər",
+    "noUpcoming": "Qarşıdakı heç bir tədbirə yazılmamısınız.",
+    "asMentee": "Mentor sorğularım",
+    "findMentor": "Mentor tapın",
+    "asMentor": "Mənə gələn sorğular",
+    "becomeMentor": "Mentor olun",
+    "mentorPitch": "Bölüşəcək təcrübəniz var? Mentor olmaq üçün müraciət edin.",
+    "posts": "Yazılarım",
+    "writePost": "Yazı yazın",
+    "noPosts": "Öyrəndiklərinizi bölüşün: icma bloqu üçün yazı yazın.",
+    "recentPoints": "Son xallar",
+    "noPoints": "Hələ xal yoxdur.",
+    "platformFeedback": "Necə gedirik?",
+    "platformFeedbackLead": "Ayda bir dəfə nəyin yaxşı, nəyin pis işlədiyini bizə deyə bilərsiniz. Hər cavabı oxuyuruq.",
+    "mentorship": {
+      "emptyMentor": "Hələ sorğu yoxdur.",
+      "emptyMentee": "Hələ heç bir mentora müraciət etməmisiniz.",
+      "status": {
+        "pending": "Gözləyir",
+        "accepted": "Qəbul edilib",
+        "declined": "Rədd edilib",
+        "completed": "Tamamlanıb",
+        "cancelled": "Ləğv edilib"
+      },
+      "accept": "Qəbul et",
+      "decline": "Rədd et",
+      "complete": "Tamamlandı kimi qeyd et",
+      "cancel": "Sorğunu ləğv et",
+      "rateMentor": "Mentoru qiymətləndirin",
+      "rateMentee": "Görüşü qiymətləndirin"
+    }
+  },
+  "leaderboard": {
+    "eyebrow": "Reytinq",
+    "title": "Ən fəal üzvlər",
+    "lead": "Xallar iştirakdan, başqalarına kömək etməkdən və bilik bölüşməkdən gəlir — heç vaxt nəyisə almaqdan yox.",
+    "periodLabel": "Dövr",
+    "allTime": "Bütün dövr",
+    "last30": "Son 30 gün",
+    "unavailable": "Reytinq cədvəlini indi yükləmək mümkün olmadı.",
+    "empty": "Hələ heç kim xal qazanmayıb. İlk siz olun.",
+    "pts": "xal",
+    "howTitle": "Xallar necə qazanılır",
+    "howLead": "Hər hərəkət hər tədbir, yazı və ya görüş üçün bir dəfə sayılır."
+  },
+  "blogSubmit": {
+    "eyebrow": "İcma bloqu",
+    "title": "Yazı yazın",
+    "lead": "Dərsliklər, tədbirlərdən qeydlər, karyera hekayələri, layihənizdən dərslər. Redaktorlarımız hər yazını dərcdən əvvəl oxuyur.",
+    "rule1": "Azərbaycan və ya ingilis dilində, ən azı 200 simvol yazın.",
+    "rule2": "Yalnız öz işiniz. Sitat gətirəndə mənbəni göstərin.",
+    "rule3": "Yazı dərc olunanda xal qazanırsınız.",
+    "sentTitle": "Təşəkkürlər! Yazınız redaktorlara göndərildi.",
+    "sentBody": "Statusunu panelinizdə görəcəksiniz. Adətən bir neçə gün ərzində baxırıq.",
+    "invalid": "Başlığı (ən azı 5 simvol) və mətni (ən azı 200 simvol) yoxlayın.",
+    "titleLabel": "Başlıq",
+    "excerpt": "Qısa xülasə",
+    "excerptHint": "Bloq siyahısında görünən bir-iki cümlə.",
+    "preview": "Önizləmə",
+    "content": "Mətn (Markdown)",
+    "edit": "Redaktəyə qayıt",
+    "showPreview": "Önizləmə",
+    "emptyPreview": "Hələ önizləmə üçün mətn yoxdur.",
+    "contentHint": "Markdown: **qalın**, ## başlıqlar, - siyahılar, [keçidlər](https://…). {count} simvol.",
+    "cover": "Örtük şəklinin URL-i",
+    "language": "Dil",
+    "sending": "Göndərilir…",
+    "submit": "Yoxlamaya göndər"
+  },
+  "feedback": {
+    "thanks": "Təşəkkür edirik!",
+    "thanksBody": "Rəyiniz növbətini daha yaxşı etməyə kömək edir.",
+    "ratingRequired": "1-dən 5-ə qədər ulduz seçin.",
+    "exists": "Bunun üçün artıq rəy bildirmisiniz.",
+    "notAllowed": "Burada yalnız iştirak edənlər rəy bildirə bilər.",
+    "question": {
+      "event": "Bu tədbiri necə qiymətləndirirsiniz?",
+      "mentor": "Mentorunuzla görüş nə qədər faydalı oldu?",
+      "mentee": "Görüş necə keçdi?",
+      "platform": "İcmadan nə dərəcədə razısınız?"
+    },
+    "stars": "{count} ulduz",
+    "npsQuestion": "Strativu Community-ni dostunuza tövsiyə etmə ehtimalınız nə qədərdir?",
+    "npsLow": "Az ehtimal",
+    "npsHigh": "Çox ehtimal",
+    "tagsLabel": "Nə yadda qaldı? (istəyə görə)",
+    "tags": {
+      "content": "Məzmun",
+      "speakers": "Spikerlər",
+      "networking": "Networking",
+      "organisation": "Təşkilatçılıq",
+      "venue": "Məkan",
+      "clear": "Aydın izah",
+      "practical": "Praktik məsləhət",
+      "motivating": "Motivasiyaedici",
+      "well_prepared": "Yaxşı hazırlaşmışdı",
+      "prepared": "Hazırlıqlı gəlmişdi",
+      "engaged": "Fəal idi",
+      "clear_goals": "Aydın məqsədlər",
+      "events": "Tədbirlər",
+      "mentors": "Mentorlar",
+      "blog": "Bloq",
+      "people": "İnsanlar"
+    },
+    "comment": "Əlavə etmək istədiyiniz?",
+    "optional": "istəyə görə",
+    "anonymous": "Anonim göndər",
+    "sending": "Göndərilir…",
+    "submit": "Rəyi göndər"
+  },
+  "share": {
+    "label": "Paylaş",
+    "linkedin": "LinkedIn",
+    "x": "X",
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "newTab": "(yeni pəncərədə açılır)",
+    "copy": "Keçidi kopyala",
+    "copied": "Keçid kopyalandı"
   }
 }

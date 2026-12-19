@@ -28,6 +28,7 @@
   --danger-soft: #fbeae5;
   --success: #17845c;
   --success-soft: #e2f5ec;
+  --star: #e0960b;
   --shadow-1: 0 1px 2px #0a0e160d, 0 1px 1px #0a0e1608;
   --shadow-2: 0 1px 2px #0a0e160d, 0 8px 20px -12px #0a0e162e;
   --shadow-3: 0 1px 3px #0a0e1612, 0 30px 60px -34px #0a0e1659;
@@ -57,6 +58,7 @@
   --danger-soft: #2a1512;
   --success: #4fbf8e;
   --success-soft: #0d2219;
+  --star: #f5b53d;
   --shadow-1: 0 1px 2px #00000080;
   --shadow-2: 0 1px 2px #00000080, 0 10px 24px -14px #000000e6;
   --shadow-3: 0 1px 3px #00000099, 0 32px 70px -36px #000000;
@@ -91,6 +93,7 @@
   --color-danger-soft: var(--danger-soft);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
+  --color-star: var(--star);
   --shadow-1: var(--shadow-1);
   --shadow-2: var(--shadow-2);
   --shadow-3: var(--shadow-3);

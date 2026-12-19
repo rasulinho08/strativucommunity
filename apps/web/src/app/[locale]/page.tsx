@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { use } from 'react';
 import { Articles } from '@/components/home/Articles';
 import { ChannelDock } from '@/components/home/ChannelDock';
+import { CommunityPillars } from '@/components/home/CommunityPillars';
 import { Constellation } from '@/components/brand/Constellation';
 import { JoinAndEvents } from '@/components/home/JoinAndEvents';
 import { PeopleGlyph } from '@/components/brand/PeopleGlyph';
@@ -89,6 +90,8 @@ export default function HomePage({ params }: { params: Promise<{ locale: Locale 
           </ul>
         </Container>
       </section>
+
+      <CommunityPillars />
 
       <Articles />
 

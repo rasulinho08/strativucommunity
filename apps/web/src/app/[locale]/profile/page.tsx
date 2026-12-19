@@ -6,6 +6,9 @@ import { ChangePasswordForm } from '@/components/profile/ChangePasswordForm';
 import { DeleteAccountForm } from '@/components/profile/DeleteAccountForm';
 import { LogoutButton } from '@/components/profile/LogoutButton';
 import { ProfileDetailsForm } from '@/components/profile/ProfileDetailsForm';
+import { PublicProfileForm } from '@/components/community/PublicProfileForm';
+import type { OwnPublicProfile } from '@strativu/shared';
+import { serverApi } from '@/lib/api/server';
 import { Avatar } from '@/components/ui/Avatar';
 import { Badge } from '@/components/ui/Badge';
 import { ButtonLink } from '@/components/ui/Button';
@@ -26,7 +29,12 @@ export async function generateMetadata({
   return { title: t('profileTitle'), robots: { index: false, follow: false } };
 }
 
-const SECTIONS: { id: string; icon: IconName; key: 'details' | 'security' | 'account' }[] = [
+const SECTIONS: {
+  id: string;
+  icon: IconName;
+  key: 'public' | 'details' | 'security' | 'account';
+}[] = [
+  { id: 'public', icon: 'users', key: 'public' },
   { id: 'details', icon: 'user', key: 'details' },
   { id: 'security', icon: 'shield', key: 'security' },
   { id: 'account', icon: 'settings', key: 'account' },
@@ -72,6 +80,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
   const user = await requireUser(locale, '/profile');
   const t = await getTranslations();
   const format = await getFormatter();
+  const publicProfile = await serverApi<OwnPublicProfile>('/account/profile').catch(() => null);
 
   return (
     <Container className="flex flex-col gap-8 pt-6 pb-8 md:pt-10">
@@ -118,7 +127,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
       <div className="grid gap-8 lg:grid-cols-[14rem_minmax(0,1fr)] lg:items-start">
         {/* Section navigation: sticky side menu on desktop, scrollable tab bar on phones. */}
         <nav aria-label={t('profile.nav.label')} className="lg:sticky lg:top-28">
-          <ul className="grid grid-cols-3 gap-2 lg:flex lg:flex-col lg:gap-1">
+          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:flex lg:flex-col lg:gap-1">
             {SECTIONS.map((section) => (
               <li key={section.id} className="min-w-0">
                 <a
@@ -134,6 +143,17 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
         </nav>
 
         <div className="grid min-w-0 gap-8 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] xl:items-start">
+          {publicProfile ? (
+            <div className="xl:col-span-2">
+              <SettingsSection
+                id="public"
+                title={t('profile.public.title')}
+                description={t('profile.public.lead')}
+              >
+                <PublicProfileForm initial={publicProfile} />
+              </SettingsSection>
+            </div>
+          ) : null}
           <SettingsSection
             id="details"
             title={t('profile.details.title')}

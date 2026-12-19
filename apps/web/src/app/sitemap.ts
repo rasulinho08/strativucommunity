@@ -8,7 +8,19 @@ import { apiBaseUrl } from '@/lib/server-env';
 /** Regenerated at most once an hour. */
 export const revalidate = 3600;
 
-const PAGES = ['', '/blog', '/signup', '/login', '/privacy', '/terms', '/cookies'];
+const PAGES = [
+  '',
+  '/events',
+  '/mentors',
+  '/members',
+  '/leaderboard',
+  '/blog',
+  '/signup',
+  '/login',
+  '/privacy',
+  '/terms',
+  '/cookies',
+];
 
 async function blogSlugs(): Promise<{ slug: string; publishedAt: string | null }[]> {
   const posts: { slug: string; publishedAt: string | null }[] = [];
@@ -34,7 +46,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages = routing.locales.flatMap((locale) =>
     PAGES.map((path) => ({
       url: `${site}/${locale}${path}`,
-      changeFrequency: path === '' || path === '/blog' ? ('daily' as const) : ('monthly' as const),
+      changeFrequency:
+        path === '' || path === '/blog' || path === '/events'
+          ? ('daily' as const)
+          : ('monthly' as const),
       priority: path === '' ? 1 : path === '/blog' ? 0.8 : 0.5,
       alternates: alternates(path),
     })),
