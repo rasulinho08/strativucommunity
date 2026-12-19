@@ -4,6 +4,7 @@ import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { AccountModule } from './account/account.module.js';
 import { AdminModule } from './admin/admin.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { BlogModule } from './blog/blog.module.js';
 import { AllExceptionsFilter } from './common/all-exceptions.filter.js';
 import { OriginGuard } from './common/origin.guard.js';
 import { throttlerOptions } from './common/throttle.js';
@@ -15,7 +16,7 @@ import { MembersModule } from './members/members.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 
 /**
- * Root module. Each feature (auth, account, admin, health; later events, posts, mentors)
+ * Root module. Each feature (auth, account, admin, blog, health; later events, posts, mentors)
  * lives in its own folder with a module/controller/service and is imported here.
  */
 @Module({
@@ -31,6 +32,7 @@ import { PrismaModule } from './prisma/prisma.module.js';
     AuthModule,
     AccountModule,
     AdminModule,
+    BlogModule,
   ],
   providers: [
     { provide: APP_PIPE, useClass: ZodValidationPipe },

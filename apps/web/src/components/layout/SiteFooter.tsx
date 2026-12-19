@@ -56,6 +56,11 @@ export function SiteFooter() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/blog" className={linkClass}>
+                    {t('footer.blog')}
+                  </Link>
+                </li>
+                <li>
                   <Link href="/signup" className={linkClass}>
                     {t('header.join')}
                   </Link>

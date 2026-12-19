@@ -12,7 +12,10 @@
     "profileTitle": "Your profile",
     "adminTitle": "Admin panel",
     "notFoundTitle": "Page not found",
-    "ogImageAlt": "Strativu Community logo"
+    "ogImageAlt": "Strativu Community logo",
+    "blogTitle": "Blog",
+    "blogDescription": "Articles, notes and ideas from the Strativu Community: cybersecurity, product, startups and building in Azerbaijan.",
+    "adminBlogTitle": "Blog admin"
   },
   "common": {
     "skipToContent": "Skip to content",
@@ -34,7 +37,8 @@
     "join": "Join",
     "login": "Log in",
     "profile": "Profile",
-    "admin": "Admin"
+    "admin": "Admin",
+    "blog": "Blog"
   },
   "languageSwitcher": {
     "label": "Language",
@@ -47,7 +51,8 @@
     "contactHeading": "Contact",
     "copyright": "© {year} Strativu",
     "navHeading": "Community",
-    "home": "Home"
+    "home": "Home",
+    "blog": "Blog"
   },
   "options": {
     "segments": {
@@ -329,6 +334,73 @@
       "deleteStart": "Delete member…",
       "deleteConfirm": "Yes, delete {name}",
       "deleting": "Deleting…"
+    },
+    "blog": {
+      "manage": "Blog",
+      "backToAdmin": "Back to the admin panel",
+      "backToBlog": "Back to blog posts",
+      "title": "Blog",
+      "lead": "Write posts, import from Medium, and add LinkedIn posts as link cards.",
+      "newPost": "New post",
+      "posts": "Posts",
+      "count": "{count, plural, one {# post} other {# posts}}",
+      "empty": "No posts yet. Write the first one or import from Medium.",
+      "statuses": {
+        "draft": "Draft",
+        "published": "Published"
+      },
+      "errors": {
+        "slugExists": "Another post already uses this address. Choose a different one.",
+        "alreadyImported": "This link has already been added.",
+        "importFailed": "The import did not work: {reason}"
+      },
+      "import": {
+        "title": "Import",
+        "mediumTitle": "From Medium",
+        "mediumLead": "Copies the latest articles from a Medium profile or publication (its public RSS feed shows the most recent ones). Articles imported before are skipped, so you can run it again safely.",
+        "mediumSource": "Medium handle or link",
+        "mediumSourceHint": "For example @username or https://medium.com/@username",
+        "mediumSubmit": "Import from Medium",
+        "mediumDone": "Imported {created, plural, one {# article} other {# articles}}; {skipped} already there.",
+        "linkedinTitle": "LinkedIn post",
+        "linkedinLead": "LinkedIn has no open API, so the post stays on LinkedIn. We add a card with a title, short text and picture that sends readers to the original.",
+        "linkedinUrl": "LinkedIn post or article link",
+        "titleOverride": "Title",
+        "titleOverrideHint": "We try to read it from the link. If LinkedIn blocks that, type it here.",
+        "excerptOverride": "Short text",
+        "coverOverride": "Picture link (https)",
+        "linkedinSubmit": "Add link card",
+        "linkedinDone": "Added “{title}”.",
+        "language": "Language of the post",
+        "publishNow": "Publish right away (otherwise it is saved as a draft)",
+        "importing": "Importing…"
+      },
+      "form": {
+        "createTitle": "New post",
+        "editTitle": "Edit post",
+        "title": "Title",
+        "slug": "Web address",
+        "slugHint": "Lowercase letters, digits and hyphens. Left empty, it is made from the title.",
+        "language": "Language",
+        "author": "Author",
+        "excerpt": "Short summary",
+        "excerptHint": "Shown on the blog list and when the post is shared. Up to 500 characters.",
+        "content": "Text",
+        "contentHint": "Markdown: # headings, **bold**, *italic*, [links](https://…), lists and images ![alt](https://…). HTML is not displayed.",
+        "cover": "Cover picture link (https)",
+        "coverHint": "Leave empty for no picture.",
+        "externalUrl": "{source} link",
+        "status": "Status",
+        "create": "Create post",
+        "saved": "Post saved.",
+        "view": "View on the site",
+        "fieldInvalid": "Check this field.",
+        "deleteTitle": "Delete post",
+        "deleteBody": "“{title}” will be removed from the blog for good. This cannot be undone.",
+        "deleteStart": "Delete this post",
+        "deleteConfirm": "Yes, delete the post",
+        "deleting": "Deleting…"
+      }
     }
   },
   "channels": {
@@ -362,5 +434,30 @@
     "body": "Something went wrong while loading this page. Try again in a moment. If it keeps happening, write to {email}.",
     "retry": "Try again",
     "reference": "Reference"
+  },
+  "blog": {
+    "title": "Blog",
+    "lead": "Articles and notes from the community and its members.",
+    "empty": "No posts yet. The first ones are on their way.",
+    "unavailable": "The blog is not available right now. Please try again in a few minutes.",
+    "by": "By {author}",
+    "backToBlog": "Back to the blog",
+    "readOn": "Read on {source}",
+    "originallyOn": "Originally published on {source}.",
+    "openOriginal": "Open the original",
+    "opensInNewTab": "(opens in a new tab)",
+    "pagination": "Pages",
+    "page": "Page {page} of {total}",
+    "previous": "Previous",
+    "next": "Next",
+    "sources": {
+      "native": "Strativu Community",
+      "medium": "Medium",
+      "linkedin": "LinkedIn"
+    },
+    "languages": {
+      "az": "Azərbaycanca",
+      "en": "English"
+    }
   }
 }

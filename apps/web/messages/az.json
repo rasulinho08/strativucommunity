@@ -12,7 +12,10 @@
     "profileTitle": "Profiliniz",
     "adminTitle": "Admin panel",
     "notFoundTitle": "Səhifə tapılmadı",
-    "ogImageAlt": "Strativu Community loqosu"
+    "ogImageAlt": "Strativu Community loqosu",
+    "blogTitle": "Bloq",
+    "blogDescription": "Strativu İcmasından məqalələr, qeydlər və fikirlər: kibertəhlükəsizlik, məhsul, startap və Azərbaycanda qurmaq haqqında.",
+    "adminBlogTitle": "Bloq idarəsi"
   },
   "common": {
     "skipToContent": "Əsas məzmuna keçin",
@@ -34,7 +37,8 @@
     "join": "Qoşulun",
     "login": "Daxil olun",
     "profile": "Profil",
-    "admin": "Admin"
+    "admin": "Admin",
+    "blog": "Bloq"
   },
   "languageSwitcher": {
     "label": "Dil",
@@ -47,7 +51,8 @@
     "contactHeading": "Əlaqə",
     "copyright": "© {year} Strativu",
     "navHeading": "İcma",
-    "home": "Ana səhifə"
+    "home": "Ana səhifə",
+    "blog": "Bloq"
   },
   "options": {
     "segments": {
@@ -329,6 +334,73 @@
       "deleteStart": "Üzvü silmək istəyirəm…",
       "deleteConfirm": "Bəli, {name} silinsin",
       "deleting": "Silinir…"
+    },
+    "blog": {
+      "manage": "Bloq",
+      "backToAdmin": "İdarə panelinə qayıt",
+      "backToBlog": "Bloq yazılarına qayıt",
+      "title": "Bloq",
+      "lead": "Yazı yazın, Medium-dan idxal edin və LinkedIn paylaşımlarını keçid kartı kimi əlavə edin.",
+      "newPost": "Yeni yazı",
+      "posts": "Yazılar",
+      "count": "{count, plural, one {# yazı} other {# yazı}}",
+      "empty": "Hələ yazı yoxdur. İlk yazını yazın və ya Medium-dan idxal edin.",
+      "statuses": {
+        "draft": "Qaralama",
+        "published": "Dərc olunub"
+      },
+      "errors": {
+        "slugExists": "Bu ünvanı başqa yazı artıq istifadə edir. Başqa ünvan seçin.",
+        "alreadyImported": "Bu keçid artıq əlavə olunub.",
+        "importFailed": "İdxal alınmadı: {reason}"
+      },
+      "import": {
+        "title": "İdxal",
+        "mediumTitle": "Medium-dan",
+        "mediumLead": "Medium profilindən və ya nəşrindən ən son məqalələri köçürür (açıq RSS yalnız ən yeniləri göstərir). Əvvəl idxal edilmiş məqalələr keçilir, ona görə təkrar işlətmək təhlükəsizdir.",
+        "mediumSource": "Medium istifadəçi adı və ya keçid",
+        "mediumSourceHint": "Məsələn, @istifadeci və ya https://medium.com/@istifadeci",
+        "mediumSubmit": "Medium-dan idxal et",
+        "mediumDone": "{created, plural, one {# məqalə} other {# məqalə}} idxal olundu; {skipped} məqalə artıq var idi.",
+        "linkedinTitle": "LinkedIn paylaşımı",
+        "linkedinLead": "LinkedIn-in açıq API-si olmadığından yazı LinkedIn-də qalır. Biz başlıq, qısa mətn və şəkli olan kart əlavə edirik, kart oxucunu orijinala yönləndirir.",
+        "linkedinUrl": "LinkedIn paylaşımının və ya məqaləsinin keçidi",
+        "titleOverride": "Başlıq",
+        "titleOverrideHint": "Başlığı keçiddən oxumağa çalışırıq. LinkedIn buna icazə vermirsə, burada özünüz yazın.",
+        "excerptOverride": "Qısa mətn",
+        "coverOverride": "Şəkil keçidi (https)",
+        "linkedinSubmit": "Keçid kartı əlavə et",
+        "linkedinDone": "“{title}” əlavə olundu.",
+        "language": "Yazının dili",
+        "publishNow": "Dərhal dərc et (əks halda qaralama kimi saxlanır)",
+        "importing": "İdxal olunur…"
+      },
+      "form": {
+        "createTitle": "Yeni yazı",
+        "editTitle": "Yazını redaktə et",
+        "title": "Başlıq",
+        "slug": "Veb ünvan",
+        "slugHint": "Kiçik hərflər, rəqəmlər və defis. Boş buraxsanız, başlıqdan yaradılır.",
+        "language": "Dil",
+        "author": "Müəllif",
+        "excerpt": "Qısa xülasə",
+        "excerptHint": "Bloq siyahısında və yazı paylaşılanda göstərilir. 500 simvola qədər.",
+        "content": "Mətn",
+        "contentHint": "Markdown: # başlıqlar, **qalın**, *kursiv*, [keçidlər](https://…), siyahılar və şəkillər ![təsvir](https://…). HTML göstərilmir.",
+        "cover": "Üz qabığı şəklinin keçidi (https)",
+        "coverHint": "Şəkil istəmirsinizsə, boş buraxın.",
+        "externalUrl": "{source} keçidi",
+        "status": "Status",
+        "create": "Yazını yarat",
+        "saved": "Yazı saxlanıldı.",
+        "view": "Saytda bax",
+        "fieldInvalid": "Bu sahəni yoxlayın.",
+        "deleteTitle": "Yazını sil",
+        "deleteBody": "“{title}” yazısı bloqdan həmişəlik silinəcək. Bunu geri qaytarmaq olmur.",
+        "deleteStart": "Bu yazını sil",
+        "deleteConfirm": "Bəli, yazını sil",
+        "deleting": "Silinir…"
+      }
     }
   },
   "channels": {
@@ -362,5 +434,30 @@
     "body": "Səhifəni yükləyərkən xəta baş verdi. Bir az sonra yenidən cəhd edin. Problem təkrarlanarsa, {email} ünvanına yazın.",
     "retry": "Yenidən cəhd edin",
     "reference": "İstinad"
+  },
+  "blog": {
+    "title": "Bloq",
+    "lead": "İcmadan və üzvlərimizdən məqalələr və qeydlər.",
+    "empty": "Hələ yazı yoxdur. İlk yazılar tezliklə burada olacaq.",
+    "unavailable": "Bloq hazırda əlçatan deyil. Bir neçə dəqiqədən sonra yenidən cəhd edin.",
+    "by": "Müəllif: {author}",
+    "backToBlog": "Bloqa qayıt",
+    "readOn": "{source} üzərində oxuyun",
+    "originallyOn": "İlk dəfə {source} üzərində dərc olunub.",
+    "openOriginal": "Orijinalı açın",
+    "opensInNewTab": "(yeni tabda açılır)",
+    "pagination": "Səhifələr",
+    "page": "Səhifə {page} / {total}",
+    "previous": "Əvvəlki",
+    "next": "Növbəti",
+    "sources": {
+      "native": "Strativu İcması",
+      "medium": "Medium",
+      "linkedin": "LinkedIn"
+    },
+    "languages": {
+      "az": "Azərbaycanca",
+      "en": "English"
+    }
   }
 }

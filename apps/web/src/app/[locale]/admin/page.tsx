@@ -104,11 +104,16 @@ export default async function AdminPage({
           <h1 className="font-display text-title">{t('admin.title')}</h1>
           <p className="text-lead text-fg-muted">{t('admin.lead')}</p>
         </div>
-        {/* Plain link: the browser downloads it with the session cookie via the /api proxy. */}
-        <a href={exportHref} download className={buttonClasses({ variant: 'secondary' })}>
-          <Icon name="download" />
-          {t('admin.members.export')}
-        </a>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/admin/blog" className={buttonClasses({ variant: 'secondary' })}>
+            {t('admin.blog.manage')}
+          </Link>
+          {/* Plain link: the browser downloads it with the session cookie via the /api proxy. */}
+          <a href={exportHref} download className={buttonClasses({ variant: 'secondary' })}>
+            <Icon name="download" />
+            {t('admin.members.export')}
+          </a>
+        </div>
       </div>
 
       {/* Overview */}

@@ -36,10 +36,12 @@
     "@strativu/shared": "workspace:*",
     "cookie-parser": "^1.4.7",
     "dotenv": "^18.0.10",
+    "fast-xml-parser": "^5.12.1",
     "helmet": "^8.3.0",
     "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
+    "turndown": "^7.2.5",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -51,6 +53,7 @@
     "@types/express": "^5.0.6",
     "@types/pg": "^8.23.1",
     "@types/supertest": "^7.2.1",
+    "@types/turndown": "^5.0.6",
     "prisma": "7.10.1",
     "supertest": "^7.3.2",
     "unplugin-swc": "^2.0.0",

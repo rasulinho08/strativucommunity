@@ -45,6 +45,18 @@ enum JourneyStage {
 }
 
 /// A registered community member. A row here is the official definition of a "member".
+
+enum BlogSource {
+  native
+  medium
+  linkedin
+}
+
+enum BlogStatus {
+  draft
+  published
+}
+
 model Member {
   id           String        @id @default(uuid())
   name         String
@@ -87,4 +99,30 @@ model Session {
   @@index([memberId])
   @@index([expiresAt])
   @@map("sessions")
+}
+
+/// A blog post: written here (native), imported from Medium, or a LinkedIn link card.
+model BlogPost {
+  id            String     @id @default(uuid())
+  /// URL segment, unique. Generated from the title when not given.
+  slug          String     @unique
+  title         String
+  excerpt       String     @default("")
+  /// Markdown. Raw HTML is never rendered. Empty for LinkedIn link cards.
+  content       String     @default("")
+  coverImageUrl String?    @map("cover_image_url")
+  language      Language
+  source        BlogSource @default(native)
+  /// Original Medium article or LinkedIn post. Null for native posts.
+  externalUrl   String?    @map("external_url")
+  /// Dedupes imports: the article's canonical URL (Medium) or the post URL (LinkedIn).
+  externalId    String?    @unique @map("external_id")
+  authorName    String     @map("author_name")
+  status        BlogStatus @default(draft)
+  publishedAt   DateTime?  @map("published_at")
+  createdAt     DateTime   @default(now()) @map("created_at")
+  updatedAt     DateTime   @updatedAt @map("updated_at")
+
+  @@index([status, publishedAt])
+  @@map("blog_posts")
 }
