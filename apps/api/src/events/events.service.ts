@@ -19,6 +19,7 @@ import { PointsService } from '#/gamification/points.service.js';
 import { Prisma, type Event, type Member } from '#/generated/prisma/client.js';
 import { PrismaService } from '#/prisma/prisma.service.js';
 import { ProfilesService } from '#/profiles/profiles.service.js';
+import { CategoriesService } from '#/settings/categories.service.js';
 
 const PAGE = 12;
 /** Registrations that hold a seat. */
@@ -34,9 +35,11 @@ export class EventsService {
     private readonly prisma: PrismaService,
     private readonly points: PointsService,
     private readonly profiles: ProfilesService,
+    private readonly categories: CategoriesService,
   ) {}
 
   private async counts(eventIds: string[]) {
+    await this.categories.load();
     const rows = eventIds.length
       ? await this.prisma.eventRegistration.groupBy({
           by: ['eventId', 'status'],
@@ -58,6 +61,7 @@ export class EventsService {
       title: event.title,
       summary: event.summary,
       type: event.type as EventType,
+      typeName: this.categories.nameOf(event.type),
       format: event.format as EventFormat,
       location: event.location,
       startsAt: event.startsAt.toISOString(),
@@ -269,9 +273,7 @@ export class EventsService {
     };
   }
 
-  async adminList(
-    page: number,
-  ): Promise<{
+  async adminList(page: number): Promise<{
     items: AdminEvent[];
     page: number;
     pageSize: number;
@@ -303,6 +305,7 @@ export class EventsService {
   }
 
   async create(input: z.output<typeof eventInputSchema>, actor: Member): Promise<AdminEvent> {
+    await this.categories.assertUsable(input.type);
     const slug = input.slug ?? (await this.freeSlug(input.title));
     try {
       const event = await this.prisma.event.create({
@@ -327,6 +330,7 @@ export class EventsService {
   ): Promise<AdminEvent> {
     const current = await this.prisma.event.findUnique({ where: { id } });
     if (!current) throw notFound();
+    if (input.type && input.type !== current.type) await this.categories.assertUsable(input.type);
     const startsAt = input.startsAt ? new Date(input.startsAt) : current.startsAt;
     const endsAt = input.endsAt ? new Date(input.endsAt) : current.endsAt;
     if (endsAt <= startsAt) {

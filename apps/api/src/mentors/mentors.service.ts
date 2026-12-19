@@ -122,9 +122,11 @@ export class MentorsService {
         mentor: await this.profiles.mentorWithStats(row.mentorProfile!),
       })),
     );
-    // Accepting first, then most sessions, then best rated.
+    // Featured first (admin order), then accepting, most sessions, best rated.
     cards.sort(
       (a, b) =>
+        Number(b.mentor.featured) - Number(a.mentor.featured) ||
+        a.mentor.sortOrder - b.mentor.sortOrder ||
         Number(b.mentor.acceptingRequests) - Number(a.mentor.acceptingRequests) ||
         b.mentor.sessionsCompleted - a.mentor.sessionsCompleted ||
         (b.mentor.rating ?? 0) - (a.mentor.rating ?? 0),
@@ -170,7 +172,7 @@ export class MentorsService {
 
   async decide(
     memberId: string,
-    status: 'approved' | 'rejected' | 'paused',
+    change: { status?: 'approved' | 'rejected' | 'paused'; featured?: boolean; sortOrder?: number },
   ): Promise<{ email: string; profile: MentorProfile }> {
     const row = await this.prisma.mentorProfile.findUnique({
       where: { memberId },
@@ -180,7 +182,11 @@ export class MentorsService {
       throw new ApiException(HttpStatus.NOT_FOUND, 'NOT_FOUND', 'Mentor application not found.');
     const updated = await this.prisma.mentorProfile.update({
       where: { memberId },
-      data: { status, decidedAt: new Date() },
+      data: {
+        ...(change.status ? { status: change.status, decidedAt: new Date() } : {}),
+        ...(change.featured !== undefined ? { featured: change.featured } : {}),
+        ...(change.sortOrder !== undefined ? { sortOrder: change.sortOrder } : {}),
+      },
     });
     return { email: row.member.email, profile: await this.profiles.mentorWithStats(updated) };
   }

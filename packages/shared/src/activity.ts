@@ -99,6 +99,11 @@ export const AUDIT_ACTIONS = [
   'event.delete',
   'event.export',
   'blog.review',
+  'mentor.update',
+  'settings.update',
+  'event_category.create',
+  'event_category.update',
+  'event_category.delete',
 ] as const;
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];
 

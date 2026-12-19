@@ -119,11 +119,11 @@ export class MentorsController {
     @CurrentMember() actor: Member,
     @Client() client: ClientContext,
   ): Promise<MentorProfile> {
-    const { email, profile } = await this.mentors.decide(memberId, body.status);
-    await this.activity.audit(actor, 'mentor.decide', client, {
+    const { email, profile } = await this.mentors.decide(memberId, body);
+    await this.activity.audit(actor, body.status ? 'mentor.decide' : 'mentor.update', client, {
       type: 'member',
       id: memberId,
-      label: `${email} → ${body.status}`,
+      label: body.status ? `${email} → ${body.status}` : email,
     });
     return profile;
   }

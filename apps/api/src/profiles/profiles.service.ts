@@ -232,7 +232,7 @@ export class ProfilesService {
     const monthStart = new Date();
     monthStart.setUTCDate(1);
     monthStart.setUTCHours(0, 0, 0, 0);
-    const [sessionsCompleted, rating, thisMonth] = await Promise.all([
+    const [sessionsCompleted, rating, thisMonth, bookings, sessionRating] = await Promise.all([
       this.prisma.mentorshipRequest.count({
         where: { mentorId: row.memberId, status: 'completed' },
       }),
@@ -248,12 +248,22 @@ export class ProfilesService {
           respondedAt: { gte: monthStart },
         },
       }),
+      this.prisma.mentorBooking.count({ where: { mentorId: row.memberId } }),
+      this.prisma.mentorSessionFeedback.aggregate({
+        where: { mentorId: row.memberId },
+        _avg: { rating: true },
+        _count: { _all: true },
+      }),
     ]);
     return toMentorProfile(row, {
       sessionsCompleted,
       rating: rating._avg.rating === null ? null : Math.round(rating._avg.rating * 10) / 10,
       reviews: rating._count._all,
       acceptingRequests: row.status === 'approved' && thisMonth < row.monthlyCapacity,
+      bookings,
+      sessionRating:
+        sessionRating._avg.rating === null ? null : Math.round(sessionRating._avg.rating * 10) / 10,
+      sessionReviews: sessionRating._count._all,
     });
   }
 }

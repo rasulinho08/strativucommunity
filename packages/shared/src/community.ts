@@ -112,6 +112,13 @@ export type MentorStatus = z.infer<typeof mentorStatusSchema>;
 export const SESSION_FORMATS = ['online', 'offline'] as const;
 
 /** Body of POST /mentors/apply and PATCH /mentors/me. */
+export const mentorOfferingSchema = z.object({
+  title: z.string().trim().min(2).max(80),
+  description: z.string().trim().max(400).default(''),
+  minutes: z.coerce.number().int().min(15).max(120).default(30),
+});
+export type MentorOffering = z.output<typeof mentorOfferingSchema>;
+
 export const mentorApplicationSchema = z.object({
   expertise: z.array(tag).min(1).max(10),
   topics: z.string().trim().min(20).max(1000),
@@ -123,6 +130,17 @@ export const mentorApplicationSchema = z.object({
   /** Requests a mentor accepts per month; 0 = not taking requests right now. */
   monthlyCapacity: z.coerce.number().int().min(0).max(30).default(2),
   languages: z.array(languageSchema).min(1).default(['az']),
+  /** Public Calendly link the mentor's page embeds for booking. */
+  calendlyUrl: z.preprocess(
+    emptyToNull,
+    httpsUrl
+      .refine((url) => /^https:\/\/(www\.)?calendly\.com\//.test(url), { message: 'Must be a calendly.com link.' })
+      .nullable(),
+  ).default(null),
+  bio: z.string().trim().max(5000).default(''),
+  achievements: z.array(z.string().trim().min(1).max(160)).max(10).default([]),
+  offerings: z.array(mentorOfferingSchema).max(6).default([]),
+  sessionMinutes: z.coerce.number().int().min(15).max(120).default(30),
 });
 export type MentorApplicationInput = z.input<typeof mentorApplicationSchema>;
 
@@ -143,6 +161,17 @@ export interface MentorProfile {
   rating: number | null;
   reviews: number;
   acceptingRequests: boolean;
+  calendlyUrl: string | null;
+  bio: string;
+  achievements: string[];
+  offerings: MentorOffering[];
+  sessionMinutes: number;
+  featured: boolean;
+  sortOrder: number;
+  /** Sessions booked through Calendly and the average post-session rating. */
+  bookings: number;
+  sessionRating: number | null;
+  sessionReviews: number;
 }
 
 export interface MentorCard extends MemberCard {
@@ -160,9 +189,15 @@ export const adminMentorsQuerySchema = z.object({
   page,
 });
 
-export const adminMentorDecisionSchema = z.object({
-  status: z.enum(['approved', 'rejected', 'paused']),
-});
+export const adminMentorDecisionSchema = z
+  .object({
+    status: z.enum(['approved', 'rejected', 'paused']).optional(),
+    featured: z.boolean().optional(),
+    sortOrder: z.coerce.number().int().min(0).max(1000).optional(),
+  })
+  .refine((v) => v.status !== undefined || v.featured !== undefined || v.sortOrder !== undefined, {
+    message: 'Nothing to update.',
+  });
 
 /** Mentorship requests: mentee asks, mentor answers, both give feedback once completed. */
 export const MENTORSHIP_STATUSES = [
@@ -224,7 +259,9 @@ export const REGISTRATION_STATUSES = [
   'attended',
   'no_show',
 ] as const;
-export type EventType = (typeof EVENT_TYPES)[number];
+/** An event category slug. The defaults are EVENT_TYPES; admins can add more. */
+export type EventType = string;
+export const eventTypeSlug = z.string().trim().min(2).max(20).regex(/^[a-z0-9]+(?:[-_][a-z0-9]+)*$/);
 export type EventFormat = (typeof EVENT_FORMATS)[number];
 export type EventStatus = (typeof EVENT_STATUSES)[number];
 export type RegistrationStatus = (typeof REGISTRATION_STATUSES)[number];
@@ -245,7 +282,7 @@ const eventFields = {
   ),
   summary: z.string().trim().max(300).default(''),
   description: z.string().max(20_000).default(''),
-  type: z.enum(EVENT_TYPES).default('meetup'),
+  type: eventTypeSlug.default('meetup'),
   format: z.enum(EVENT_FORMATS).default('offline'),
   location: z.string().trim().max(200).default(''),
   /** Shown only to registered members. */
@@ -277,7 +314,7 @@ export const eventUpdateSchema = z
     slug: eventFields.slug,
     summary: z.string().trim().max(300).optional(),
     description: z.string().max(20_000).optional(),
-    type: z.enum(EVENT_TYPES).optional(),
+    type: eventTypeSlug.optional(),
     format: z.enum(EVENT_FORMATS).optional(),
     location: z.string().trim().max(200).optional(),
     onlineUrl: optionalUrl.optional(),
@@ -308,6 +345,8 @@ export interface EventSummary {
   title: string;
   summary: string;
   type: EventType;
+  /** Display name of the event category in both languages. */
+  typeName: { az: string; en: string };
   format: EventFormat;
   location: string;
   startsAt: string;

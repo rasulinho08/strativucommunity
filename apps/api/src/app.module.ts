@@ -20,6 +20,8 @@ import { EventsModule } from './events/events.module.js';
 import { FeedbackModule } from './feedback/feedback.module.js';
 import { GamificationModule } from './gamification/gamification.module.js';
 import { MentorsModule } from './mentors/mentors.module.js';
+import { ProgramModule } from './program/program.module.js';
+import { SettingsModule } from './settings/settings.module.js';
 import { ProfilesModule } from './profiles/profiles.module.js';
 import { MailModule } from './mail/mail.module.js';
 import { MaintenanceModule } from './maintenance/maintenance.module.js';
@@ -53,6 +55,8 @@ import { PrismaModule } from './prisma/prisma.module.js';
     GamificationModule,
     ProfilesModule,
     MentorsModule,
+    SettingsModule,
+    ProgramModule,
     EventsModule,
     FeedbackModule,
     CommunityModule,

@@ -163,6 +163,7 @@ model Member {
   campaigns    NewsletterCampaign[]
   newsletter   NewsletterSubscriber[]
   mentorProfile      MentorProfile?      @relation("MentorProfile")
+  mentorBookings     MentorBooking[]     @relation("MentorBookingMember")
   mentoringAsMentor  MentorshipRequest[] @relation("MentorshipAsMentor")
   mentoringAsMentee  MentorshipRequest[] @relation("MentorshipAsMentee")
   eventsCreated      Event[]             @relation("EventCreator")
@@ -347,6 +348,19 @@ model MentorProfile {
   monthlyCapacity Int          @default(2) @map("monthly_capacity")
   /// JSON array of language codes.
   languages       Json
+  /// Public Calendly scheduling link (https://calendly.com/...).
+  calendlyUrl     String?      @map("calendly_url")
+  /// Longer story for the mentor page (Markdown).
+  bio             String       @default("")
+  /// JSON array of short achievement lines (string[]).
+  achievements    Json?
+  /// JSON array of { title, description, minutes } session offerings.
+  offerings       Json?
+  sessionMinutes  Int          @default(30) @map("session_minutes")
+  featured        Boolean      @default(false)
+  sortOrder       Int          @default(0) @map("sort_order")
+  bookings        MentorBooking[]
+  sessionFeedback MentorSessionFeedback[]
   decidedAt       DateTime?    @map("decided_at")
   createdAt       DateTime     @default(now()) @map("created_at")
   updatedAt       DateTime     @updatedAt @map("updated_at")
@@ -479,4 +493,63 @@ model TrackEvent {
   @@index([name, createdAt])
   @@index([createdAt])
   @@map("track_events")
+}
+
+/// Admin-editable site settings, one JSON value per key (validated by shared zod schemas).
+model SiteSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("site_settings")
+}
+
+/// Event types the admin can create. Event.type holds the slug.
+model EventCategory {
+  id          String   @id @default(uuid())
+  slug        String   @unique
+  nameAz      String   @map("name_az")
+  nameEn      String   @map("name_en")
+  description String   @default("")
+  active      Boolean  @default(true)
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([active, sortOrder])
+  @@map("event_categories")
+}
+
+/// A session booked through the mentor's Calendly link (reported by the Calendly embed).
+model MentorBooking {
+  id        String        @id @default(uuid())
+  mentorId  String        @map("mentor_id")
+  mentor    MentorProfile @relation(fields: [mentorId], references: [memberId], onDelete: Cascade)
+  memberId  String?       @map("member_id")
+  member    Member?       @relation("MentorBookingMember", fields: [memberId], references: [id], onDelete: SetNull)
+  topic     String        @default("")
+  eventUri  String?       @map("event_uri")
+  inviteeUri String?      @map("invitee_uri")
+  source    String        @default("")
+  createdAt DateTime      @default(now()) @map("created_at")
+
+  @@index([mentorId, createdAt])
+  @@map("mentor_bookings")
+}
+
+/// Feedback after a mentoring session, open to anyone with the link (members are linked when signed in).
+model MentorSessionFeedback {
+  id        String        @id @default(uuid())
+  mentorId  String        @map("mentor_id")
+  mentor    MentorProfile @relation(fields: [mentorId], references: [memberId], onDelete: Cascade)
+  memberId  String?       @map("member_id")
+  name      String        @default("")
+  email     String        @default("")
+  rating    Int
+  recommend Boolean?
+  comment   String        @default("")
+  createdAt DateTime      @default(now()) @map("created_at")
+
+  @@index([mentorId, createdAt])
+  @@map("mentor_session_feedback")
 }

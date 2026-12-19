@@ -155,13 +155,11 @@ describe('profiles, mentors, events, feedback, points (e2e)', () => {
       .send({ expertise: ['x'], topics: 'x'.repeat(30), yearsExperience: 1 });
     expect((dup.body as ApiErrorResponse).error.code).toBe('MENTOR_APPLICATION_EXISTS');
 
-    const unavailable = await agents
-      .mentee!.post('/api/v1/mentorship/requests')
-      .send({
-        mentorId: ids.mentor,
-        topic: 'AppSec',
-        message: 'Could you help me plan my first steps in application security?',
-      });
+    const unavailable = await agents.mentee!.post('/api/v1/mentorship/requests').send({
+      mentorId: ids.mentor,
+      topic: 'AppSec',
+      message: 'Could you help me plan my first steps in application security?',
+    });
     expect((unavailable.body as ApiErrorResponse).error.code).toBe('MENTOR_UNAVAILABLE');
 
     const pending = await agents.admin!.get('/api/v1/admin/mentors?status=pending').expect(200);
