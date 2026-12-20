@@ -239,43 +239,61 @@
       "mentorsEmpty": "We're welcoming our first mentors. Have experience to share with students and juniors?",
       "becomeMentor": "Become a mentor"
     },
-    "spotlight": {
-      "region": "What's on now",
-      "live": "Happening now",
-      "previous": "Previous",
-      "next": "Next",
-      "pause": "Pause autoplay",
-      "play": "Resume autoplay",
-      "goTo": "Show:",
-      "slideOf": "Slide {current} of {total}",
-      "defaultCta": "Learn more",
-      "fallback": {
-        "join": {
-          "kicker": "Registration open",
-          "title": "Join Azerbaijan's tech community",
-          "body": "Students, developers, security specialists and founders learn, meet and build together.",
-          "cta": "Join the community"
-        },
-        "events": {
-          "kicker": "Events",
-          "title": "Meetups, workshops, hackathons",
-          "body": "Register for events in Baku and online in one click.",
-          "cta": "See events"
-        },
-        "blog": {
-          "kicker": "Blog",
-          "title": "Share what you know with the community",
-          "body": "Read our members' posts and send in your own.",
-          "cta": "Read the blog"
-        }
-      }
-    },
     "socials": {
       "eyebrow": "Stay in the loop",
       "title": "The conversation continues here",
       "lead": "Join our channels for announcements, event moments and everyday discussion.",
       "members": "members",
       "followers": "followers"
+    },
+    "heroNY": {
+      "title": "Your shortcut to the right people in tech",
+      "secondary": "Mentorship program",
+      "countdown": "{days} days to the New Year — see the last events of the year",
+      "happy": "Happy {year}! See the first events of the year"
+    },
+    "palette": {
+      "search": "Search the community",
+      "placeholder": "Search events, mentors, channels…",
+      "new": "New",
+      "empty": "Nothing found. Try another word.",
+      "open": "Open",
+      "actions": "Actions",
+      "groups": {
+        "active": "Happening now",
+        "events": "Upcoming events",
+        "channels": "Channels",
+        "pages": "Pages"
+      },
+      "kinds": {
+        "poster": "Announcement",
+        "program": "Program",
+        "channel": "Channel",
+        "page": "Page"
+      },
+      "channels": {
+        "whatsapp": "Join the WhatsApp group",
+        "linkedin": "Join the LinkedIn group",
+        "instagram": "Follow on Instagram",
+        "x": "Follow on X"
+      },
+      "pages": {
+        "mentorship": "Strativu Mentorship Program",
+        "mentorshipHint": "Free pilot",
+        "mentorshipBody": "Pick an experienced mentor, book a time on Calendly, get the meeting link automatically.",
+        "events": "All events",
+        "eventsBody": "Meetups, workshops and hackathons in Baku and online.",
+        "blog": "Blog",
+        "blogBody": "Posts by our members, plus Medium and LinkedIn imports.",
+        "members": "Members",
+        "membersBody": "Public profiles: skills, interests, projects.",
+        "leaderboard": "Leaderboard",
+        "leaderboardBody": "Top contributors and points.",
+        "about": "About",
+        "aboutBody": "Who Strativu Community is and what it does.",
+        "signup": "Join the community",
+        "signupBody": "Signing up takes about a minute."
+      }
     }
   },
   "signup": {
@@ -1145,7 +1163,9 @@
       "preview": "Preview",
       "saving": "Saving…",
       "imageType": "Upload a JPEG, PNG, WebP, GIF or AVIF image.",
-      "imageTooLarge": "The image is over 3.5 MB. Resize it and try again."
+      "imageTooLarge": "The image is over 3.5 MB. Resize it and try again.",
+      "previewLive": "Happening now",
+      "previewCta": "Learn more"
     }
   },
   "channels": {
@@ -1269,7 +1289,9 @@
         {
           "id": "data",
           "title": "What we collect",
-          "paragraphs": ["We only collect what each feature needs:"],
+          "paragraphs": [
+            "We only collect what each feature needs:"
+          ],
           "items": [
             "Account: your name, email address, background (for example student or developer), interests, contact language, the time you agreed to the terms, and the campaign tags (utm_source, utm_medium, utm_campaign) of the link you arrived through. Your password is stored only as an argon2id hash; we can't read it.",
             "Community profile: the username, headline, bio, city, skills and links you choose to add, and who may see them (everyone, members, or only you).",
@@ -1346,7 +1368,9 @@
         {
           "id": "rights",
           "title": "Your rights",
-          "paragraphs": ["You can at any time:"],
+          "paragraphs": [
+            "You can at any time:"
+          ],
           "items": [
             "see and correct your profile on your profile page;",
             "delete your account and its data yourself from your profile page;",
@@ -1381,7 +1405,9 @@
         {
           "id": "contact",
           "title": "Contact",
-          "paragraphs": ["Strativu, Baku, Azerbaijan — contact@strativu.com"]
+          "paragraphs": [
+            "Strativu, Baku, Azerbaijan — contact@strativu.com"
+          ]
         }
       ]
     },
@@ -1411,7 +1437,9 @@
         {
           "id": "conduct",
           "title": "How we treat each other",
-          "paragraphs": ["We want a respectful, safe and useful community. You must not:"],
+          "paragraphs": [
+            "We want a respectful, safe and useful community. You must not:"
+          ],
           "items": [
             "harass, threaten, insult or discriminate against anyone;",
             "post spam, advertising nobody asked for, or misleading content;",
@@ -1473,7 +1501,9 @@
         {
           "id": "contact",
           "title": "Contact",
-          "paragraphs": ["Questions about these terms: contact@strativu.com"]
+          "paragraphs": [
+            "Questions about these terms: contact@strativu.com"
+          ]
         }
       ]
     },
@@ -1486,7 +1516,12 @@
           "id": "what",
           "title": "What we store in your browser",
           "table": {
-            "head": ["Name", "Type", "Purpose", "Kept for"],
+            "head": [
+              "Name",
+              "Type",
+              "Purpose",
+              "Kept for"
+            ],
             "rows": [
               [
                 "strativu_session",
@@ -1539,7 +1574,9 @@
         {
           "id": "contact",
           "title": "Contact",
-          "paragraphs": ["contact@strativu.com"]
+          "paragraphs": [
+            "contact@strativu.com"
+          ]
         }
       ]
     }

@@ -130,7 +130,7 @@ const status = (item: AdminSpotlightItem) =>
 export function SpotlightManager({ initial }: { initial: AdminSpotlightItem[] }) {
   const t = useTranslations('admin.spotlight');
   const tErrors = useTranslations('errors');
-  const tHome = useTranslations('home.spotlight');
+  const tHome = useTranslations('admin.spotlight');
   const [rows, setRows] = useState(initial);
   const [editing, setEditing] = useState<string | 'new' | null>(initial.length ? null : 'new');
   const [draft, setDraft] = useState<Draft>(EMPTY);
@@ -304,7 +304,7 @@ export function SpotlightManager({ initial }: { initial: AdminSpotlightItem[] })
             <div className="grid min-h-56 items-center gap-6 p-6 sm:grid-cols-[1fr_auto]">
               <div className="flex flex-col items-start gap-3">
                 <span className="rounded-full border border-line-strong px-2.5 py-1 font-mono text-[0.7rem] tracking-widest uppercase">
-                  {draft.kickerAz || tHome('live')}
+                  {draft.kickerAz || tHome('previewLive')}
                 </span>
                 <p className="max-w-[16ch] text-2xl leading-tight font-semibold tracking-[-0.03em]">
                   {draft.titleAz || '—'}
@@ -314,7 +314,7 @@ export function SpotlightManager({ initial }: { initial: AdminSpotlightItem[] })
                 ) : null}
                 {draft.href ? (
                   <span className="rounded-lg bg-fg px-3 py-1.5 text-sm font-semibold text-canvas">
-                    {draft.ctaAz || tHome('defaultCta')} →
+                    {draft.ctaAz || tHome('previewCta')} →
                   </span>
                 ) : null}
               </div>

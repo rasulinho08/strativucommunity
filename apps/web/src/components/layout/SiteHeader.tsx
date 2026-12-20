@@ -11,7 +11,7 @@ import { ThemeToggle } from './ThemeToggle';
 const NAV = [
   { href: '/events', key: 'events' },
   { href: '/blog', key: 'blog' },
-  { href: '/about', key: 'about' },
+  { href: '/mentorship', key: 'mentorship' },
 ] as const;
 
 /**

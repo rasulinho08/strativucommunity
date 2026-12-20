@@ -1,0 +1,33 @@
+# Keeps the Render free-plan API awake: Render stops a free web service after 15 minutes
+# without traffic, and the next visitor waits ~50 s for it to start. This pings the health
+# endpoint every 10 minutes. One service running all month (~744 h) fits in Render's 750
+# free instance hours.
+#
+# Notes:
+# - GitHub may run scheduled jobs a few minutes late, and pauses schedules in repos with no
+#   commits for 60 days (re-enable in the Actions tab). scripts/keep-alive.sh is the backup.
+# - Runs only in the backend repo, so the frontend copy of this file does nothing.
+name: Keep API awake
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    if: github.repository == 'rasulinho08/strativucommunityback'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping health endpoint
+        env:
+          API_HEALTH_URL: ${{ vars.API_HEALTH_URL || 'https://strativu-community-api.onrender.com/api/v1/health' }}
+        run: |
+          for attempt in 1 2 3; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 90 "$API_HEALTH_URL" || true)
+            echo "attempt $attempt: HTTP $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 10
+          done
+          echo "::warning::API health check did not return 200"

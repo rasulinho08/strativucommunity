@@ -239,43 +239,61 @@
       "mentorsEmpty": "İlk mentorlarımızı qəbul edirik. Tələbələr və juniorlarla bölüşəcək təcrübəniz var?",
       "becomeMentor": "Mentor olun"
     },
-    "spotlight": {
-      "region": "Hazırda aktiv olanlar",
-      "live": "İndi aktivdir",
-      "previous": "Əvvəlki",
-      "next": "Növbəti",
-      "pause": "Avtomatik keçidi dayandırın",
-      "play": "Avtomatik keçidi davam etdirin",
-      "goTo": "Göstərin:",
-      "slideOf": "{total} slayddan {current}-ci",
-      "defaultCta": "Ətraflı",
-      "fallback": {
-        "join": {
-          "kicker": "Qeydiyyat açıqdır",
-          "title": "Azərbaycanın texnoloji icmasına qoşulun",
-          "body": "Tələbələr, developerlər, kibertəhlükəsizlik mütəxəssisləri və founderlər bir yerdə öyrənir, tanış olur və birlikdə qurur.",
-          "cta": "İcmaya qoşulun"
-        },
-        "events": {
-          "kicker": "Tədbirlər",
-          "title": "Görüşlər, workshoplar, hackathonlar",
-          "body": "Bakıda və onlayn keçirilən tədbirlərə bir kliklə qeydiyyatdan keçin.",
-          "cta": "Tədbirlərə baxın"
-        },
-        "blog": {
-          "kicker": "Bloq",
-          "title": "Bildiklərinizi icma ilə paylaşın",
-          "body": "Üzvlərimizin yazılarını oxuyun, öz məqalənizi göndərin.",
-          "cta": "Bloqu oxuyun"
-        }
-      }
-    },
     "socials": {
       "eyebrow": "Bizi izləyin",
       "title": "Söhbət burada davam edir",
       "lead": "Elanlar, tədbir anları və gündəlik müzakirələr üçün kanallarımıza qoşulun.",
       "members": "üzv",
       "followers": "izləyici"
+    },
+    "heroNY": {
+      "title": "Texnologiyada doğru insanlara qısa yol",
+      "secondary": "Mentorluq proqramı",
+      "countdown": "Yeni ilə {days} gün qaldı — ilin son tədbirlərinə baxın",
+      "happy": "{year} mübarək! Yeni ilin ilk tədbirlərinə baxın"
+    },
+    "palette": {
+      "search": "İcmada axtarın",
+      "placeholder": "Tədbir, mentor, kanal axtarın…",
+      "new": "Yeni",
+      "empty": "Heç nə tapılmadı. Başqa söz yoxlayın.",
+      "open": "Açın",
+      "actions": "Hərəkətlər",
+      "groups": {
+        "active": "Hazırda aktiv",
+        "events": "Qarşıdan gələn tədbirlər",
+        "channels": "Kanallar",
+        "pages": "Səhifələr"
+      },
+      "kinds": {
+        "poster": "Elan",
+        "program": "Proqram",
+        "channel": "Kanal",
+        "page": "Səhifə"
+      },
+      "channels": {
+        "whatsapp": "WhatsApp qrupuna qoşulun",
+        "linkedin": "LinkedIn qrupuna qoşulun",
+        "instagram": "Instagram-da izləyin",
+        "x": "X-də izləyin"
+      },
+      "pages": {
+        "mentorship": "Strativu Mentorluq Proqramı",
+        "mentorshipHint": "Pulsuz pilot",
+        "mentorshipBody": "Təcrübəli mentor seçin, Calendly-də vaxt götürün, görüş linki avtomatik gəlsin.",
+        "events": "Bütün tədbirlər",
+        "eventsBody": "Bakıda və onlayn görüşlər, workshoplar, hackathonlar.",
+        "blog": "Bloq",
+        "blogBody": "Üzvlərimizin yazıları, Medium və LinkedIn-dən idxal.",
+        "members": "Üzvlər",
+        "membersBody": "İcmanın açıq profilləri: bacarıqlar, maraqlar, layihələr.",
+        "leaderboard": "Reytinq",
+        "leaderboardBody": "Töhfə verənlər və xallar.",
+        "about": "Haqqımızda",
+        "aboutBody": "Strativu Community kimdir və nə edir.",
+        "signup": "İcmaya qoşulun",
+        "signupBody": "Qeydiyyat təxminən bir dəqiqə çəkir."
+      }
     }
   },
   "signup": {
@@ -1145,7 +1163,9 @@
       "preview": "Önizləmə",
       "saving": "Yadda saxlanılır…",
       "imageType": "Yalnız JPEG, PNG, WebP, GIF və ya AVIF şəkil yükləyin.",
-      "imageTooLarge": "Şəkil 3.5 MB-dan böyükdür. Kiçildib yenidən yükləyin."
+      "imageTooLarge": "Şəkil 3.5 MB-dan böyükdür. Kiçildib yenidən yükləyin.",
+      "previewLive": "İndi aktivdir",
+      "previewCta": "Ətraflı"
     }
   },
   "channels": {
@@ -1269,7 +1289,9 @@
         {
           "id": "data",
           "title": "Nə toplayırıq",
-          "paragraphs": ["Hər funksiya üçün yalnız lazım olanı toplayırıq:"],
+          "paragraphs": [
+            "Hər funksiya üçün yalnız lazım olanı toplayırıq:"
+          ],
           "items": [
             "Hesab: adınız, e-poçt ünvanınız, sahəniz (məsələn, tələbə və ya proqramçı), maraqlarınız, əlaqə dili, şərtlərə razılıq verdiyiniz vaxt və sayta gəldiyiniz keçidin kampaniya teqləri (utm_source, utm_medium, utm_campaign). Şifrəniz yalnız argon2id hash kimi saxlanır; biz onu oxuya bilmirik.",
             "İcma profili: əlavə etməyi seçdiyiniz istifadəçi adı, başlıq, bioqrafiya, şəhər, bacarıqlar və keçidlər, həmçinin onları kimin görə biləcəyi (hamı, üzvlər və ya yalnız siz).",
@@ -1346,7 +1368,9 @@
         {
           "id": "rights",
           "title": "Hüquqlarınız",
-          "paragraphs": ["İstənilən vaxt:"],
+          "paragraphs": [
+            "İstənilən vaxt:"
+          ],
           "items": [
             "profil səhifənizdə məlumatlarınıza baxa və onları düzəldə bilərsiniz;",
             "hesabınızı və onun məlumatlarını profil səhifənizdən özünüz silə bilərsiniz;",
@@ -1381,7 +1405,9 @@
         {
           "id": "contact",
           "title": "Əlaqə",
-          "paragraphs": ["Strativu, Bakı, Azərbaycan — contact@strativu.com"]
+          "paragraphs": [
+            "Strativu, Bakı, Azərbaycan — contact@strativu.com"
+          ]
         }
       ]
     },
@@ -1475,7 +1501,9 @@
         {
           "id": "contact",
           "title": "Əlaqə",
-          "paragraphs": ["Şərtlərlə bağlı suallar: contact@strativu.com"]
+          "paragraphs": [
+            "Şərtlərlə bağlı suallar: contact@strativu.com"
+          ]
         }
       ]
     },
@@ -1488,7 +1516,12 @@
           "id": "what",
           "title": "Brauzerinizdə nə saxlayırıq",
           "table": {
-            "head": ["Ad", "Növ", "Məqsəd", "Müddət"],
+            "head": [
+              "Ad",
+              "Növ",
+              "Məqsəd",
+              "Müddət"
+            ],
             "rows": [
               [
                 "strativu_session",
@@ -1541,7 +1574,9 @@
         {
           "id": "contact",
           "title": "Əlaqə",
-          "paragraphs": ["contact@strativu.com"]
+          "paragraphs": [
+            "contact@strativu.com"
+          ]
         }
       ]
     }

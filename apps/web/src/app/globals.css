@@ -437,3 +437,51 @@ body:has([data-channel-dock]) footer {
     animation: none;
   }
 }
+
+/* Raycast-style hero: diagonal light beams that breathe slowly, and a light streak that
+   sweeps across the announcement pill. Both stop with reduced motion. */
+@keyframes beam-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3%);
+  }
+}
+.hero-beam {
+  animation: beam-breathe 7s ease-in-out infinite;
+}
+@keyframes pill-streak {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  60%,
+  100% {
+    transform: translateX(320%) skewX(-20deg);
+  }
+}
+.pill-streak {
+  animation: pill-streak 4.5s ease-in-out infinite;
+}
+@keyframes glass-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-2deg);
+  }
+}
+.glass-float {
+  animation: glass-float 6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-beam,
+  .pill-streak,
+  .glass-float {
+    animation: none;
+  }
+}
