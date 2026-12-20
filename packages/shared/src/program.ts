@@ -277,13 +277,14 @@ export interface SpotlightItem {
   /** Resolved poster: the uploaded file's URL, else imageUrl, else null (tone gradient). */
   image: string | null;
   tone: SpotlightTone;
+  /** When the poster leaves the site (ISO), e.g. the application deadline; null = no end date. */
+  endsAt: string | null;
 }
 
 export interface AdminSpotlightItem extends SpotlightItem {
   mediaId: string | null;
   imageUrl: string;
   startsAt: string | null;
-  endsAt: string | null;
   active: boolean;
   sortOrder: number;
   /** active && inside its dates right now. */

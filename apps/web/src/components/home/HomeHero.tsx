@@ -11,7 +11,7 @@ import { CommandPalette, type PaletteItem } from './CommandPalette';
 
 const BAKU_MS = 4 * 3_600_000;
 
-/** Days until 1 January in Baku, and whether the New Year look is on (admin theme, or 1 Dec–10 Jan). */
+/** Days until 1 January in Baku, and whether the New Year look is on (only when an admin turns the theme on). */
 function newYearInfo(themeOn: boolean) {
   const baku = new Date(Date.now() + BAKU_MS);
   const y = baku.getUTCFullYear();
@@ -20,8 +20,7 @@ function newYearInfo(themeOn: boolean) {
   const target = Date.UTC(m === 0 ? y : y + 1, 0, 1);
   const today = Date.UTC(y, m, d);
   const days = Math.round((target - today) / 86_400_000);
-  const inWindow = m === 11 || (m === 0 && d <= 10);
-  return { on: themeOn || inWindow, days: m === 0 ? 0 : days, year: m === 0 ? y : y + 1 };
+  return { on: themeOn, days: m === 0 ? 0 : days, year: m === 0 ? y : y + 1 };
 }
 
 /** Deterministic snow so server and client markup match. */

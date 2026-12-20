@@ -294,6 +294,21 @@
         "signup": "Join the community",
         "signupBody": "Signing up takes about a minute."
       }
+    },
+    "showcase": {
+      "region": "Current posters",
+      "closesIn": "Applications close in",
+      "days": "days",
+      "hours": "hours",
+      "minutes": "minutes",
+      "seconds": "seconds",
+      "closesOn": "Applications close on {date}",
+      "apply": "Apply now",
+      "prev": "Previous poster",
+      "next": "Next poster",
+      "pause": "Pause slideshow",
+      "play": "Resume slideshow",
+      "slide": "Poster {n} of {total}"
     }
   },
   "signup": {
