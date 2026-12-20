@@ -49,7 +49,7 @@ const GLYPHS: Record<NonNullable<PaletteItem['glyph']>, string> = {
 };
 
 const GLYPH_TONE: Record<PaletteGroup, string> = {
-  active: 'bg-tone-rose/15 text-tone-rose',
+  active: 'bg-primary/15 text-accent',
   events: 'bg-tone-amber/15 text-tone-amber',
   channels: 'bg-surface-3 text-fg',
   pages: 'bg-tone-blue/15 text-tone-blue',
@@ -114,9 +114,9 @@ export function CommandPalette({ items, labels }: { items: PaletteItem[]; labels
       {/* Glow under the window */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-10 -bottom-10 h-40 rounded-full bg-tone-rose/20 blur-[90px]"
+        className="absolute inset-x-0 -bottom-24 h-56 bg-[radial-gradient(50%_50%_at_50%_50%,color-mix(in_oklab,var(--color-primary)_22%,transparent),transparent)]"
       />
-      <div className="relative overflow-hidden rounded-[1.25rem] border border-white/10 bg-surface/80 shadow-[0_0_0_1px_rgb(0_0_0/0.4),0_40px_120px_-20px_rgb(0_0_0/0.8),inset_0_1px_0_rgb(255_255_255/0.06)] backdrop-blur-2xl">
+      <div className="relative overflow-hidden rounded-[1.25rem] border border-white/10 bg-surface/95 shadow-[0_0_0_1px_rgb(0_0_0/0.4),0_40px_120px_-20px_rgb(0_0_0/0.8),inset_0_1px_0_rgb(255_255_255/0.06)]">
         {/* Search */}
         <div className="flex items-center gap-3 border-b border-white/[0.07] px-5">
           <svg
@@ -258,7 +258,7 @@ export function CommandPalette({ items, labels }: { items: PaletteItem[]; labels
                     key={current.id}
                     className={cn(
                       'spot-in flex min-h-0 flex-1 items-center justify-center rounded-xl border border-white/[0.06]',
-                      'bg-linear-to-br from-tone-rose/15 via-transparent to-tone-amber/10',
+                      'bg-linear-to-br from-primary/15 via-transparent to-primary/5',
                     )}
                   >
                     <span className="flex size-16 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-fg">
@@ -298,7 +298,7 @@ export function CommandPalette({ items, labels }: { items: PaletteItem[]; labels
         {/* Action bar */}
         <div className="flex items-center justify-between gap-3 border-t border-white/[0.07] bg-white/[0.02] px-4 py-2.5 text-xs text-fg-subtle">
           <span className="flex items-center gap-2">
-            <span aria-hidden="true" className="size-2 rounded-full bg-tone-rose" />
+            <span aria-hidden="true" className="size-2 rounded-full bg-primary" />
             {labels.footer}
           </span>
           <span className="flex items-center gap-3">

@@ -308,7 +308,9 @@
       "next": "Növbəti poster",
       "pause": "Avtomatik keçidi dayandırın",
       "play": "Avtomatik keçidi davam etdirin",
-      "slide": "Poster {n} / {total}"
+      "slide": "Poster {n} / {total}",
+      "live": "Müraciətlər açıqdır",
+      "more": "Proqram haqqında"
     }
   },
   "signup": {
