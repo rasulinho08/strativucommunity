@@ -8,5 +8,7 @@ const defaults = Object.fromEntries(
 
 /** Admin-managed site settings (cached for a minute); defaults when the API is unreachable. */
 export async function getSettings(): Promise<SiteSettings> {
-  return (await publicApi<SiteSettings>('/settings', 60)) ?? defaults;
+  const fetched = await publicApi<Partial<SiteSettings>>('/settings', 60);
+  // Fill groups an older API build doesn't know yet (e.g. right after a web-only deploy).
+  return { ...defaults, ...(fetched ?? {}) } as SiteSettings;
 }
