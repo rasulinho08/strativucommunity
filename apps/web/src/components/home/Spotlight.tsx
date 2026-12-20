@@ -139,7 +139,7 @@ export function Spotlight({
           <div className="absolute inset-0 [background-image:radial-gradient(var(--color-line)_1px,transparent_1px)] [background-size:22px_22px] opacity-40 [mask-image:linear-gradient(to_right,black,transparent_60%)]" />
         </div>
 
-        <div className="grid min-h-[min(78vh,44rem)] items-center gap-10 p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14 lg:p-16">
+        <div className="grid items-center gap-8 p-6 sm:min-h-[min(78vh,44rem)] sm:gap-10 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14 lg:p-16">
           <div
             key={slide.id}
             className="spot-in order-2 flex flex-col items-start gap-6 lg:order-1"
@@ -160,20 +160,26 @@ export function Spotlight({
             {cta}
           </div>
 
-          <div key={`${slide.id}-art`} className="spot-in order-1 flex justify-center lg:order-2">
+          <div
+            key={`${slide.id}-art`}
+            className={cn(
+              'spot-in order-1 justify-center lg:order-2',
+              slide.image ? 'flex' : 'hidden sm:flex',
+            )}
+          >
             {slide.image ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={slide.image}
                 alt=""
                 referrerPolicy="no-referrer"
-                className="max-h-[min(58vh,34rem)] w-auto max-w-full rounded-2xl object-contain shadow-[0_40px_120px_-30px_rgb(0_0_0/0.7)] ring-1 ring-line-strong lg:rotate-[1.5deg]"
+                className="max-h-[42vh] w-auto sm:max-h-[min(58vh,34rem)] max-w-full rounded-2xl object-contain shadow-[0_40px_120px_-30px_rgb(0_0_0/0.7)] ring-1 ring-line-strong lg:rotate-[1.5deg]"
               />
             ) : (
               <div
                 aria-hidden="true"
                 className={cn(
-                  'relative flex aspect-[4/5] w-full max-w-sm flex-col justify-end overflow-hidden rounded-2xl bg-linear-to-br to-surface-2 p-8 shadow-[0_40px_120px_-30px_rgb(0_0_0/0.7)] ring-1 ring-line-strong lg:rotate-[1.5deg]',
+                  'relative hidden aspect-[4/5] w-full max-w-sm flex-col sm:flex justify-end overflow-hidden rounded-2xl bg-linear-to-br to-surface-2 p-8 shadow-[0_40px_120px_-30px_rgb(0_0_0/0.7)] ring-1 ring-line-strong lg:rotate-[1.5deg]',
                   ART[slide.tone],
                 )}
               >
