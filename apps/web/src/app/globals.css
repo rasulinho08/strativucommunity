@@ -37,22 +37,22 @@
 }
 
 .dark {
-  --canvas: #03060d;
-  --canvas-2: #060b16;
-  --surface: #0a1120;
-  --surface-2: #101a2c;
-  --surface-3: #16223a;
-  --fg: #eaeff6;
-  --fg-muted: #a0abbc;
-  --fg-subtle: #7f8b9d;
-  --line: #1a2740;
-  --line-strong: #27395a;
+  --canvas: #0c1220;
+  --canvas-2: #0f1626;
+  --surface: #121a2b;
+  --surface-2: #172134;
+  --surface-3: #1e2a40;
+  --fg: #e2e7ef;
+  --fg-muted: #a9b3c3;
+  --fg-subtle: #8a96a8;
+  --line: #222f47;
+  --line-strong: #31415f;
   --field: #55678a;
   --primary: #6e97ea;
   --primary-hover: #a9c1f2;
-  --primary-soft: #0e1f37;
+  --primary-soft: #16294a;
   --primary-line: #1e3a63;
-  --on-primary: #04070d;
+  --on-primary: #0a0f1a;
   --accent: #a9c1f2;
   --danger: #e8927c;
   --danger-soft: #2a1512;
@@ -107,16 +107,17 @@
   --font-sans:
     'Manrope Variable', Manrope, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --text-display: clamp(2.5rem, 1.6rem + 3vw, 4.5rem);
-  --text-display--line-height: 1.05;
-  --text-display--letter-spacing: -0.032em;
-  --text-title: clamp(2rem, 1.6rem + 1.4vw, 3.25rem);
-  --text-title--line-height: 1.1;
-  --text-title--letter-spacing: -0.024em;
-  --text-heading: 1.5rem;
-  --text-heading--line-height: 1.25;
-  --text-lead: 1.3125rem;
-  --text-lead--line-height: 1.5;
+  /* Calm scale: headlines lead without shouting, body text gets room to breathe. */
+  --text-display: clamp(2.125rem, 1.6rem + 1.6vw, 3.375rem);
+  --text-display--line-height: 1.12;
+  --text-display--letter-spacing: -0.022em;
+  --text-title: clamp(1.625rem, 1.35rem + 0.9vw, 2.375rem);
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: -0.016em;
+  --text-heading: 1.25rem;
+  --text-heading--line-height: 1.35;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.7;
 
   /* Shape: as on strativu.com — pill buttons and nav, 12px fields, 18px cards. */
   --radius-control: 0.75rem;
@@ -161,8 +162,8 @@
     background-color: var(--color-canvas);
     font-family: var(--font-sans);
     font-size: 1rem;
-    font-weight: 450;
-    line-height: 1.6;
+    font-weight: 420;
+    line-height: 1.7;
     transition: background-color 0.2s ease;
   }
 
@@ -202,10 +203,10 @@
 }
 
 @layer components {
-  /* Page width: follows the screen (fluid gutters), capped only on very wide monitors. */
+  /* Page width: fluid gutters, capped at 80rem so lines stay readable on wide monitors. */
   .page-container {
     width: 100%;
-    max-width: 112rem;
+    max-width: 80rem;
     margin-inline: auto;
     padding-inline: clamp(1rem, 4vw, 5rem);
   }
@@ -217,7 +218,7 @@ body:has([data-channel-dock]) footer {
 }
 
 @utility font-display {
-  font-weight: 600;
+  font-weight: 560;
 }
 
 /* Small uppercase mono label above section titles ("What Strativu is" on strativu.com). */

@@ -27,11 +27,11 @@ export function ChannelDock() {
     <nav
       data-channel-dock
       aria-label={t('footer.channelsHeading') + ' · ' + t('home.dock.label')}
-      className="pointer-events-none fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 flex justify-end md:justify-center [&>*]:pointer-events-auto"
+      className="pointer-events-none fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 flex justify-end [&>*]:pointer-events-auto"
     >
       <FloatingDock
         items={items}
-        desktopClassName="shadow-[0_20px_50px_-20px_rgb(0_0_0/0.9)] ring-1 ring-line"
+        desktopClassName="scale-90 origin-bottom-right shadow-[0_16px_40px_-20px_rgb(0_0_0/0.6)] ring-1 ring-line"
         mobileClassName="[&_a]:ring-1 [&_a]:ring-line [&>button]:shadow-lg [&>button]:ring-1 [&>button]:ring-line"
         toggleLabel={t('home.dock.toggle')}
         linkSuffix={t('common.opensInNewTab')}

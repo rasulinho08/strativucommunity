@@ -5,7 +5,7 @@ type ContainerProps<T extends ElementType> = {
   as?: T;
 } & ComponentPropsWithoutRef<T>;
 
-/** Page-width wrapper: fluid up to 112rem, gutters 16px on phones growing to 80px. */
+/** Page-width wrapper: fluid up to 80rem, gutters 16px on phones growing to 80px. */
 export function Container<T extends ElementType = 'div'>({
   as,
   className,

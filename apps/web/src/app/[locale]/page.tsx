@@ -45,14 +45,14 @@ export default function HomePage({ params }: { params: Promise<{ locale: Locale 
       <section aria-labelledby="hero-title" className="relative overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-40 right-[-10%] h-[36rem] w-[36rem] rounded-full bg-primary/20 blur-[120px]"
+          className="pointer-events-none absolute -top-40 right-[-10%] h-[36rem] w-[36rem] rounded-full bg-primary/12 blur-[140px]"
         />
         <Container className="relative grid gap-12 pt-12 pb-16 md:pt-20 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-center lg:gap-16 2xl:gap-24 lg:pb-24">
-          <div className="flex flex-col items-start gap-8">
-            <h1 id="hero-title" className="font-display max-w-[20ch] text-display text-balance">
+          <div className="flex flex-col items-start gap-6">
+            <h1 id="hero-title" className="font-display max-w-[18ch] text-display text-balance">
               {t('hero.title')}
             </h1>
-            <p className="max-w-[58ch] text-lead text-fg-muted">{t('hero.lead')}</p>
+            <p className="max-w-[52ch] text-lead text-fg-muted">{t('hero.lead')}</p>
             <div className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:items-start">
               <ButtonLink href="/signup" size="lg">
                 {t('hero.cta')}
