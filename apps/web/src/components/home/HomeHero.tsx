@@ -1,11 +1,11 @@
 import type { EventList, SpotlightItem } from '@strativu/shared';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
+import { Logo } from '@/components/brand/Logo';
 import { Container } from '@/components/ui/Container';
 import { channels } from '@/config/channels';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { publicApi } from '@/lib/api/public';
-import { cn } from '@/lib/cn';
 import { getSettings } from '@/lib/settings';
 import { CommandPalette, type PaletteItem } from './CommandPalette';
 
@@ -32,11 +32,8 @@ const FLAKES = Array.from({ length: 28 }, (_, i) => ({
   drift: ((i % 5) - 2) * 18,
 }));
 
-const BEAMS = [0, 1, 2, 3, 4, 5, 6];
-
 /**
- * Home hero in the spirit of raycast.com: diagonal light beams (red and gold for New Year),
- * a floating glass mark, an announcement pill, one big line and one button, then a working
+ * Home hero: a static brand-blue glow, a floating glass Strativu mark, an announcement pill, one big line and one button, then a working
  * command bar that lists what's on: spotlight posters, upcoming events, channels and pages.
  */
 export async function HomeHero() {
@@ -149,27 +146,11 @@ export async function HomeHero() {
 
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
-      {/* Beams */}
+      {/* Brand glow (static, no blur filter: cheap to paint) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[52rem] [mask-image:radial-gradient(55%_55%_at_50%_28%,black,transparent)]"
-      >
-        <div className="absolute top-[-14rem] left-1/2 flex -translate-x-1/2 rotate-[35deg] gap-7">
-          {BEAMS.map((i) => (
-            <span
-              key={i}
-              className={cn(
-                'hero-beam block h-[64rem] w-14 rounded-full blur-[6px] sm:w-20',
-                ny.on && i % 2 === 1
-                  ? 'bg-linear-to-b from-transparent via-tone-amber/70 to-transparent'
-                  : 'bg-linear-to-b from-transparent via-tone-rose/80 to-transparent',
-              )}
-              style={{ animationDelay: `${i * -0.9}s` }}
-            />
-          ))}
-        </div>
-        <div className="absolute inset-0 bg-[radial-gradient(40%_35%_at_50%_30%,transparent,var(--color-canvas))]" />
-      </div>
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[46rem] bg-[radial-gradient(42%_48%_at_50%_22%,color-mix(in_oklab,var(--color-primary)_32%,transparent),transparent_72%)]"
+      />
 
       {/* Snow */}
       {ny.on && settings.seasonal.snow ? (
@@ -197,29 +178,11 @@ export async function HomeHero() {
       ) : null}
 
       <Container className="flex flex-col items-center gap-8 pt-16 pb-24 text-center md:pt-24 md:pb-32">
-        {/* Glass mark */}
+        {/* Glass mark with the Strativu symbol */}
         <div aria-hidden="true" className="glass-float relative mb-2">
-          <div className="absolute inset-0 rounded-[2rem] bg-tone-rose/40 blur-2xl" />
-          <div className="relative flex size-24 items-center justify-center rounded-[1.75rem] border border-white/15 bg-white/[0.06] shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_-12px_24px_rgb(0_0_0/0.35),0_30px_60px_-20px_rgb(0_0_0/0.9)] backdrop-blur-xl sm:size-28">
-            <svg viewBox="0 0 48 48" className="size-12 sm:size-14">
-              <defs>
-                <linearGradient id="mark-g" x1="0" x2="1" y1="0" y2="1">
-                  <stop offset="0" stopColor="var(--color-tone-amber)" />
-                  <stop offset="1" stopColor="var(--color-tone-rose)" />
-                </linearGradient>
-              </defs>
-              {ny.on ? (
-                <g stroke="url(#mark-g)" strokeWidth="3" strokeLinecap="round" fill="none">
-                  <path d="M24 5v38M7.5 14.5l33 19M7.5 33.5l33-19" />
-                  <path d="M19 8l5 5 5-5M19 40l5-5 5 5M8 20.5l7 1.5-2 7M40 27.5l-7-1.5 2-7M8 27.5l7-1.5-2-7M40 20.5l-7 1.5 2 7" />
-                </g>
-              ) : (
-                <path
-                  d="M24 4l5.6 13.2L44 18.6 33 28.2l3.4 14.2L24 34.8l-12.4 7.6L15 28.2 4 18.6l14.4-1.4z"
-                  fill="url(#mark-g)"
-                />
-              )}
-            </svg>
+          <div className="absolute -inset-6 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-primary)_45%,transparent),transparent)]" />
+          <div className="relative flex size-24 items-center justify-center rounded-[1.75rem] border border-white/15 bg-white/[0.06] shadow-[inset_0_1px_0_rgb(255_255_255/0.2),inset_0_-12px_24px_rgb(0_0_0/0.35),0_30px_60px_-20px_rgb(0_0_0/0.9)] sm:size-28">
+            <Logo variant="mark" height={44} className="sm:h-[52px]" />
           </div>
         </div>
 
@@ -232,7 +195,7 @@ export async function HomeHero() {
             aria-hidden="true"
             className="pill-streak absolute inset-y-0 left-0 w-1/4 bg-linear-to-r from-transparent via-white/15 to-transparent"
           />
-          <span className="rounded-full bg-tone-rose/20 px-2.5 py-1 font-mono text-xs text-tone-rose">
+          <span className="rounded-full bg-primary/20 px-2.5 py-1 font-mono text-xs text-accent">
             {pill.badge}
           </span>
           <span className="max-w-[60vw] truncate">{pill.text}</span>

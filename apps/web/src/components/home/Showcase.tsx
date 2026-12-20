@@ -56,6 +56,8 @@ export async function Showcase() {
       }
       labels={{
         region: t('region'),
+        live: t('live'),
+        more: t('more'),
         closesIn: t('closesIn'),
         days: t('days'),
         hours: t('hours'),

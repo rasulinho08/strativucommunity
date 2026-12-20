@@ -308,7 +308,9 @@
       "next": "Next poster",
       "pause": "Pause slideshow",
       "play": "Resume slideshow",
-      "slide": "Poster {n} of {total}"
+      "slide": "Poster {n} of {total}",
+      "live": "Applications open",
+      "more": "About the program"
     }
   },
   "signup": {
