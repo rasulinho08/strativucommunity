@@ -34,6 +34,7 @@ const toItem = (row: SpotlightRow): SpotlightItem => ({
   tone: (SPOTLIGHT_TONES as readonly string[]).includes(row.tone)
     ? (row.tone as SpotlightTone)
     : 'blue',
+  endsAt: row.endsAt?.toISOString() ?? null,
 });
 
 const toAdmin = (row: SpotlightRow, now = new Date()): AdminSpotlightItem => ({
@@ -41,7 +42,6 @@ const toAdmin = (row: SpotlightRow, now = new Date()): AdminSpotlightItem => ({
   mediaId: row.mediaId,
   imageUrl: row.imageUrl,
   startsAt: row.startsAt?.toISOString() ?? null,
-  endsAt: row.endsAt?.toISOString() ?? null,
   active: row.active,
   sortOrder: row.sortOrder,
   live: isLive(row, now),

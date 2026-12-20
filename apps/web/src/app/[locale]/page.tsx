@@ -4,6 +4,7 @@ import { Articles } from '@/components/home/Articles';
 import { Audience } from '@/components/home/Audience';
 import { FinalCta } from '@/components/home/FinalCta';
 import { HomeHero } from '@/components/home/HomeHero';
+import { Showcase } from '@/components/home/Showcase';
 import { JoinAndEvents } from '@/components/home/JoinAndEvents';
 import { Socials } from '@/components/home/Socials';
 import type { Locale } from '@/i18n/routing';
@@ -25,6 +26,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
 
   return (
     <>
+      <Showcase />
       <HomeHero />
       <Audience />
       <JoinAndEvents />

@@ -294,6 +294,21 @@
         "signup": "İcmaya qoşulun",
         "signupBody": "Qeydiyyat təxminən bir dəqiqə çəkir."
       }
+    },
+    "showcase": {
+      "region": "Aktual posterlər",
+      "closesIn": "Müraciətin bağlanmasına qalıb",
+      "days": "gün",
+      "hours": "saat",
+      "minutes": "dəqiqə",
+      "seconds": "saniyə",
+      "closesOn": "Müraciətlər {date} tarixində bağlanır",
+      "apply": "Müraciət edin",
+      "prev": "Əvvəlki poster",
+      "next": "Növbəti poster",
+      "pause": "Avtomatik keçidi dayandırın",
+      "play": "Avtomatik keçidi davam etdirin",
+      "slide": "Poster {n} / {total}"
     }
   },
   "signup": {
