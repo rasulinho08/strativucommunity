@@ -44,7 +44,9 @@
     "mentors": "Mentors",
     "members": "Members",
     "dashboard": "Dashboard",
-    "mentorship": "Mentorship"
+    "mentorship": "Mentorship",
+    "about": "About",
+    "accountMenu": "Account menu"
   },
   "languageSwitcher": {
     "label": "Language",
@@ -66,7 +68,8 @@
     "contact": "Contact",
     "becomeMentor": "Become a mentor",
     "aboutHeading": "Strativu",
-    "byStrativu": "by Strativu"
+    "byStrativu": "by Strativu",
+    "wordmark": "Strativu Community"
   },
   "options": {
     "segments": {
@@ -138,9 +141,7 @@
       "title": "Azerbaijan's tech community",
       "lead": "Students, developers, security specialists, product builders and founders learn, meet and build together here.",
       "cta": "Join the community",
-      "ctaNote": "Registration takes about a minute.",
-      "announceTitle": "Strativu Mentorship Program",
-      "announceBody": "Book a free session with an experienced mentor"
+      "ctaNote": "Registration takes about a minute."
     },
     "path": {
       "label": "How the community grows: from knowledge to an ecosystem",
@@ -208,8 +209,10 @@
     },
     "articles": {
       "title": "Articles from our community",
-      "pause": "Pause motion",
-      "play": "Resume motion"
+      "eyebrow": "Blog",
+      "all": "All posts",
+      "previous": "Previous posts",
+      "next": "More posts"
     },
     "pillars": {
       "eyebrow": "Membership",
@@ -236,13 +239,43 @@
       "mentorsEmpty": "We're welcoming our first mentors. Have experience to share with students and juniors?",
       "becomeMentor": "Become a mentor"
     },
-    "story": {
-      "eyebrow": "How the community works",
-      "title": "From knowledge to an ecosystem, in four steps",
-      "knowledge": "Learn from people who do the work",
-      "connection": "Find your people",
-      "trust": "Ship real things together",
-      "ecosystem": "Turn an idea into a company"
+    "spotlight": {
+      "region": "What's on now",
+      "live": "Happening now",
+      "previous": "Previous",
+      "next": "Next",
+      "pause": "Pause autoplay",
+      "play": "Resume autoplay",
+      "goTo": "Show:",
+      "slideOf": "Slide {current} of {total}",
+      "defaultCta": "Learn more",
+      "fallback": {
+        "join": {
+          "kicker": "Registration open",
+          "title": "Join Azerbaijan's tech community",
+          "body": "Students, developers, security specialists and founders learn, meet and build together.",
+          "cta": "Join the community"
+        },
+        "events": {
+          "kicker": "Events",
+          "title": "Meetups, workshops, hackathons",
+          "body": "Register for events in Baku and online in one click.",
+          "cta": "See events"
+        },
+        "blog": {
+          "kicker": "Blog",
+          "title": "Share what you know with the community",
+          "body": "Read our members' posts and send in your own.",
+          "cta": "Read the blog"
+        }
+      }
+    },
+    "socials": {
+      "eyebrow": "Stay in the loop",
+      "title": "The conversation continues here",
+      "lead": "Join our channels for announcements, event moments and everyday discussion.",
+      "members": "members",
+      "followers": "followers"
     }
   },
   "signup": {
@@ -506,7 +539,14 @@
       "feedback": "Feedback",
       "eventTypes": "Event types",
       "mentorship": "Mentorship program",
-      "settings": "Site"
+      "settings": "Site",
+      "spotlight": "Spotlight",
+      "groups": {
+        "insights": "Insights",
+        "community": "Community",
+        "content": "Content",
+        "site": "Site"
+      }
     },
     "overview": {
       "title": "Hello, {name}",
@@ -514,7 +554,18 @@
       "onlineNow": "{count, plural, one {# online now} other {# online now}}",
       "kpiTitle": "Key numbers",
       "recentActivity": "Recent account activity",
-      "seeAll": "See the full log"
+      "seeAll": "See the full log",
+      "quickActions": "Quick actions",
+      "quick": {
+        "spotlight": "Update the spotlight",
+        "spotlightHint": "Home page posters",
+        "event": "Create an event",
+        "eventHint": "A new meetup or workshop",
+        "blog": "Blog",
+        "blogHint": "Posts and imports",
+        "newsletter": "Newsletter",
+        "newsletterHint": "Write to subscribers"
+      }
     },
     "kpi": {
       "new": "new",
@@ -967,18 +1018,20 @@
         },
         "snow": "Falling snow"
       },
-      "story": {
-        "title": "Home page story (scroll)",
-        "lead": "The four scenes on the home page: Knowledge, Connection, Trust, Ecosystem. Without a video, each scene shows its own animation.",
-        "enabled": "Show the story section",
-        "videoUrl": "Video (MP4/WebM)",
-        "videoHint": "/videos/file.mp4 or an https:// address. Muted 10–20 second loop, under 3 MB.",
-        "posterUrl": "Still image (while the video loads)",
-        "scenes": {
-          "knowledge": "1. Knowledge",
-          "connection": "2. Connection",
-          "trust": "3. Trust",
-          "ecosystem": "4. Ecosystem"
+      "socials": {
+        "title": "Social channels",
+        "lead": "The channel cards on the home page: member/follower count and a short line. Links come from the channel list in code.",
+        "enabled": "Show the channels section",
+        "count": "Count",
+        "countHint": "E.g. 1.2k or 300+. Hidden when empty.",
+        "noteAz": "Line (Azerbaijani)",
+        "noteEn": "Line (English)",
+        "visible": "Show this channel",
+        "channel": {
+          "whatsapp": "WhatsApp",
+          "linkedin": "LinkedIn",
+          "instagram": "Instagram",
+          "x": "X"
         }
       }
     },
@@ -1040,6 +1093,59 @@
       "recommends": "Would recommend",
       "notRecommends": "Wouldn't recommend",
       "noFeedback": "No feedback yet."
+    },
+    "spotlight": {
+      "title": "Spotlight (home page posters)",
+      "lead": "What's on now, shown big at the very top of the home page. With dates, a poster only shows inside them.",
+      "new": "New poster",
+      "edit": "Edit",
+      "delete": "Delete",
+      "confirmDelete": "Delete this poster? Its uploaded image is deleted too.",
+      "empty": "No posters yet. The home page shows the built-in slides.",
+      "live": "Live",
+      "scheduled": "Scheduled",
+      "hidden": "Hidden",
+      "fields": {
+        "kickerAz": "Kicker (AZ)",
+        "kickerEn": "Kicker (EN)",
+        "kickerHint": "E.g. \"Registration open\". Empty shows \"Happening now\".",
+        "titleAz": "Title (AZ)",
+        "titleEn": "Title (EN)",
+        "bodyAz": "Text (AZ)",
+        "bodyEn": "Text (EN)",
+        "ctaAz": "Button text (AZ)",
+        "ctaEn": "Button text (EN)",
+        "href": "Link",
+        "hrefHint": "A site path (/events) or a full https:// link. No button when empty.",
+        "image": "Poster image",
+        "imageHint": "JPEG, PNG, WebP or GIF, up to 3.5 MB. Portrait (4:5) posters look best.",
+        "upload": "Choose image",
+        "uploading": "Uploading…",
+        "removeImage": "Remove image",
+        "imageUrl": "Or an image link",
+        "tone": "Colour tone",
+        "toneHint": "The background without an image, the glow with one.",
+        "tones": {
+          "blue": "Blue",
+          "violet": "Violet",
+          "amber": "Amber",
+          "rose": "Rose",
+          "emerald": "Emerald"
+        },
+        "startsAt": "Starts",
+        "endsAt": "Ends",
+        "datesHint": "Baku time. Empty means always.",
+        "active": "Active",
+        "sortOrder": "Order"
+      },
+      "save": "Save",
+      "create": "Add",
+      "cancel": "Cancel",
+      "saved": "Saved.",
+      "preview": "Preview",
+      "saving": "Saving…",
+      "imageType": "Upload a JPEG, PNG, WebP, GIF or AVIF image.",
+      "imageTooLarge": "The image is over 3.5 MB. Resize it and try again."
     }
   },
   "channels": {

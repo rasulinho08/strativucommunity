@@ -1,7 +1,7 @@
 import type { INestApplication } from '@nestjs/common';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { SESSION_COOKIE } from '@strativu/shared';
+import { MAX_MEDIA_BYTES, SESSION_COOKIE } from '@strativu/shared';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import { clientContextMiddleware } from './common/client-context.js';
@@ -24,6 +24,8 @@ export function configureApp(app: NestExpressApplication): INestApplication {
   app.use(cookieParser());
   app.use(clientContextMiddleware(config));
   app.useBodyParser('json', { limit: '50kb' });
+  // Admin image uploads (POST admin/media) arrive as the raw request body.
+  app.useBodyParser('raw', { type: 'image/*', limit: MAX_MEDIA_BYTES + 1024 });
   // The web app normally reaches the API through its own /api/v1 proxy (same origin), so CORS
   // only matters for direct cross-origin calls. Credentials allow the session cookie.
   app.enableCors({

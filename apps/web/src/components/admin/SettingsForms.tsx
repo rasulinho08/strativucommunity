@@ -1,13 +1,15 @@
 'use client';
 
 import {
-  STORY_SCENE_KEYS,
+  SOCIAL_CHANNEL_KEYS,
   type AnnouncementSettings,
   type MentorshipSettings,
   type SeasonalSettings,
   type SettingKey,
   type SiteSettings,
-  type StorySettings,
+  type SocialChannel,
+  type SocialChannelKey,
+  type SocialsSettings,
 } from '@strativu/shared';
 import { useTranslations } from 'next-intl';
 import { useRef, useState, type ReactNode } from 'react';
@@ -92,11 +94,23 @@ export function SettingsForms({ initial }: { initial: SiteSettings }) {
   const [a, setA] = useState<AnnouncementSettings>(initial.announcement);
   const [se, setSe] = useState<SeasonalSettings>(initial.seasonal);
   const [m, setM] = useState<MentorshipSettings>(initial.mentorship);
-  const [st, setSt] = useState<StorySettings>(initial.story);
-  const setScene = (i: number, key: 'videoUrl' | 'posterUrl', value: string) =>
-    setSt((x) => ({
+  const [so, setSo] = useState<SocialsSettings>(() => ({
+    ...initial.socials,
+    channels: SOCIAL_CHANNEL_KEYS.map(
+      (key) =>
+        initial.socials.channels.find((c) => c.key === key) ?? {
+          key,
+          visible: true,
+          count: '',
+          noteAz: '',
+          noteEn: '',
+        },
+    ),
+  }));
+  const setChannel = (key: SocialChannelKey, patch: Partial<SocialChannel>) =>
+    setSo((x) => ({
       ...x,
-      scenes: x.scenes.map((sc, j) => (j === i ? { ...sc, [key]: value } : sc)),
+      channels: x.channels.map((c) => (c.key === key ? { ...c, ...patch } : c)),
     }));
   const setAnn = <K extends keyof AnnouncementSettings>(k: K, v: AnnouncementSettings[K]) =>
     setA((x) => ({ ...x, [k]: v }));
@@ -207,30 +221,41 @@ export function SettingsForms({ initial }: { initial: SiteSettings }) {
         />
       </Section>
 
-      <Section id="s-story" settingKey="story" value={st}>
+      <Section id="s-socials" settingKey="socials" value={so}>
         <Checkbox
-          label={t('story.enabled')}
-          checked={st.enabled}
-          onChange={(e) => setSt((x) => ({ ...x, enabled: e.target.checked }))}
+          label={t('socials.enabled')}
+          checked={so.enabled}
+          onChange={(e) => setSo((x) => ({ ...x, enabled: e.target.checked }))}
         />
-        {STORY_SCENE_KEYS.map((key, i) => (
+        {so.channels.map((c) => (
           <fieldset
-            key={key}
-            className="grid gap-4 rounded-control border border-line p-4 sm:grid-cols-2"
+            key={c.key}
+            className="grid gap-4 rounded-control border border-line p-4 sm:grid-cols-[minmax(0,10rem)_minmax(0,1fr)_minmax(0,1fr)]"
           >
-            <legend className="px-1 text-sm font-semibold">{t(`story.scenes.${key}`)}</legend>
+            <legend className="px-1 text-sm font-semibold">{t(`socials.channel.${c.key}`)}</legend>
             <TextField
-              label={t('story.videoUrl')}
-              hint={t('story.videoHint')}
-              value={st.scenes[i]?.videoUrl ?? ''}
-              maxLength={500}
-              onChange={(e) => setScene(i, 'videoUrl', e.target.value)}
+              label={t('socials.count')}
+              hint={t('socials.countHint')}
+              value={c.count}
+              maxLength={20}
+              onChange={(e) => setChannel(c.key, { count: e.target.value })}
             />
             <TextField
-              label={t('story.posterUrl')}
-              value={st.scenes[i]?.posterUrl ?? ''}
-              maxLength={500}
-              onChange={(e) => setScene(i, 'posterUrl', e.target.value)}
+              label={t('socials.noteAz')}
+              value={c.noteAz}
+              maxLength={140}
+              onChange={(e) => setChannel(c.key, { noteAz: e.target.value })}
+            />
+            <TextField
+              label={t('socials.noteEn')}
+              value={c.noteEn}
+              maxLength={140}
+              onChange={(e) => setChannel(c.key, { noteEn: e.target.value })}
+            />
+            <Checkbox
+              label={t('socials.visible')}
+              checked={c.visible}
+              onChange={(e) => setChannel(c.key, { visible: e.target.checked })}
             />
           </fieldset>
         ))}

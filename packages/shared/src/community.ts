@@ -131,12 +131,16 @@ export const mentorApplicationSchema = z.object({
   monthlyCapacity: z.coerce.number().int().min(0).max(30).default(2),
   languages: z.array(languageSchema).min(1).default(['az']),
   /** Public Calendly link the mentor's page embeds for booking. */
-  calendlyUrl: z.preprocess(
-    emptyToNull,
-    httpsUrl
-      .refine((url) => /^https:\/\/(www\.)?calendly\.com\//.test(url), { message: 'Must be a calendly.com link.' })
-      .nullable(),
-  ).default(null),
+  calendlyUrl: z
+    .preprocess(
+      emptyToNull,
+      httpsUrl
+        .refine((url) => /^https:\/\/(www\.)?calendly\.com\//.test(url), {
+          message: 'Must be a calendly.com link.',
+        })
+        .nullable(),
+    )
+    .default(null),
   bio: z.string().trim().max(5000).default(''),
   achievements: z.array(z.string().trim().min(1).max(160)).max(10).default([]),
   offerings: z.array(mentorOfferingSchema).max(6).default([]),
@@ -261,7 +265,12 @@ export const REGISTRATION_STATUSES = [
 ] as const;
 /** An event category slug. The defaults are EVENT_TYPES; admins can add more. */
 export type EventType = string;
-export const eventTypeSlug = z.string().trim().min(2).max(20).regex(/^[a-z0-9]+(?:[-_][a-z0-9]+)*$/);
+export const eventTypeSlug = z
+  .string()
+  .trim()
+  .min(2)
+  .max(20)
+  .regex(/^[a-z0-9]+(?:[-_][a-z0-9]+)*$/);
 export type EventFormat = (typeof EVENT_FORMATS)[number];
 export type EventStatus = (typeof EVENT_STATUSES)[number];
 export type RegistrationStatus = (typeof REGISTRATION_STATUSES)[number];

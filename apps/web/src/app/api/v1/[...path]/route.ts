@@ -1,4 +1,5 @@
 import { type NextRequest } from 'next/server';
+import { MAX_MEDIA_BYTES } from '@strativu/shared';
 import { clientHeaders } from '@/lib/api/forwarding';
 import { apiBaseUrl } from '@/lib/server-env';
 
@@ -32,6 +33,8 @@ const DROP_RESPONSE_HEADERS = new Set([
   'transfer-encoding',
 ]);
 const MAX_BODY_BYTES = 1_000_000;
+/** Admin image uploads are raw bytes; the API checks the exact limit and the admin session. */
+const MAX_UPLOAD_BYTES = MAX_MEDIA_BYTES + 1024;
 
 async function proxy(request: NextRequest, path: string[]): Promise<Response> {
   const target = new URL(`${apiBaseUrl}/${path.map(encodeURIComponent).join('/')}`);
@@ -49,9 +52,12 @@ async function proxy(request: NextRequest, path: string[]): Promise<Response> {
   let body: ArrayBuffer | undefined;
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     body = await request.arrayBuffer();
-    if (body.byteLength > MAX_BODY_BYTES) {
+    const limit = path.join('/') === 'admin/media' ? MAX_UPLOAD_BYTES : MAX_BODY_BYTES;
+    if (body.byteLength > limit) {
       return Response.json(
-        { error: { code: 'BAD_REQUEST', message: 'Request body too large.', statusCode: 413 } },
+        {
+          error: { code: 'PAYLOAD_TOO_LARGE', message: 'Request body too large.', statusCode: 413 },
+        },
         { status: 413 },
       );
     }

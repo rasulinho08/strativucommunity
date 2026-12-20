@@ -44,7 +44,9 @@
     "mentors": "Mentorlar",
     "members": "Üzvlər",
     "dashboard": "Panel",
-    "mentorship": "Mentorluq"
+    "mentorship": "Mentorluq",
+    "about": "Haqqımızda",
+    "accountMenu": "Hesab menyusu"
   },
   "languageSwitcher": {
     "label": "Dil",
@@ -66,7 +68,8 @@
     "contact": "Əlaqə",
     "becomeMentor": "Mentor olun",
     "aboutHeading": "Strativu",
-    "byStrativu": "Strativu tərəfindən"
+    "byStrativu": "Strativu tərəfindən",
+    "wordmark": "Strativu Community"
   },
   "options": {
     "segments": {
@@ -138,9 +141,7 @@
       "title": "Azərbaycanın texnologiya icması",
       "lead": "Tələbələr, proqramçılar, kibertəhlükəsizlik mütəxəssisləri, məhsul yaradanlar və təsisçilər burada öyrənir, tanış olur və birlikdə qurur.",
       "cta": "İcmaya qoşulun",
-      "ctaNote": "Qeydiyyat təxminən bir dəqiqə çəkir.",
-      "announceTitle": "Strativu Mentorship Program",
-      "announceBody": "Təcrübəli mentorlarla ödənişsiz görüş təyin edin"
+      "ctaNote": "Qeydiyyat təxminən bir dəqiqə çəkir."
     },
     "path": {
       "label": "İcma necə böyüyür: bilikdən ekosistemə",
@@ -208,8 +209,10 @@
     },
     "articles": {
       "title": "İcmamızdan məqalələr",
-      "pause": "Hərəkəti dayandır",
-      "play": "Hərəkəti davam etdir"
+      "eyebrow": "Bloq",
+      "all": "Bütün yazılar",
+      "previous": "Əvvəlki yazılar",
+      "next": "Növbəti yazılar"
     },
     "pillars": {
       "eyebrow": "Üzvlük",
@@ -236,13 +239,43 @@
       "mentorsEmpty": "İlk mentorlarımızı qəbul edirik. Tələbələr və juniorlarla bölüşəcək təcrübəniz var?",
       "becomeMentor": "Mentor olun"
     },
-    "story": {
-      "eyebrow": "İcma necə işləyir",
-      "title": "Bilikdən ekosistemə, dörd addımda",
-      "knowledge": "İşi görənlərdən öyrənin",
-      "connection": "Öz insanlarınızı tapın",
-      "trust": "Birlikdə real nəticə çıxarın",
-      "ecosystem": "İdeyanı şirkətə çevirin"
+    "spotlight": {
+      "region": "Hazırda aktiv olanlar",
+      "live": "İndi aktivdir",
+      "previous": "Əvvəlki",
+      "next": "Növbəti",
+      "pause": "Avtomatik keçidi dayandırın",
+      "play": "Avtomatik keçidi davam etdirin",
+      "goTo": "Göstərin:",
+      "slideOf": "{total} slayddan {current}-ci",
+      "defaultCta": "Ətraflı",
+      "fallback": {
+        "join": {
+          "kicker": "Qeydiyyat açıqdır",
+          "title": "Azərbaycanın texnoloji icmasına qoşulun",
+          "body": "Tələbələr, developerlər, kibertəhlükəsizlik mütəxəssisləri və founderlər bir yerdə öyrənir, tanış olur və birlikdə qurur.",
+          "cta": "İcmaya qoşulun"
+        },
+        "events": {
+          "kicker": "Tədbirlər",
+          "title": "Görüşlər, workshoplar, hackathonlar",
+          "body": "Bakıda və onlayn keçirilən tədbirlərə bir kliklə qeydiyyatdan keçin.",
+          "cta": "Tədbirlərə baxın"
+        },
+        "blog": {
+          "kicker": "Bloq",
+          "title": "Bildiklərinizi icma ilə paylaşın",
+          "body": "Üzvlərimizin yazılarını oxuyun, öz məqalənizi göndərin.",
+          "cta": "Bloqu oxuyun"
+        }
+      }
+    },
+    "socials": {
+      "eyebrow": "Bizi izləyin",
+      "title": "Söhbət burada davam edir",
+      "lead": "Elanlar, tədbir anları və gündəlik müzakirələr üçün kanallarımıza qoşulun.",
+      "members": "üzv",
+      "followers": "izləyici"
     }
   },
   "signup": {
@@ -506,7 +539,14 @@
       "feedback": "Rəylər",
       "eventTypes": "Tədbir növləri",
       "mentorship": "Mentorluq proqramı",
-      "settings": "Sayt"
+      "settings": "Sayt",
+      "spotlight": "Vitrin",
+      "groups": {
+        "insights": "Göstəricilər",
+        "community": "İcma",
+        "content": "Məzmun",
+        "site": "Sayt"
+      }
     },
     "overview": {
       "title": "Salam, {name}",
@@ -514,7 +554,18 @@
       "onlineNow": "{count} nəfər indi onlayn",
       "kpiTitle": "Əsas göstəricilər",
       "recentActivity": "Son hesab fəaliyyəti",
-      "seeAll": "Bütün jurnala baxın"
+      "seeAll": "Bütün jurnala baxın",
+      "quickActions": "Tez keçidlər",
+      "quick": {
+        "spotlight": "Vitrini yeniləyin",
+        "spotlightHint": "Ana səhifə posterləri",
+        "event": "Tədbir yaradın",
+        "eventHint": "Yeni görüş və ya workshop",
+        "blog": "Bloq",
+        "blogHint": "Yazılar və idxal",
+        "newsletter": "Bülleten",
+        "newsletterHint": "Abunəçilərə yazın"
+      }
     },
     "kpi": {
       "new": "yeni",
@@ -967,18 +1018,20 @@
         },
         "snow": "Yağan qar"
       },
-      "story": {
-        "title": "Ana səhifə hekayəsi (scroll)",
-        "lead": "Ana səhifədəki dörd səhnə: Bilik, Əlaqə, Etibar, Ekosistem. Video yoxdursa, səhnənin öz animasiyası göstərilir.",
-        "enabled": "Hekayə bölməsini göstər",
-        "videoUrl": "Video (MP4/WebM)",
-        "videoHint": "/videos/fayl.mp4 və ya https:// ünvan. Səssiz, 10–20 saniyəlik döngü, 3 MB-dan az.",
-        "posterUrl": "Şəkil (video yüklənənə qədər)",
-        "scenes": {
-          "knowledge": "1. Bilik",
-          "connection": "2. Əlaqə",
-          "trust": "3. Etibar",
-          "ecosystem": "4. Ekosistem"
+      "socials": {
+        "title": "Sosial kanallar",
+        "lead": "Ana səhifədəki kanal kartları: üzv/izləyici sayı və qısa izah. Linklər koddakı kanal siyahısından gəlir.",
+        "enabled": "Kanal bölməsini göstərin",
+        "count": "Say",
+        "countHint": "Məs.: 1.2k və ya 300+. Boş qalsa göstərilmir.",
+        "noteAz": "İzah (Azərbaycanca)",
+        "noteEn": "İzah (İngiliscə)",
+        "visible": "Bu kanalı göstərin",
+        "channel": {
+          "whatsapp": "WhatsApp",
+          "linkedin": "LinkedIn",
+          "instagram": "Instagram",
+          "x": "X"
         }
       }
     },
@@ -1040,6 +1093,59 @@
       "recommends": "Tövsiyə edər",
       "notRecommends": "Tövsiyə etməz",
       "noFeedback": "Hələ rəy yoxdur."
+    },
+    "spotlight": {
+      "title": "Vitrin (ana səhifə posterləri)",
+      "lead": "Ana səhifənin ən yuxarısında böyük göstərilən aktiv elanlar. Tarix verilsə, yalnız o aralıqda görünür.",
+      "new": "Yeni poster",
+      "edit": "Redaktə",
+      "delete": "Silin",
+      "confirmDelete": "Bu poster silinsin? Yüklənmiş şəkil də silinəcək.",
+      "empty": "Hələ poster yoxdur. Hazırda ana səhifədə standart slaydlar göstərilir.",
+      "live": "Saytda görünür",
+      "scheduled": "Planlaşdırılıb",
+      "hidden": "Gizlidir",
+      "fields": {
+        "kickerAz": "Kiçik başlıq (AZ)",
+        "kickerEn": "Kiçik başlıq (EN)",
+        "kickerHint": "Məs.: «Qeydiyyat açıqdır». Boş qalsa «İndi aktivdir».",
+        "titleAz": "Başlıq (AZ)",
+        "titleEn": "Başlıq (EN)",
+        "bodyAz": "Mətn (AZ)",
+        "bodyEn": "Mətn (EN)",
+        "ctaAz": "Düymə mətni (AZ)",
+        "ctaEn": "Düymə mətni (EN)",
+        "href": "Link",
+        "hrefHint": "Saytdakı yol (/events) və ya https:// ilə tam link. Boş qalsa düymə göstərilmir.",
+        "image": "Poster şəkli",
+        "imageHint": "JPEG, PNG, WebP və ya GIF, 3.5 MB-a qədər. Şaquli (4:5) posterlər ən yaxşı görünür.",
+        "upload": "Şəkil seçin",
+        "uploading": "Yüklənir…",
+        "removeImage": "Şəkli götürün",
+        "imageUrl": "Və ya şəklin linki",
+        "tone": "Rəng tonu",
+        "toneHint": "Şəkil yoxdursa fon, varsa işıq rəngi.",
+        "tones": {
+          "blue": "Mavi",
+          "violet": "Bənövşəyi",
+          "amber": "Kəhrəba",
+          "rose": "Qırmızımtıl",
+          "emerald": "Zümrüd"
+        },
+        "startsAt": "Başlama",
+        "endsAt": "Bitmə",
+        "datesHint": "Bakı vaxtı. Boş qalsa həmişə.",
+        "active": "Aktivdir",
+        "sortOrder": "Sıra"
+      },
+      "save": "Yadda saxlayın",
+      "create": "Əlavə edin",
+      "cancel": "Ləğv edin",
+      "saved": "Yadda saxlanıldı.",
+      "preview": "Önizləmə",
+      "saving": "Yadda saxlanılır…",
+      "imageType": "Yalnız JPEG, PNG, WebP, GIF və ya AVIF şəkil yükləyin.",
+      "imageTooLarge": "Şəkil 3.5 MB-dan böyükdür. Kiçildib yenidən yükləyin."
     }
   },
   "channels": {

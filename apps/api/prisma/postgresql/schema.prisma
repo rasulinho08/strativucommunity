@@ -553,3 +553,44 @@ model MentorSessionFeedback {
   @@index([mentorId, createdAt])
   @@map("mentor_session_feedback")
 }
+
+/// An image uploaded in the admin panel (spotlight posters). Bytes live in the DB so the
+/// API stays stateless on hosts without a persistent disk.
+model Media {
+  id        String   @id @default(uuid()) @db.Uuid
+  mime      String   @db.VarChar(40)
+  size      Int
+  data      Bytes
+  createdAt DateTime @default(now()) @map("created_at")
+
+  spotlights SpotlightItem[]
+
+  @@map("media")
+}
+
+/// A big poster at the top of the home page ("what's on now").
+model SpotlightItem {
+  id        String    @id @default(uuid()) @db.Uuid
+  kickerAz  String    @default("") @map("kicker_az") @db.VarChar(40)
+  kickerEn  String    @default("") @map("kicker_en") @db.VarChar(40)
+  titleAz   String    @map("title_az") @db.VarChar(120)
+  titleEn   String    @map("title_en") @db.VarChar(120)
+  bodyAz    String    @default("") @map("body_az") @db.VarChar(300)
+  bodyEn    String    @default("") @map("body_en") @db.VarChar(300)
+  ctaAz     String    @default("") @map("cta_az") @db.VarChar(40)
+  ctaEn     String    @default("") @map("cta_en") @db.VarChar(40)
+  href      String    @default("") @db.VarChar(500)
+  mediaId   String?   @map("media_id") @db.Uuid
+  media     Media?    @relation(fields: [mediaId], references: [id], onDelete: SetNull)
+  imageUrl  String    @default("") @map("image_url") @db.VarChar(500)
+  tone      String    @default("blue") @db.VarChar(20)
+  startsAt  DateTime? @map("starts_at")
+  endsAt    DateTime? @map("ends_at")
+  active    Boolean   @default(true)
+  sortOrder Int       @default(0) @map("sort_order")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+
+  @@index([active, sortOrder])
+  @@map("spotlight_items")
+}

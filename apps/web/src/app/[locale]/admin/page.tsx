@@ -22,6 +22,44 @@ import { trend } from '@/lib/admin';
 import { serverApi } from '@/lib/api/server';
 import { requireAdmin } from '@/lib/auth/session';
 
+const QUICK = [
+  {
+    key: 'spotlight',
+    href: '/admin/spotlight',
+    tone: 'text-tone-violet bg-tone-violet/10 ring-tone-violet/25',
+    path: 'M4 5h16v14H4zM4 15l4-4 4 4 3-3 5 5',
+  },
+  {
+    key: 'event',
+    href: '/admin/events/new',
+    tone: 'text-tone-blue bg-tone-blue/10 ring-tone-blue/25',
+    path: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M12 13v4M10 15h4',
+  },
+  {
+    key: 'blog',
+    href: '/admin/blog',
+    tone: 'text-tone-emerald bg-tone-emerald/10 ring-tone-emerald/25',
+    path: 'M5 4h10l4 4v12H5zM14 4v5h5M8 13h8M8 17h5',
+  },
+  {
+    key: 'newsletter',
+    href: '/admin/newsletter',
+    tone: 'text-tone-amber bg-tone-amber/10 ring-tone-amber/25',
+    path: 'M3 6h18v12H3zM3 7l9 6 9-6',
+  },
+] as const;
+
+/** Running member total for the sparkline: ends at today's total, steps back by daily signups. */
+function cumulative(daily: number[], total: number): number[] {
+  const out: number[] = [];
+  let running = total;
+  for (let i = daily.length - 1; i >= 0; i--) {
+    out.unshift(running);
+    running -= daily[i] ?? 0;
+  }
+  return out;
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -84,16 +122,92 @@ export default async function AdminOverviewPage({
         }
       />
 
+      <nav
+        aria-label={t('admin.overview.quickActions')}
+        className="grid grid-cols-2 gap-3 lg:grid-cols-4"
+      >
+        {QUICK.map((q) => (
+          <Link
+            key={q.href}
+            href={q.href}
+            className="group flex items-center gap-3 rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-line-strong hover:bg-surface-2"
+          >
+            <span
+              className={`flex size-10 shrink-0 items-center justify-center rounded-xl ring-1 ${q.tone}`}
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                className="size-5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d={q.path} />
+              </svg>
+            </span>
+            <span className="flex min-w-0 flex-col">
+              <span className="truncate text-sm font-semibold">
+                {t(`admin.overview.quick.${q.key}`)}
+              </span>
+              <span className="truncate text-xs text-fg-subtle">
+                {t(`admin.overview.quick.${q.key}Hint`)}
+              </span>
+            </span>
+            <span
+              aria-hidden="true"
+              className="ml-auto text-fg-subtle transition-transform group-hover:translate-x-0.5"
+            >
+              →
+            </span>
+          </Link>
+        ))}
+      </nav>
+
       <section aria-labelledby="kpi-title">
         <h2 id="kpi-title" className="sr-only">
           {t('admin.overview.kpiTitle')}
         </h2>
-        <dl className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
+        <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <KpiTile
+            size="lg"
             label={t('admin.kpi.members')}
             value={number(stats.totalMembers)}
             hint={t('admin.kpi.newIn30', { count: stats.newLast30Days })}
+            spark={cumulative(
+              analytics.series.map((p) => p.signups),
+              stats.totalMembers,
+            )}
+            color="var(--color-primary)"
           />
+          <KpiTile
+            size="lg"
+            label={t('admin.kpi.signups30')}
+            value={number(analytics.totals.signups)}
+            {...change(analytics.totals.signups, analytics.previous.signups)}
+            spark={analytics.series.map((p) => p.signups)}
+            color="var(--color-tone-violet)"
+          />
+          <KpiTile
+            size="lg"
+            label={t('admin.kpi.visitors30')}
+            value={number(analytics.totals.visitors)}
+            {...change(analytics.totals.visitors, analytics.previous.visitors)}
+            spark={analytics.series.map((p) => p.visitors)}
+            color="var(--color-success)"
+          />
+          <KpiTile
+            size="lg"
+            label={t('admin.kpi.views30')}
+            value={number(analytics.totals.views)}
+            {...change(analytics.totals.views, analytics.previous.views)}
+            spark={analytics.series.map((p) => p.views)}
+            color="var(--color-tone-amber)"
+          />
+        </dl>
+        <dl className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
           <KpiTile
             label={t('admin.kpi.online')}
             value={number(analytics.membersOnline)}
@@ -104,21 +218,6 @@ export default async function AdminOverviewPage({
             label={t('admin.kpi.activeMembers')}
             value={`${number(analytics.activeMembers.day)} / ${number(analytics.activeMembers.week)} / ${number(analytics.activeMembers.month)}`}
             hint={t('admin.kpi.dauWauMau')}
-          />
-          <KpiTile
-            label={t('admin.kpi.signups30')}
-            value={number(analytics.totals.signups)}
-            {...change(analytics.totals.signups, analytics.previous.signups)}
-          />
-          <KpiTile
-            label={t('admin.kpi.views30')}
-            value={number(analytics.totals.views)}
-            {...change(analytics.totals.views, analytics.previous.views)}
-          />
-          <KpiTile
-            label={t('admin.kpi.visitors30')}
-            value={number(analytics.totals.visitors)}
-            {...change(analytics.totals.visitors, analytics.previous.visitors)}
           />
           <KpiTile
             label={t('admin.kpi.subscribers')}
@@ -207,7 +306,7 @@ export default async function AdminOverviewPage({
         </section>
       ) : null}
 
-      <section className="rounded-panel border border-line bg-surface p-5 shadow-1 sm:p-6">
+      <section className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
         <TrendChart
           title={t('admin.analytics.trafficTitle', { range: t('admin.analytics.ranges.30d') })}
           points={analytics.series}
@@ -250,7 +349,7 @@ export default async function AdminOverviewPage({
         />
       </div>
 
-      <div className="grid items-start gap-4 rounded-panel border border-line bg-surface p-5 shadow-1 sm:p-6 lg:grid-cols-2 lg:gap-10">
+      <div className="grid items-start gap-4 rounded-2xl border border-line bg-surface p-5 sm:p-6 lg:grid-cols-2 lg:gap-10">
         <BarList
           title={t('admin.stats.bySegment')}
           rows={MEMBER_SEGMENTS.map((segment) => ({

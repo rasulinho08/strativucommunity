@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import '@fontsource-variable/manrope';
+import '@fontsource-variable/inter';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import { notFound } from 'next/navigation';
@@ -8,7 +8,6 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { AuthProvider } from '@/components/auth/AuthProvider';
 import { AnnouncementBar } from '@/components/layout/AnnouncementBar';
-import { HeaderTone } from '@/components/layout/HeaderTone';
 import { SeasonalDecor } from '@/components/layout/SeasonalDecor';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { getSettings } from '@/lib/settings';
@@ -27,7 +26,7 @@ export function generateStaticParams() {
 export const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#FAFBFD' },
-    { media: '(prefers-color-scheme: dark)', color: '#03060D' },
+    { media: '(prefers-color-scheme: dark)', color: '#07080A' },
   ],
   colorScheme: 'light dark',
 };
@@ -98,7 +97,6 @@ export default async function LocaleLayout({
             <PageViewTracker />
             <AnnouncementBar />
             <SiteHeader />
-            <HeaderTone />
             <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
               {children}
             </main>

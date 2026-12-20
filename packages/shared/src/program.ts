@@ -21,7 +21,9 @@ export const mentorshipSettingsSchema = z.object({
   frequencyAz: text(120),
   frequencyEn: text(120),
   /** Max sessions one participant may book per month; null = no limit. */
-  participantLimit: z.preprocess(emptyToNull, z.coerce.number().int().min(1).max(50).nullable()).default(1),
+  participantLimit: z
+    .preprocess(emptyToNull, z.coerce.number().int().min(1).max(50).nullable())
+    .default(1),
   cancellationHours: z.coerce.number().int().min(0).max(168).default(24),
   priceNoteAz: text(200),
   priceNoteEn: text(200),
@@ -40,7 +42,9 @@ export const announcementSettingsSchema = z.object({
     .string()
     .trim()
     .max(300)
-    .refine((v) => v === '' || v.startsWith('/') || v.startsWith('https://'), { message: 'Use a site path or https URL.' })
+    .refine((v) => v === '' || v.startsWith('/') || v.startsWith('https://'), {
+      message: 'Use a site path or https URL.',
+    })
     .default(''),
   linkLabelAz: text(40),
   linkLabelEn: text(40),
@@ -54,40 +58,45 @@ export const seasonalSettingsSchema = z.object({
 });
 export type SeasonalSettings = z.output<typeof seasonalSettingsSchema>;
 
-const mediaUrl = z
+const linkHref = z
   .string()
   .trim()
   .max(500)
   .refine((v) => v === '' || v.startsWith('/') || v.startsWith('https://'), {
-    message: 'Use a site path (/videos/…) or an https URL.',
+    message: 'Use a site path (/events) or an https URL.',
   })
   .default('');
 
-/** One scene of the home page scroll story (Knowledge → Connection → Trust → Ecosystem). */
-export const storySceneSchema = z.object({
-  /** MP4/WebM, muted loop. Empty = the scene's drawn animation. */
-  videoUrl: mediaUrl,
-  /** Still shown while the video loads and for visitors who turn animations off. */
-  posterUrl: mediaUrl,
+/** Official channels shown as cards on the home page. URLs live in the web app's channels config. */
+export const SOCIAL_CHANNEL_KEYS = ['whatsapp', 'linkedin', 'instagram', 'x'] as const;
+export type SocialChannelKey = (typeof SOCIAL_CHANNEL_KEYS)[number];
+
+export const socialChannelSchema = z.object({
+  key: z.enum(SOCIAL_CHANNEL_KEYS),
+  visible: z.boolean().default(true),
+  /** Free text so admins can write "1.2k" or "300+". */
+  count: text(20),
+  noteAz: text(140),
+  noteEn: text(140),
 });
-export type StoryScene = z.output<typeof storySceneSchema>;
+export type SocialChannel = z.output<typeof socialChannelSchema>;
 
-export const STORY_SCENE_KEYS = ['knowledge', 'connection', 'trust', 'ecosystem'] as const;
-
-export const storySettingsSchema = z.object({
+export const socialsSettingsSchema = z.object({
   enabled: z.boolean().default(true),
-  scenes: z
-    .array(storySceneSchema)
-    .length(4)
-    .default(() => STORY_SCENE_KEYS.map(() => ({ videoUrl: '', posterUrl: '' }))),
+  channels: z
+    .array(socialChannelSchema)
+    .max(SOCIAL_CHANNEL_KEYS.length)
+    .default(() =>
+      SOCIAL_CHANNEL_KEYS.map((key) => ({ key, visible: true, count: '', noteAz: '', noteEn: '' })),
+    ),
 });
-export type StorySettings = z.output<typeof storySettingsSchema>;
+export type SocialsSettings = z.output<typeof socialsSettingsSchema>;
 
 export const SETTING_SCHEMAS = {
   mentorship: mentorshipSettingsSchema,
   announcement: announcementSettingsSchema,
   seasonal: seasonalSettingsSchema,
-  story: storySettingsSchema,
+  socials: socialsSettingsSchema,
 } as const;
 export type SettingKey = keyof typeof SETTING_SCHEMAS;
 export const SETTING_KEYS = Object.keys(SETTING_SCHEMAS) as SettingKey[];
@@ -96,13 +105,18 @@ export interface SiteSettings {
   mentorship: MentorshipSettings;
   announcement: AnnouncementSettings;
   seasonal: SeasonalSettings;
-  story: StorySettings;
+  socials: SocialsSettings;
 }
 
 // ─── Event categories ───────────────────────────────────────────────────────────────────────
 
 export const eventCategoryInputSchema = z.object({
-  slug: z.string().trim().min(2).max(20).regex(/^[a-z0-9]+(?:[-_][a-z0-9]+)*$/),
+  slug: z
+    .string()
+    .trim()
+    .min(2)
+    .max(20)
+    .regex(/^[a-z0-9]+(?:[-_][a-z0-9]+)*$/),
   nameAz: z.string().trim().min(2).max(60),
   nameEn: z.string().trim().min(2).max(60),
   description: text(300),
@@ -182,7 +196,10 @@ export interface SessionFeedbackItem {
   comment: string;
 }
 
-export const adminProgramListQuerySchema = z.object({ mentor: z.string().trim().max(30).optional(), page });
+export const adminProgramListQuerySchema = z.object({
+  mentor: z.string().trim().max(30).optional(),
+  page,
+});
 
 export interface AdminProgramOverview {
   bookings30d: number;
@@ -196,3 +213,79 @@ export interface AdminProgramOverview {
 
 export type MentorBookingList = Paginated<MentorBookingItem>;
 export type SessionFeedbackList = Paginated<SessionFeedbackItem>;
+
+// ─── Spotlight (big posters at the top of the home page) and uploaded media ────────────────
+
+export const MEDIA_MIME_TYPES = [
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'image/gif',
+  'image/avif',
+] as const;
+export type MediaMimeType = (typeof MEDIA_MIME_TYPES)[number];
+/** Below Vercel's 4.5 MB request limit, with room for headers. */
+export const MAX_MEDIA_BYTES = 3_500_000;
+
+export interface MediaAsset {
+  id: string;
+  mime: MediaMimeType;
+  size: number;
+  /** Same-origin path the browser can load, e.g. /api/v1/media/<id>. */
+  url: string;
+}
+
+export const SPOTLIGHT_TONES = ['blue', 'violet', 'amber', 'rose', 'emerald'] as const;
+export type SpotlightTone = (typeof SPOTLIGHT_TONES)[number];
+
+const optionalDate = z.preprocess(emptyToNull, z.coerce.date().nullable()).default(null);
+
+export const spotlightInputSchema = z
+  .object({
+    kickerAz: text(40),
+    kickerEn: text(40),
+    titleAz: z.string().trim().min(2).max(120),
+    titleEn: z.string().trim().min(2).max(120),
+    bodyAz: text(300),
+    bodyEn: text(300),
+    ctaAz: text(40),
+    ctaEn: text(40),
+    href: linkHref,
+    mediaId: z.preprocess(emptyToNull, z.string().uuid().nullable()).default(null),
+    /** Used when no file is uploaded. */
+    imageUrl: linkHref,
+    tone: z.enum(SPOTLIGHT_TONES).default('blue'),
+    startsAt: optionalDate,
+    endsAt: optionalDate,
+    active: z.boolean().default(true),
+    sortOrder: z.coerce.number().int().min(0).max(999).default(0),
+  })
+  .refine((v) => !v.startsAt || !v.endsAt || v.endsAt > v.startsAt, {
+    path: ['endsAt'],
+    message: 'End must be after start.',
+  });
+export const spotlightUpdateSchema = spotlightInputSchema;
+export type SpotlightInput = z.input<typeof spotlightInputSchema>;
+
+export interface SpotlightItem {
+  id: string;
+  kicker: { az: string; en: string };
+  title: { az: string; en: string };
+  body: { az: string; en: string };
+  cta: { az: string; en: string };
+  href: string;
+  /** Resolved poster: the uploaded file's URL, else imageUrl, else null (tone gradient). */
+  image: string | null;
+  tone: SpotlightTone;
+}
+
+export interface AdminSpotlightItem extends SpotlightItem {
+  mediaId: string | null;
+  imageUrl: string;
+  startsAt: string | null;
+  endsAt: string | null;
+  active: boolean;
+  sortOrder: number;
+  /** active && inside its dates right now. */
+  live: boolean;
+}

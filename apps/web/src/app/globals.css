@@ -40,24 +40,34 @@
   --night-muted: #9ba6b8;
   --night-line: #1d2534;
   --night-glow: #4f8ff7;
+  /* Brand colours of our channels and the spotlight tones (glows only, never text). */
+  --brand-whatsapp: #25d366;
+  --brand-linkedin: #0a66c2;
+  --brand-instagram: #e1306c;
+  --brand-x: #8899a6;
+  --tone-blue: #4f8ff7;
+  --tone-violet: #8b5cf6;
+  --tone-amber: #f59e0b;
+  --tone-rose: #f43f5e;
+  --tone-emerald: #10b981;
   color-scheme: light;
 }
 
 .dark {
-  --canvas: #0c1220;
-  --canvas-2: #0f1626;
-  --surface: #121a2b;
-  --surface-2: #172134;
-  --surface-3: #1e2a40;
-  --fg: #e2e7ef;
-  --fg-muted: #a9b3c3;
-  --fg-subtle: #8a96a8;
-  --line: #222f47;
-  --line-strong: #31415f;
+  --canvas: #07080a;
+  --canvas-2: #0b0c0f;
+  --surface: #101114;
+  --surface-2: #16171b;
+  --surface-3: #1d1f24;
+  --fg: #eff0f2;
+  --fg-muted: #a3a6ad;
+  --fg-subtle: #80848c;
+  --line: #222429;
+  --line-strong: #30333a;
   --field: #55678a;
   --primary: #6e97ea;
   --primary-hover: #a9c1f2;
-  --primary-soft: #16294a;
+  --primary-soft: #111d33;
   --primary-line: #1e3a63;
   --on-primary: #0a0f1a;
   --accent: #a9c1f2;
@@ -86,6 +96,15 @@
   --color-night-muted: var(--night-muted);
   --color-night-line: var(--night-line);
   --color-night-glow: var(--night-glow);
+  --color-brand-whatsapp: var(--brand-whatsapp);
+  --color-brand-linkedin: var(--brand-linkedin);
+  --color-brand-instagram: var(--brand-instagram);
+  --color-brand-x: var(--brand-x);
+  --color-tone-blue: var(--tone-blue);
+  --color-tone-violet: var(--tone-violet);
+  --color-tone-amber: var(--tone-amber);
+  --color-tone-rose: var(--tone-rose);
+  --color-tone-emerald: var(--tone-emerald);
   --color-canvas: var(--canvas);
   --color-canvas-2: var(--canvas-2);
   --color-surface: var(--surface);
@@ -116,10 +135,10 @@
 }
 
 @theme {
-  /* Type: Manrope for everything, JetBrains Mono for small labels (eyebrows, codes), as on
-     strativu.com. Both are self-hosted (@fontsource), so no request leaves our domain. */
+  /* Type: Inter for everything (as on raycast.com), JetBrains Mono for small labels. Both are
+     self-hosted (@fontsource), so no request leaves our domain. */
   --font-sans:
-    'Manrope Variable', Manrope, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   /* Calm scale: headlines lead without shouting, body text gets room to breathe. */
   --text-display: clamp(2.125rem, 1.6rem + 1.6vw, 3.375rem);
@@ -176,8 +195,10 @@
     background-color: var(--color-canvas);
     font-family: var(--font-sans);
     font-size: 1rem;
-    font-weight: 420;
-    line-height: 1.7;
+    font-weight: 400;
+    line-height: 1.65;
+    font-feature-settings: 'cv11', 'ss01';
+    letter-spacing: -0.006em;
     transition: background-color 0.2s ease;
   }
 
@@ -232,7 +253,8 @@ body:has([data-channel-dock]) footer {
 }
 
 @utility font-display {
-  font-weight: 560;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 /* Small uppercase mono label above section titles ("What Strativu is" on strativu.com). */
@@ -247,70 +269,171 @@ body:has([data-channel-dock]) footer {
 
 /* ─── Seasonal decoration (Admin → Site → Seasonal theme) ─────────────────────────────── */
 @keyframes seasonal-in-left {
-  from { transform: translateX(-110%) rotate(-6deg); }
-  to { transform: translateX(-28%) rotate(0deg); }
+  from {
+    transform: translateX(-110%) rotate(-6deg);
+  }
+  to {
+    transform: translateX(-28%) rotate(0deg);
+  }
 }
 @keyframes seasonal-in-right {
-  from { transform: translateX(110%) rotate(6deg); }
-  to { transform: translateX(30%) rotate(0deg); }
+  from {
+    transform: translateX(110%) rotate(6deg);
+  }
+  to {
+    transform: translateX(30%) rotate(0deg);
+  }
 }
 @keyframes seasonal-sway {
-  0%, 100% { rotate: -1.2deg; }
-  50% { rotate: 1.2deg; }
+  0%,
+  100% {
+    rotate: -1.2deg;
+  }
+  50% {
+    rotate: 1.2deg;
+  }
 }
 @keyframes seasonal-fall {
-  from { transform: translate3d(0, -2vh, 0); opacity: 0; }
-  10% { opacity: 1; }
-  to { transform: translate3d(var(--drift, 0), 105vh, 0); opacity: 0.2; }
+  from {
+    transform: translate3d(0, -2vh, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(var(--drift, 0), 105vh, 0);
+    opacity: 0.2;
+  }
 }
 @keyframes seasonal-twinkle {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
 }
 .seasonal-tree-left {
   transform-origin: bottom center;
-  animation: seasonal-in-left 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both, seasonal-sway 6s ease-in-out 1.7s infinite;
+  animation:
+    seasonal-in-left 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both,
+    seasonal-sway 6s ease-in-out 1.7s infinite;
 }
 .seasonal-tree-right {
   transform-origin: bottom center;
-  animation: seasonal-in-right 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s both, seasonal-sway 7s ease-in-out 2s infinite;
+  animation:
+    seasonal-in-right 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s both,
+    seasonal-sway 7s ease-in-out 2s infinite;
 }
-.seasonal-flake { animation: seasonal-fall linear infinite; }
-.seasonal-light { animation: seasonal-twinkle 1.6s ease-in-out infinite; }
-.seasonal-star { animation: seasonal-twinkle 2.4s ease-in-out infinite; }
+.seasonal-flake {
+  animation: seasonal-fall linear infinite;
+}
+.seasonal-light {
+  animation: seasonal-twinkle 1.6s ease-in-out infinite;
+}
+.seasonal-star {
+  animation: seasonal-twinkle 2.4s ease-in-out infinite;
+}
 @media (prefers-reduced-motion: reduce) {
-  .seasonal-flake { display: none; }
+  .seasonal-flake {
+    display: none;
+  }
   .seasonal-tree-left,
   .seasonal-tree-right,
   .seasonal-light,
-  .seasonal-star { animation: none; }
-  .seasonal-tree-left { transform: translateX(-28%); }
-  .seasonal-tree-right { transform: translateX(30%); }
+  .seasonal-star {
+    animation: none;
+  }
+  .seasonal-tree-left {
+    transform: translateX(-28%);
+  }
+  .seasonal-tree-right {
+    transform: translateX(30%);
+  }
 }
 
 /* ─── Night sections (hero + scroll story): dark in both themes ─────────────────────────── */
 @keyframes streak {
-  0% { transform: translateX(-120%); opacity: 0; }
-  15% { opacity: 1; }
-  60% { opacity: 1; }
-  100% { transform: translateX(320%); opacity: 0; }
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(320%);
+    opacity: 0;
+  }
 }
-.light-streak { animation: streak 3.2s cubic-bezier(0.4, 0, 0.2, 1) 0.8s infinite; }
+.light-streak {
+  animation: streak 3.2s cubic-bezier(0.4, 0, 0.2, 1) 0.8s infinite;
+}
 @media (prefers-reduced-motion: reduce) {
-  .light-streak { animation: none; opacity: 0.6; transform: none; }
+  .light-streak {
+    animation: none;
+    opacity: 0.6;
+    transform: none;
+  }
 }
 
-/* Header pill over a night section: swap its tokens to the night palette. */
-html[data-header-tone='night'] .header-pill {
-  --canvas: #0b0f18;
-  --surface: #121826;
-  --surface-2: #161d2c;
-  --surface-3: #1c2436;
-  --fg: #f2f5fa;
-  --fg-muted: #a7b1c2;
-  --fg-subtle: #8a95a8;
-  --line: #222b3c;
-  --line-strong: #2e394d;
-  color: var(--fg);
-  transition: background-color 0.3s, border-color 0.3s;
+/* Spotlight: the active slide's progress bar fills over the slide's duration. */
+@keyframes spot-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.spot-progress {
+  transform-origin: left;
+  animation: spot-progress var(--spot-duration, 7s) linear forwards;
+}
+.spot-paused .spot-progress {
+  animation-play-state: paused;
+}
+@keyframes spot-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.spot-in {
+  animation: spot-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Footer wordmark marquee, as under strativu.com's footer. */
+@keyframes wordmark-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.wordmark-track {
+  animation: wordmark-scroll 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spot-progress {
+    animation: none;
+    transform: scaleX(1);
+  }
+  .spot-in {
+    animation: none;
+  }
+  .wordmark-track {
+    animation: none;
+  }
 }

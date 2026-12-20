@@ -104,6 +104,10 @@ export const AUDIT_ACTIONS = [
   'event_category.create',
   'event_category.update',
   'event_category.delete',
+  'spotlight.create',
+  'spotlight.update',
+  'spotlight.delete',
+  'media.upload',
 ] as const;
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];
 
