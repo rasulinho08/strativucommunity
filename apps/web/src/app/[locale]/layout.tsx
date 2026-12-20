@@ -8,6 +8,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { AuthProvider } from '@/components/auth/AuthProvider';
 import { AnnouncementBar } from '@/components/layout/AnnouncementBar';
+import { HeaderTone } from '@/components/layout/HeaderTone';
 import { SeasonalDecor } from '@/components/layout/SeasonalDecor';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { getSettings } from '@/lib/settings';
@@ -97,6 +98,7 @@ export default async function LocaleLayout({
             <PageViewTracker />
             <AnnouncementBar />
             <SiteHeader />
+            <HeaderTone />
             <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
               {children}
             </main>

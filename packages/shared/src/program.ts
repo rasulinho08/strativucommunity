@@ -54,10 +54,40 @@ export const seasonalSettingsSchema = z.object({
 });
 export type SeasonalSettings = z.output<typeof seasonalSettingsSchema>;
 
+const mediaUrl = z
+  .string()
+  .trim()
+  .max(500)
+  .refine((v) => v === '' || v.startsWith('/') || v.startsWith('https://'), {
+    message: 'Use a site path (/videos/…) or an https URL.',
+  })
+  .default('');
+
+/** One scene of the home page scroll story (Knowledge → Connection → Trust → Ecosystem). */
+export const storySceneSchema = z.object({
+  /** MP4/WebM, muted loop. Empty = the scene's drawn animation. */
+  videoUrl: mediaUrl,
+  /** Still shown while the video loads and for visitors who turn animations off. */
+  posterUrl: mediaUrl,
+});
+export type StoryScene = z.output<typeof storySceneSchema>;
+
+export const STORY_SCENE_KEYS = ['knowledge', 'connection', 'trust', 'ecosystem'] as const;
+
+export const storySettingsSchema = z.object({
+  enabled: z.boolean().default(true),
+  scenes: z
+    .array(storySceneSchema)
+    .length(4)
+    .default(() => STORY_SCENE_KEYS.map(() => ({ videoUrl: '', posterUrl: '' }))),
+});
+export type StorySettings = z.output<typeof storySettingsSchema>;
+
 export const SETTING_SCHEMAS = {
   mentorship: mentorshipSettingsSchema,
   announcement: announcementSettingsSchema,
   seasonal: seasonalSettingsSchema,
+  story: storySettingsSchema,
 } as const;
 export type SettingKey = keyof typeof SETTING_SCHEMAS;
 export const SETTING_KEYS = Object.keys(SETTING_SCHEMAS) as SettingKey[];
@@ -66,6 +96,7 @@ export interface SiteSettings {
   mentorship: MentorshipSettings;
   announcement: AnnouncementSettings;
   seasonal: SeasonalSettings;
+  story: StorySettings;
 }
 
 // ─── Event categories ───────────────────────────────────────────────────────────────────────

@@ -13,6 +13,8 @@ const contentSecurityPolicy = [
   "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
+  // Scroll-story videos: our own files or an https host set in Admin → Site.
+  "media-src 'self' https: blob:",
   "font-src 'self' data:",
   "connect-src 'self'",
   // Calendly booking widget on mentor pages.

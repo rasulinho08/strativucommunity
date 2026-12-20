@@ -43,7 +43,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
-      <div className="mx-auto flex min-h-16 max-w-[72rem] items-center justify-between gap-2 rounded-full border border-line/70 bg-canvas/70 py-1.5 pr-2 pl-5 shadow-1 backdrop-blur-xl supports-[backdrop-filter]:bg-canvas/55 sm:pl-6">
+      <div className="header-pill mx-auto flex min-h-16 max-w-[72rem] items-center justify-between gap-2 rounded-full border border-line/70 bg-canvas/70 py-1.5 pr-2 pl-5 shadow-1 backdrop-blur-xl supports-[backdrop-filter]:bg-canvas/80 sm:pl-6">
         <Link href="/" aria-label={tCommon('logoHomeLabel')} className="shrink-0 rounded-md">
           <Logo height={28} priority className="h-5 w-auto min-[360px]:h-6 sm:h-7" />
         </Link>
@@ -56,7 +56,7 @@ export function SiteHeader() {
           <AuthNav />
         </div>
       </div>
-      <nav aria-label={t('navLabel')} className="mx-auto mt-2 max-w-[72rem] lg:hidden">
+      <nav aria-label={t('navLabel')} className="header-pill mx-auto mt-2 max-w-[72rem] bg-transparent lg:hidden">
         <ul className="flex items-center gap-1 overflow-x-auto px-1 [scrollbar-width:none] min-[480px]:justify-center">
           {navLinks}
         </ul>

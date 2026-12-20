@@ -1,11 +1,13 @@
 'use client';
 
-import type {
-  AnnouncementSettings,
-  MentorshipSettings,
-  SeasonalSettings,
-  SettingKey,
-  SiteSettings,
+import {
+  STORY_SCENE_KEYS,
+  type AnnouncementSettings,
+  type MentorshipSettings,
+  type SeasonalSettings,
+  type SettingKey,
+  type SiteSettings,
+  type StorySettings,
 } from '@strativu/shared';
 import { useTranslations } from 'next-intl';
 import { useRef, useState, type ReactNode } from 'react';
@@ -90,6 +92,12 @@ export function SettingsForms({ initial }: { initial: SiteSettings }) {
   const [a, setA] = useState<AnnouncementSettings>(initial.announcement);
   const [se, setSe] = useState<SeasonalSettings>(initial.seasonal);
   const [m, setM] = useState<MentorshipSettings>(initial.mentorship);
+  const [st, setSt] = useState<StorySettings>(initial.story);
+  const setScene = (i: number, key: 'videoUrl' | 'posterUrl', value: string) =>
+    setSt((x) => ({
+      ...x,
+      scenes: x.scenes.map((sc, j) => (j === i ? { ...sc, [key]: value } : sc)),
+    }));
   const setAnn = <K extends keyof AnnouncementSettings>(k: K, v: AnnouncementSettings[K]) =>
     setA((x) => ({ ...x, [k]: v }));
   const setMen = <K extends keyof MentorshipSettings>(k: K, v: MentorshipSettings[K]) =>
@@ -197,6 +205,35 @@ export function SettingsForms({ initial }: { initial: SiteSettings }) {
           checked={m.feedbackEnabled}
           onChange={(e) => setMen('feedbackEnabled', e.target.checked)}
         />
+      </Section>
+
+      <Section id="s-story" settingKey="story" value={st}>
+        <Checkbox
+          label={t('story.enabled')}
+          checked={st.enabled}
+          onChange={(e) => setSt((x) => ({ ...x, enabled: e.target.checked }))}
+        />
+        {STORY_SCENE_KEYS.map((key, i) => (
+          <fieldset
+            key={key}
+            className="grid gap-4 rounded-control border border-line p-4 sm:grid-cols-2"
+          >
+            <legend className="px-1 text-sm font-semibold">{t(`story.scenes.${key}`)}</legend>
+            <TextField
+              label={t('story.videoUrl')}
+              hint={t('story.videoHint')}
+              value={st.scenes[i]?.videoUrl ?? ''}
+              maxLength={500}
+              onChange={(e) => setScene(i, 'videoUrl', e.target.value)}
+            />
+            <TextField
+              label={t('story.posterUrl')}
+              value={st.scenes[i]?.posterUrl ?? ''}
+              maxLength={500}
+              onChange={(e) => setScene(i, 'posterUrl', e.target.value)}
+            />
+          </fieldset>
+        ))}
       </Section>
 
       <Section id="s-announcement" settingKey="announcement" value={a}>

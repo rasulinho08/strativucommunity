@@ -33,6 +33,13 @@
   --shadow-2: 0 1px 2px #0a0e160d, 0 8px 20px -12px #0a0e162e;
   --shadow-3: 0 1px 3px #0a0e1612, 0 30px 60px -34px #0a0e1659;
   --brand-grad: linear-gradient(120deg, #03c1fd 0%, #0a8beb 45%, #0159c5 100%);
+  --night: #06080e;
+  --night-2: #0b0f18;
+  --night-3: #121826;
+  --night-fg: #f2f5fa;
+  --night-muted: #9ba6b8;
+  --night-line: #1d2534;
+  --night-glow: #4f8ff7;
   color-scheme: light;
 }
 
@@ -72,6 +79,13 @@
  * on-primary on primary ≥ 4.6:1; field border ≥ 3:1 (non-text minimum).
  */
 @theme inline {
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-night-3: var(--night-3);
+  --color-night-fg: var(--night-fg);
+  --color-night-muted: var(--night-muted);
+  --color-night-line: var(--night-line);
+  --color-night-glow: var(--night-glow);
   --color-canvas: var(--canvas);
   --color-canvas-2: var(--canvas-2);
   --color-surface: var(--surface);
@@ -272,4 +286,31 @@ body:has([data-channel-dock]) footer {
   .seasonal-star { animation: none; }
   .seasonal-tree-left { transform: translateX(-28%); }
   .seasonal-tree-right { transform: translateX(30%); }
+}
+
+/* ─── Night sections (hero + scroll story): dark in both themes ─────────────────────────── */
+@keyframes streak {
+  0% { transform: translateX(-120%); opacity: 0; }
+  15% { opacity: 1; }
+  60% { opacity: 1; }
+  100% { transform: translateX(320%); opacity: 0; }
+}
+.light-streak { animation: streak 3.2s cubic-bezier(0.4, 0, 0.2, 1) 0.8s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .light-streak { animation: none; opacity: 0.6; transform: none; }
+}
+
+/* Header pill over a night section: swap its tokens to the night palette. */
+html[data-header-tone='night'] .header-pill {
+  --canvas: #0b0f18;
+  --surface: #121826;
+  --surface-2: #161d2c;
+  --surface-3: #1c2436;
+  --fg: #f2f5fa;
+  --fg-muted: #a7b1c2;
+  --fg-subtle: #8a95a8;
+  --line: #222b3c;
+  --line-strong: #2e394d;
+  color: var(--fg);
+  transition: background-color 0.3s, border-color 0.3s;
 }

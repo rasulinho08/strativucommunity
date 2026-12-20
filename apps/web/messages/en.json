@@ -135,10 +135,12 @@
   },
   "home": {
     "hero": {
-      "title": "Learn, connect and build with Azerbaijan's tech community",
-      "lead": "Strativu Community brings together students, developers, cybersecurity specialists, product builders, founders and mentors who want to do meaningful work together.",
+      "title": "Azerbaijan's tech community",
+      "lead": "Students, developers, security specialists, product builders and founders learn, meet and build together here.",
       "cta": "Join the community",
-      "ctaNote": "Registration takes about a minute."
+      "ctaNote": "Registration takes about a minute.",
+      "announceTitle": "Strativu Mentorship Program",
+      "announceBody": "Book a free session with an experienced mentor"
     },
     "path": {
       "label": "How the community grows: from knowledge to an ecosystem",
@@ -185,13 +187,15 @@
       "mentor": {
         "title": "Mentors",
         "body": "Pass on what you know and help new projects get off the ground."
-      }
+      },
+      "eyebrow": "Who it's for"
     },
     "events": {
       "title": "Upcoming events",
       "emptyTitle": "No events scheduled yet",
       "emptyBody": "We announce new meetups and workshops to members and on our channels.",
-      "all": "See all events"
+      "all": "See all events",
+      "eyebrow": "Events"
     },
     "cta": {
       "title": "Your next project starts with the right people",
@@ -231,6 +235,14 @@
       "allMentors": "All mentors",
       "mentorsEmpty": "We're welcoming our first mentors. Have experience to share with students and juniors?",
       "becomeMentor": "Become a mentor"
+    },
+    "story": {
+      "eyebrow": "How the community works",
+      "title": "From knowledge to an ecosystem, in four steps",
+      "knowledge": "Learn from people who do the work",
+      "connection": "Find your people",
+      "trust": "Ship real things together",
+      "ecosystem": "Turn an idea into a company"
     }
   },
   "signup": {
@@ -954,6 +966,20 @@
           "new_year": "New Year (trees and snow)"
         },
         "snow": "Falling snow"
+      },
+      "story": {
+        "title": "Home page story (scroll)",
+        "lead": "The four scenes on the home page: Knowledge, Connection, Trust, Ecosystem. Without a video, each scene shows its own animation.",
+        "enabled": "Show the story section",
+        "videoUrl": "Video (MP4/WebM)",
+        "videoHint": "/videos/file.mp4 or an https:// address. Muted 10–20 second loop, under 3 MB.",
+        "posterUrl": "Still image (while the video loads)",
+        "scenes": {
+          "knowledge": "1. Knowledge",
+          "connection": "2. Connection",
+          "trust": "3. Trust",
+          "ecosystem": "4. Ecosystem"
+        }
       }
     },
     "eventTypes": {

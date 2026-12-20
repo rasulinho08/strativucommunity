@@ -24,7 +24,7 @@ export async function CommunityPillars() {
 
   return (
     <section aria-labelledby="pillars-title" className="border-t border-line/60">
-      <Container className="flex flex-col gap-12 py-20">
+      <Container className="flex flex-col gap-12 py-24 md:py-28">
         <div className="flex max-w-2xl flex-col gap-4">
           <p className="eyebrow">{t('eyebrow')}</p>
           <h2 id="pillars-title" className="font-display text-title text-balance">
@@ -32,15 +32,18 @@ export async function CommunityPillars() {
           </h2>
           <p className="text-fg-muted">{t('lead')}</p>
         </div>
-        <ul className="grid gap-px overflow-hidden rounded-panel border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid gap-x-10 gap-y-2 sm:grid-cols-2 lg:grid-cols-4">
           {PILLARS.map((pillar, i) => (
             <li
               key={pillar}
-              className="relative flex flex-col gap-3 bg-surface p-6 transition-colors focus-within:bg-surface-2 hover:bg-surface-2"
+              className="group relative flex flex-col gap-3 border-t border-line pt-6 pb-4"
             >
               <span className="font-mono text-xs text-accent">0{i + 1}</span>
               <h3 className="text-lg font-semibold">
-                <Link href={HREF[pillar]} className="after:absolute after:inset-0">
+                <Link
+                  href={HREF[pillar]}
+                  className="after:absolute after:inset-0 group-hover:text-accent"
+                >
                   {t(`${pillar}.title`)}
                 </Link>
               </h3>

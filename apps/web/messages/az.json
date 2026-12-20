@@ -135,10 +135,12 @@
   },
   "home": {
     "hero": {
-      "title": "Azərbaycanın texnologiya icması ilə öyrənin, tanış olun, birlikdə qurun",
-      "lead": "Strativu Community birlikdə dəyərli işlər görmək istəyən tələbələri, proqramçıları, kibertəhlükəsizlik mütəxəssislərini, məhsul yaradanları, təsisçiləri və mentorları bir araya gətirir.",
+      "title": "Azərbaycanın texnologiya icması",
+      "lead": "Tələbələr, proqramçılar, kibertəhlükəsizlik mütəxəssisləri, məhsul yaradanlar və təsisçilər burada öyrənir, tanış olur və birlikdə qurur.",
       "cta": "İcmaya qoşulun",
-      "ctaNote": "Qeydiyyat təxminən bir dəqiqə çəkir."
+      "ctaNote": "Qeydiyyat təxminən bir dəqiqə çəkir.",
+      "announceTitle": "Strativu Mentorship Program",
+      "announceBody": "Təcrübəli mentorlarla ödənişsiz görüş təyin edin"
     },
     "path": {
       "label": "İcma necə böyüyür: bilikdən ekosistemə",
@@ -185,13 +187,15 @@
       "mentor": {
         "title": "Mentorlar",
         "body": "Bildiklərinizi bölüşün və yeni layihələrin ayağa qalxmasına kömək edin."
-      }
+      },
+      "eyebrow": "Kimlər üçün"
     },
     "events": {
       "title": "Qarşıdan gələn tədbirlər",
       "emptyTitle": "Hələ planlaşdırılmış tədbir yoxdur",
       "emptyBody": "Yeni görüş və seminarları üzvlərə və kanallarımızda elan edirik.",
-      "all": "Bütün tədbirlər"
+      "all": "Bütün tədbirlər",
+      "eyebrow": "Tədbirlər"
     },
     "cta": {
       "title": "Növbəti layihəniz doğru insanlarla başlayır",
@@ -231,6 +235,14 @@
       "allMentors": "Bütün mentorlar",
       "mentorsEmpty": "İlk mentorlarımızı qəbul edirik. Tələbələr və juniorlarla bölüşəcək təcrübəniz var?",
       "becomeMentor": "Mentor olun"
+    },
+    "story": {
+      "eyebrow": "İcma necə işləyir",
+      "title": "Bilikdən ekosistemə, dörd addımda",
+      "knowledge": "İşi görənlərdən öyrənin",
+      "connection": "Öz insanlarınızı tapın",
+      "trust": "Birlikdə real nəticə çıxarın",
+      "ecosystem": "İdeyanı şirkətə çevirin"
     }
   },
   "signup": {
@@ -954,6 +966,20 @@
           "new_year": "Yeni il (küknar və qar)"
         },
         "snow": "Yağan qar"
+      },
+      "story": {
+        "title": "Ana səhifə hekayəsi (scroll)",
+        "lead": "Ana səhifədəki dörd səhnə: Bilik, Əlaqə, Etibar, Ekosistem. Video yoxdursa, səhnənin öz animasiyası göstərilir.",
+        "enabled": "Hekayə bölməsini göstər",
+        "videoUrl": "Video (MP4/WebM)",
+        "videoHint": "/videos/fayl.mp4 və ya https:// ünvan. Səssiz, 10–20 saniyəlik döngü, 3 MB-dan az.",
+        "posterUrl": "Şəkil (video yüklənənə qədər)",
+        "scenes": {
+          "knowledge": "1. Bilik",
+          "connection": "2. Əlaqə",
+          "trust": "3. Etibar",
+          "ecosystem": "4. Ekosistem"
+        }
       }
     },
     "eventTypes": {

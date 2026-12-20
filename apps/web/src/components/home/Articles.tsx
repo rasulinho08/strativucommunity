@@ -52,7 +52,7 @@ export function Articles() {
 
   return (
     <section aria-labelledby="articles-title" className="border-t border-line/60">
-      <Container className="flex flex-col gap-8 py-20">
+      <Container className="flex flex-col gap-8 py-24 md:py-28">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <h2 id="articles-title" className="font-display text-title text-balance">
             {t('title')}
