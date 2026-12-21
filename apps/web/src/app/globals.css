@@ -485,3 +485,54 @@ body:has([data-channel-dock]) footer {
     animation: none;
   }
 }
+
+/* Campaign poster stage (home first screen while a campaign is live) */
+.poster-stage {
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 50%;
+  --gy: 30%;
+  --glare: 0;
+}
+.poster-tilt {
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.poster-glare {
+  background: radial-gradient(
+    40% 35% at var(--gx) var(--gy),
+    rgb(255 255 255 / 0.22),
+    transparent 70%
+  );
+  opacity: var(--glare);
+  transition: opacity 0.3s ease;
+}
+@keyframes poster-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.poster-float {
+  animation: poster-float 6s ease-in-out infinite;
+}
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.orbit-spin {
+  animation: orbit-spin 60s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .poster-float,
+  .orbit-spin {
+    animation: none;
+  }
+  .poster-tilt {
+    transform: none;
+  }
+}

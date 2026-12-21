@@ -36,7 +36,7 @@ const FLAKES = Array.from({ length: 28 }, (_, i) => ({
  * Home hero: a static brand-blue glow, a floating glass Strativu mark, an announcement pill, one big line and one button, then a working
  * command bar that lists what's on: spotlight posters, upcoming events, channels and pages.
  */
-export async function HomeHero() {
+export async function HomeHero({ campaign }: { campaign?: React.ReactNode }) {
   const [t, tc, locale, format, settings, live, events] = await Promise.all([
     getTranslations('home'),
     getTranslations('common'),
@@ -144,6 +144,40 @@ export async function HomeHero() {
         }
       : { href: '/mentorship', text: t('palette.pages.mentorship'), badge: t('palette.new') };
 
+  const palette = (
+    <div className="mt-10 w-full text-left md:mt-16">
+      <CommandPalette
+        items={items}
+        labels={{
+          search: t('palette.search'),
+          placeholder: t('palette.placeholder'),
+          groups: {
+            active: t('palette.groups.active'),
+            events: t('palette.groups.events'),
+            channels: t('palette.groups.channels'),
+            pages: t('palette.groups.pages'),
+          },
+          empty: t('palette.empty'),
+          open: t('palette.open'),
+          actions: t('palette.actions'),
+          footer: 'Strativu Community',
+          opensInNewTab: tc('opensInNewTab'),
+        }}
+      />
+    </div>
+  );
+
+  if (campaign) {
+    return (
+      <>
+        {campaign}
+        <section aria-label={t('palette.search')} className="relative isolate">
+          <Container className="pb-24 md:pb-32">{palette}</Container>
+        </section>
+      </>
+    );
+  }
+
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
       {/* Brand glow (static, no blur filter: cheap to paint) */}
@@ -232,26 +266,7 @@ export async function HomeHero() {
           <p className="font-mono text-xs text-fg-subtle">{t('hero.ctaNote')}</p>
         </div>
 
-        <div className="mt-10 w-full text-left md:mt-16">
-          <CommandPalette
-            items={items}
-            labels={{
-              search: t('palette.search'),
-              placeholder: t('palette.placeholder'),
-              groups: {
-                active: t('palette.groups.active'),
-                events: t('palette.groups.events'),
-                channels: t('palette.groups.channels'),
-                pages: t('palette.groups.pages'),
-              },
-              empty: t('palette.empty'),
-              open: t('palette.open'),
-              actions: t('palette.actions'),
-              footer: 'Strativu Community',
-              opensInNewTab: tc('opensInNewTab'),
-            }}
-          />
-        </div>
+        {palette}
       </Container>
     </section>
   );
