@@ -240,6 +240,9 @@ export type SpotlightTone = (typeof SPOTLIGHT_TONES)[number];
 
 const optionalDate = z.preprocess(emptyToNull, z.coerce.date().nullable()).default(null);
 
+/** Extra images per spotlight item, besides the main one. */
+export const MAX_SPOTLIGHT_EXTRA_IMAGES = 11;
+
 export const spotlightInputSchema = z
   .object({
     kickerAz: text(40),
@@ -252,6 +255,8 @@ export const spotlightInputSchema = z
     ctaEn: text(40),
     href: linkHref,
     mediaId: z.preprocess(emptyToNull, z.string().uuid().nullable()).default(null),
+    /** More uploaded images that turn with the main one in the home carousel. */
+    extraMediaIds: z.array(z.string().uuid()).max(MAX_SPOTLIGHT_EXTRA_IMAGES).default([]),
     /** Used when no file is uploaded. */
     imageUrl: linkHref,
     tone: z.enum(SPOTLIGHT_TONES).default('blue'),
@@ -276,6 +281,8 @@ export interface SpotlightItem {
   href: string;
   /** Resolved poster: the uploaded file's URL, else imageUrl, else null (tone gradient). */
   image: string | null;
+  /** Every image to show in the carousel: the main one first, then the extra uploads. */
+  images: string[];
   tone: SpotlightTone;
   /** When the poster leaves the site (ISO), e.g. the application deadline; null = no end date. */
   endsAt: string | null;
@@ -283,6 +290,7 @@ export interface SpotlightItem {
 
 export interface AdminSpotlightItem extends SpotlightItem {
   mediaId: string | null;
+  extraMediaIds: string[];
   imageUrl: string;
   startsAt: string | null;
   active: boolean;

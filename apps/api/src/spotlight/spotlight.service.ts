@@ -23,23 +23,33 @@ export const mediaUrl = (id: string) => `/api/v1/media/${id}`;
 const isLive = (row: SpotlightRow, now: Date) =>
   row.active && (!row.startsAt || row.startsAt <= now) && (!row.endsAt || row.endsAt > now);
 
-const toItem = (row: SpotlightRow): SpotlightItem => ({
-  id: row.id,
-  kicker: { az: row.kickerAz, en: row.kickerEn },
-  title: { az: row.titleAz, en: row.titleEn },
-  body: { az: row.bodyAz, en: row.bodyEn },
-  cta: { az: row.ctaAz, en: row.ctaEn },
-  href: row.href,
-  image: row.mediaId ? mediaUrl(row.mediaId) : row.imageUrl || null,
-  tone: (SPOTLIGHT_TONES as readonly string[]).includes(row.tone)
-    ? (row.tone as SpotlightTone)
-    : 'blue',
-  endsAt: row.endsAt?.toISOString() ?? null,
-});
+const extraIds = (row: SpotlightRow): string[] =>
+  Array.isArray(row.extraMediaIds)
+    ? row.extraMediaIds.filter((v): v is string => typeof v === 'string')
+    : [];
+
+const toItem = (row: SpotlightRow): SpotlightItem => {
+  const image = row.mediaId ? mediaUrl(row.mediaId) : row.imageUrl || null;
+  return {
+    id: row.id,
+    kicker: { az: row.kickerAz, en: row.kickerEn },
+    title: { az: row.titleAz, en: row.titleEn },
+    body: { az: row.bodyAz, en: row.bodyEn },
+    cta: { az: row.ctaAz, en: row.ctaEn },
+    href: row.href,
+    image,
+    images: [...(image ? [image] : []), ...extraIds(row).map(mediaUrl)],
+    tone: (SPOTLIGHT_TONES as readonly string[]).includes(row.tone)
+      ? (row.tone as SpotlightTone)
+      : 'blue',
+    endsAt: row.endsAt?.toISOString() ?? null,
+  };
+};
 
 const toAdmin = (row: SpotlightRow, now = new Date()): AdminSpotlightItem => ({
   ...toItem(row),
   mediaId: row.mediaId,
+  extraMediaIds: extraIds(row),
   imageUrl: row.imageUrl,
   startsAt: row.startsAt?.toISOString() ?? null,
   active: row.active,
@@ -103,12 +113,14 @@ export class SpotlightService {
 
   async create(input: SpotlightInput): Promise<AdminSpotlightItem> {
     await this.assertMedia(input.mediaId);
+    for (const id of input.extraMediaIds) await this.assertMedia(id);
     return toAdmin(await this.prisma.spotlightItem.create({ data: input }));
   }
 
   async update(id: string, input: SpotlightInput): Promise<AdminSpotlightItem> {
     await this.findOrThrow(id);
     await this.assertMedia(input.mediaId);
+    for (const extra of input.extraMediaIds) await this.assertMedia(extra);
     return toAdmin(await this.prisma.spotlightItem.update({ where: { id }, data: input }));
   }
 
@@ -120,6 +132,10 @@ export class SpotlightService {
       if (stillUsed === 0)
         await this.prisma.media.delete({ where: { id: row.mediaId } }).catch(() => undefined);
     }
+    // Extra images belong to this item alone (each is uploaded for it), so they go with it.
+    const extras = extraIds(row);
+    if (extras.length)
+      await this.prisma.media.deleteMany({ where: { id: { in: extras } } }).catch(() => undefined);
     return row;
   }
 

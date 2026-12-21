@@ -1172,7 +1172,11 @@
         "endsAt": "Ends",
         "datesHint": "Baku time. Empty means always.",
         "active": "Active",
-        "sortOrder": "Order"
+        "sortOrder": "Order",
+        "extraImages": "More images",
+        "extraHint": "They turn with the main image in the home page carousel. Choose several at once, up to {max}.",
+        "addImages": "Add images",
+        "removeExtra": "Remove image {n}"
       },
       "save": "Save",
       "create": "Add",
@@ -1183,7 +1187,8 @@
       "imageType": "Upload a JPEG, PNG, WebP, GIF or AVIF image.",
       "imageTooLarge": "The image is over 3.5 MB. Resize it and try again.",
       "previewLive": "Happening now",
-      "previewCta": "Learn more"
+      "previewCta": "Learn more",
+      "extraLimit": "You can add up to {max} more images."
     }
   },
   "channels": {

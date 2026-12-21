@@ -583,6 +583,8 @@ model SpotlightItem {
   mediaId   String?   @map("media_id") @db.Uuid
   media     Media?    @relation(fields: [mediaId], references: [id], onDelete: SetNull)
   imageUrl  String    @default("") @map("image_url") @db.VarChar(500)
+  /// More uploaded images shown with the main one in the home carousel (array of media ids).
+  extraMediaIds Json  @default("[]") @map("extra_media_ids")
   tone      String    @default("blue") @db.VarChar(20)
   startsAt  DateTime? @map("starts_at")
   endsAt    DateTime? @map("ends_at")

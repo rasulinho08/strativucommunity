@@ -1172,7 +1172,11 @@
         "endsAt": "Bitmə",
         "datesHint": "Bakı vaxtı. Boş qalsa həmişə.",
         "active": "Aktivdir",
-        "sortOrder": "Sıra"
+        "sortOrder": "Sıra",
+        "extraImages": "Əlavə şəkillər",
+        "extraHint": "Ana səhifədəki karuseldə əsas şəkillə birlikdə dövr edir. Bir neçəsini birdən seçə bilərsiniz, ən çox {max}.",
+        "addImages": "Şəkil əlavə edin",
+        "removeExtra": "Şəkli silin ({n})"
       },
       "save": "Yadda saxlayın",
       "create": "Əlavə edin",
@@ -1183,7 +1187,8 @@
       "imageType": "Yalnız JPEG, PNG, WebP, GIF və ya AVIF şəkil yükləyin.",
       "imageTooLarge": "Şəkil 3.5 MB-dan böyükdür. Kiçildib yenidən yükləyin.",
       "previewLive": "İndi aktivdir",
-      "previewCta": "Ətraflı"
+      "previewCta": "Ətraflı",
+      "extraLimit": "Ən çox {max} əlavə şəkil yükləmək olar."
     }
   },
   "channels": {

@@ -2,6 +2,7 @@
 
 import {
   MAX_MEDIA_BYTES,
+  MAX_SPOTLIGHT_EXTRA_IMAGES,
   MEDIA_MIME_TYPES,
   SPOTLIGHT_TONES,
   type AdminSpotlightItem,
@@ -39,6 +40,8 @@ type Draft = {
   href: string;
   mediaId: string | null;
   mediaUrl: string | null;
+  /** More uploaded images that turn with the main one on the home page. */
+  extras: { id: string; url: string }[];
   imageUrl: string;
   tone: SpotlightTone;
   startsAt: string;
@@ -59,6 +62,7 @@ const EMPTY: Draft = {
   href: '',
   mediaId: null,
   mediaUrl: null,
+  extras: [],
   imageUrl: '',
   tone: 'blue',
   startsAt: '',
@@ -85,6 +89,7 @@ const toDraft = (item: AdminSpotlightItem): Draft => ({
   href: item.href,
   mediaId: item.mediaId,
   mediaUrl: item.mediaId ? item.image : null,
+  extras: (item.extraMediaIds ?? []).map((id) => ({ id, url: `/api/v1/media/${id}` })),
   imageUrl: item.imageUrl,
   tone: item.tone,
   startsAt: toLocal(item.startsAt),
@@ -104,6 +109,7 @@ const toInput = (d: Draft): SpotlightInput => ({
   ctaEn: d.ctaEn,
   href: d.href,
   mediaId: d.mediaId,
+  extraMediaIds: d.extras.map((x) => x.id),
   imageUrl: d.imageUrl,
   tone: d.tone,
   startsAt: fromLocal(d.startsAt),
@@ -139,6 +145,7 @@ export function SpotlightManager({ initial }: { initial: AdminSpotlightItem[] })
   const [alert, setAlert] = useState<{ tone: 'success' | 'error'; message: string } | null>(null);
   const alertRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  const extraRef = useRef<HTMLInputElement>(null);
 
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setDraft((x) => ({ ...x, [k]: v }));
   const fail = (message: string) => {
@@ -175,6 +182,36 @@ export function SpotlightManager({ initial }: { initial: AdminSpotlightItem[] })
     } finally {
       setUploading(false);
       if (fileRef.current) fileRef.current.value = '';
+    }
+  };
+
+  /** Uploads several files one by one and appends them to the carousel images. */
+  const uploadExtras = async (files: FileList | null) => {
+    if (!files?.length) return;
+    const room = MAX_SPOTLIGHT_EXTRA_IMAGES - draft.extras.length;
+    const picked = Array.from(files).slice(0, Math.max(0, room));
+    if (!picked.length) return fail(t('extraLimit', { max: MAX_SPOTLIGHT_EXTRA_IMAGES }));
+    for (const file of picked) {
+      if (!(MEDIA_MIME_TYPES as readonly string[]).includes(file.type)) return fail(t('imageType'));
+      if (file.size > MAX_MEDIA_BYTES) return fail(t('imageTooLarge'));
+    }
+    setUploading(true);
+    setAlert(null);
+    try {
+      for (const file of picked) {
+        const asset = await adminUploadMedia(file);
+        setDraft((x) => ({ ...x, extras: [...x.extras, { id: asset.id, url: asset.url }] }));
+      }
+      if (files.length > picked.length) fail(t('extraLimit', { max: MAX_SPOTLIGHT_EXTRA_IMAGES }));
+    } catch (error) {
+      if (error instanceof ApiClientError && error.code === 'PAYLOAD_TOO_LARGE')
+        fail(t('imageTooLarge'));
+      else if (error instanceof ApiClientError && error.code === 'UNSUPPORTED_MEDIA_TYPE')
+        fail(t('imageType'));
+      else fail(commonApiErrorMessage(error, tErrors));
+    } finally {
+      setUploading(false);
+      if (extraRef.current) extraRef.current.value = '';
     }
   };
 
@@ -365,6 +402,67 @@ export function SpotlightManager({ initial }: { initial: AdminSpotlightItem[] })
                 inputMode="url"
                 onChange={(e) => set('imageUrl', e.target.value)}
               />
+            ) : null}
+          </fieldset>
+
+          <fieldset className="flex flex-col gap-3">
+            <legend className="mb-2 text-sm font-semibold">{t('fields.extraImages')}</legend>
+            <p className="text-sm text-fg-muted">
+              {t('fields.extraHint', { max: MAX_SPOTLIGHT_EXTRA_IMAGES })}
+            </p>
+            {draft.extras.length ? (
+              <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4">
+                {draft.extras.map((x, i) => (
+                  <li key={x.id} className="relative">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={x.url}
+                      alt=""
+                      className="aspect-[4/5] w-full rounded-lg object-cover ring-1 ring-line-strong"
+                      referrerPolicy="no-referrer"
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setDraft((d) => ({ ...d, extras: d.extras.filter((e) => e.id !== x.id) }))
+                      }
+                      aria-label={t('fields.removeExtra', { n: i + 1 })}
+                      className="absolute -top-2 -right-2 inline-flex size-8 items-center justify-center rounded-full border border-line-strong bg-surface text-fg shadow-1 hover:bg-surface-2"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 20 20"
+                        className="size-3.5"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                      >
+                        <path d="M5 5l10 10M15 5 5 15" />
+                      </svg>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {draft.extras.length < MAX_SPOTLIGHT_EXTRA_IMAGES ? (
+              <div>
+                <input
+                  ref={extraRef}
+                  type="file"
+                  multiple
+                  accept={MEDIA_MIME_TYPES.join(',')}
+                  className="sr-only"
+                  id="spotlight-extra-files"
+                  onChange={(e) => uploadExtras(e.target.files)}
+                />
+                <label
+                  htmlFor="spotlight-extra-files"
+                  className="inline-flex min-h-11 cursor-pointer items-center rounded-control border border-line-strong px-5 text-sm font-semibold hover:bg-surface-2"
+                >
+                  {uploading ? t('fields.uploading') : t('fields.addImages')}
+                </label>
+              </div>
             ) : null}
           </fieldset>
 
