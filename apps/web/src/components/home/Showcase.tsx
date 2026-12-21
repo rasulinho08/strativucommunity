@@ -5,11 +5,11 @@ import { publicApi } from '@/lib/api/public';
 import { SpotlightShowcase } from './SpotlightShowcase';
 
 /**
- * Live campaign at the very top of the home page: the spotlight posters (Admin → Spotlight)
- * cycle on their own beside a countdown to the earliest end date. It renders nothing when no
- * poster with an image is live, so once the campaign ends the home page is back to normal.
+ * The campaign first screen: when spotlight posters with an image are live (Admin → Spotlight),
+ * this replaces the home hero; otherwise it returns null and the usual hero shows. When the
+ * end date passes the API stops returning the posters, so the hero comes back on its own.
  */
-export async function Showcase() {
+export async function getShowcase() {
   const live = await publicApi<SpotlightItem[]>('/spotlight', 60);
   const posters = (live ?? []).filter((s) => s.image);
   const lead = posters[0];
@@ -56,6 +56,7 @@ export async function Showcase() {
       }
       labels={{
         region: t('region'),
+        join: t('join'),
         live: t('live'),
         more: t('more'),
         closesIn: t('closesIn'),

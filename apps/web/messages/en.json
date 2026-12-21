@@ -310,7 +310,8 @@
       "play": "Resume slideshow",
       "slide": "Poster {n} of {total}",
       "live": "Applications open",
-      "more": "About the program"
+      "more": "About the program",
+      "join": "Not a member yet? Join the community"
     }
   },
   "signup": {

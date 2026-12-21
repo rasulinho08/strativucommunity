@@ -310,7 +310,8 @@
       "play": "Avtomatik keçidi davam etdirin",
       "slide": "Poster {n} / {total}",
       "live": "Müraciətlər açıqdır",
-      "more": "Proqram haqqında"
+      "more": "Proqram haqqında",
+      "join": "Hələ üzv deyilsiniz? İcmaya qoşulun"
     }
   },
   "signup": {
