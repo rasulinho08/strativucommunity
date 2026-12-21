@@ -11,7 +11,9 @@ import { SpotlightShowcase } from './SpotlightShowcase';
  */
 export async function getShowcase() {
   const live = await publicApi<SpotlightItem[]>('/spotlight', 60);
-  const posters = (live ?? []).filter((s) => s.image);
+  // Older API responses have no images list; fall back to the single image.
+  const imagesOf = (s: SpotlightItem) => (s.images?.length ? s.images : s.image ? [s.image] : []);
+  const posters = (live ?? []).filter((s) => imagesOf(s).length > 0);
   const lead = posters[0];
   if (!lead) return null;
 
@@ -31,7 +33,9 @@ export async function getShowcase() {
 
   return (
     <SpotlightShowcase
-      slides={posters.map((s) => ({ id: s.id, image: s.image as string, alt: pick(s.title) }))}
+      slides={posters.flatMap((s) =>
+        imagesOf(s).map((image, i) => ({ id: `${s.id}-${i}`, image, alt: pick(s.title) })),
+      )}
       kicker={pick(lead.kicker)}
       title={pick(lead.title)}
       body={pick(lead.body)}
