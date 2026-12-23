@@ -10,6 +10,7 @@ import {
   type SocialChannel,
   type SocialChannelKey,
   type SocialsSettings,
+  type TeamSettings,
 } from '@strativu/shared';
 import { useTranslations } from 'next-intl';
 import { useRef, useState, type ReactNode } from 'react';
@@ -22,6 +23,7 @@ import { TextField } from '@/components/ui/TextField';
 import { useRouter } from '@/i18n/navigation';
 import { adminSaveSettings, ApiClientError } from '@/lib/api';
 import { commonApiErrorMessage, focusSoon } from '@/lib/forms';
+import { TeamFields } from './TeamFields';
 
 function Section<K extends SettingKey>({
   id,
@@ -94,6 +96,7 @@ export function SettingsForms({ initial }: { initial: SiteSettings }) {
   const [a, setA] = useState<AnnouncementSettings>(initial.announcement);
   const [se, setSe] = useState<SeasonalSettings>(initial.seasonal);
   const [m, setM] = useState<MentorshipSettings>(initial.mentorship);
+  const [team, setTeam] = useState<TeamSettings>(initial.team);
   const [so, setSo] = useState<SocialsSettings>(() => ({
     ...initial.socials,
     channels: SOCIAL_CHANNEL_KEYS.map(
@@ -219,6 +222,10 @@ export function SettingsForms({ initial }: { initial: SiteSettings }) {
           checked={m.feedbackEnabled}
           onChange={(e) => setMen('feedbackEnabled', e.target.checked)}
         />
+      </Section>
+
+      <Section id="s-team" settingKey="team" value={team}>
+        <TeamFields value={team} onChange={setTeam} />
       </Section>
 
       <Section id="s-socials" settingKey="socials" value={so}>

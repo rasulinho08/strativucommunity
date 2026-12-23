@@ -108,7 +108,7 @@ export async function HomeHero({ campaign }: { campaign?: React.ReactNode }) {
             {t('hero.lead')}
           </p>
           <div className="flex flex-wrap items-center gap-3">
-            <Link href="/signup" className="home-cta">
+            <Link href="/signup" data-scene-lit className="home-cta">
               {t('hero.cta')}
             </Link>
             <Link href="/mentorship" className="home-cta-quiet">

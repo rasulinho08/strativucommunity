@@ -5,7 +5,7 @@ import { articles } from '@/config/articles';
 import { Link } from '@/i18n/navigation';
 import { publicApi } from '@/lib/api/public';
 import { BlogCarousel, type CarouselPost } from './BlogCarousel';
-import { BlogRing } from './BlogRing';
+import { BlogHelix } from './BlogHelix';
 
 /**
  * Community writing as a card row: published blog posts (incl. Medium/LinkedIn imports),
@@ -54,7 +54,7 @@ export async function Articles() {
   return (
     <>
       <div className="hidden lg:block motion-reduce:hidden">
-        <BlogRing
+        <BlogHelix
           posts={posts.slice(0, 10)}
           title={t('title')}
           all={t('all')}

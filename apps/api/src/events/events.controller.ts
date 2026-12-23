@@ -93,8 +93,8 @@ export class EventsController {
 
   @Get('admin/events')
   @AdminOnly()
-  adminList(@Query() query: PageQuery) {
-    return this.events.adminList(query.page);
+  adminList(@Query() query: PageQuery, @CurrentMember() actor: Member) {
+    return this.events.adminList(query.page, actor);
   }
 
   @Get('admin/events/:id')

@@ -3,7 +3,6 @@
 import { useTranslations } from 'next-intl';
 import { AuthNav } from '@/components/auth/AuthNav';
 import { Logo } from '@/components/brand/Logo';
-import { STRATIVU_URL } from '@/config/channels';
 import { Link, usePathname } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -12,7 +11,7 @@ import { ThemeToggle } from './ThemeToggle';
 const NAV = [
   { href: '/events', key: 'events' },
   { href: '/blog', key: 'blog' },
-  { href: '/mentorship', key: 'mentorship' },
+  { href: '/team', key: 'team' },
 ] as const;
 
 /**
@@ -44,21 +43,9 @@ export function SiteHeader() {
           'bg-canvas/80 supports-[backdrop-filter]:bg-canvas/70',
         )}
       >
-        <div className="flex min-w-0 items-center gap-3">
-          <Link href="/" aria-label={tCommon('logoHomeLabel')} className="shrink-0 rounded-md">
-            <Logo height={30} priority compact />
-          </Link>
-          <a
-            href={STRATIVU_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden min-h-8 items-center gap-1.5 rounded-full border border-line px-2.5 text-xs text-fg-subtle transition-colors hover:border-line-strong hover:text-fg sm:inline-flex"
-          >
-            <Logo variant="strativu" height={12} />
-            {t('byStrativu')}
-            <span className="sr-only">{tCommon('opensInNewTab')}</span>
-          </a>
-        </div>
+        <Link href="/" aria-label={tCommon('logoHomeLabel')} className="shrink-0 rounded-md">
+          <Logo height={30} priority compact short />
+        </Link>
         <nav aria-label={t('navLabel')} className="hidden justify-self-center lg:block">
           <ul className="flex items-center gap-2">{navLinks}</ul>
         </nav>

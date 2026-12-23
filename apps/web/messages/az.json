@@ -47,7 +47,8 @@
     "mentorship": "Mentorluq",
     "about": "Haqqımızda",
     "accountMenu": "Hesab menyusu",
-    "byStrativu": "by Strativu"
+    "byStrativu": "by Strativu",
+    "team": "Komanda"
   },
   "languageSwitcher": {
     "label": "Dil",
@@ -316,29 +317,30 @@
       "join": "Hələ üzv deyilsiniz? İcmaya qoşulun"
     },
     "manifesto": "Kod yazmağı tək öyrənmək olar. Amma mentoru, komandanı və ilk istifadəçini yalnız insanların arasında tapırsınız. Strativu Community o insanları bir araya gətirir.",
-    "mentorSteps": {
-      "title": "Mentorunuzla üç addımda görüşün",
-      "cta": "Mentorlara baxın",
-      "become": "Mentor olun",
-      "steps": {
-        "pick": {
-          "title": "Mentor seçin",
-          "body": "İxtisasına, təcrübəsinə və kömək etdiyi mövzulara baxıb özünüzə uyğun olanı seçin."
+    "seat": {
+      "title": "Sizin də yeriniz var",
+      "body": "Qeydiyyat təxminən bir dəqiqə çəkir.",
+      "button": "İcmaya qoşulun"
+    },
+    "programs": {
+      "title": "Burada nə edə bilərsiniz",
+      "items": {
+        "events": {
+          "title": "Tədbirlərə gəlin",
+          "body": "Bakıda və onlayn keçirilən görüşlər, workshoplar və hackathonlar.",
+          "cta": "Tədbirlərə baxın"
         },
-        "book": {
-          "title": "Vaxt götürün",
-          "body": "Təqvimdən uyğun saatı seçin və mövzunuzu yazın. Görüş linki e-poçtunuza gəlir."
+        "mentorship": {
+          "title": "Mentorla danışın",
+          "body": "Proqramdan özünüzə uyğun mentoru seçin, vaxt götürün və suallarınızı verin.",
+          "cta": "Mentorlara baxın"
         },
-        "meet": {
-          "title": "Görüşün və rəy yazın",
-          "body": "Görüşdən sonra yazdığınız qısa rəy növbəti iştirakçıya düzgün mentor seçməkdə kömək edir."
+        "blog": {
+          "title": "Yazın və paylaşın",
+          "body": "Öyrəndiyinizi məqaləyə çevirin, icma bloqunda öz adınızla çıxsın.",
+          "cta": "Bloqu oxuyun"
         }
       }
-    },
-    "seat": {
-      "title": "Bir nəfər çatmır. O sizsiniz.",
-      "body": "Qeydiyyat təxminən bir dəqiqə çəkir.",
-      "button": "Yerinizi tutun"
     }
   },
   "signup": {
@@ -1143,6 +1145,22 @@
           "instagram": "Instagram",
           "x": "X"
         }
+      },
+      "team": {
+        "title": "Komanda səhifəsi",
+        "lead": "/team səhifəsindəki insanlar. Şəkil yoxdursa, kartda adın baş hərfləri görünür.",
+        "person": "Yeni üzv",
+        "name": "Ad və soyad",
+        "roleAz": "Vəzifə (Azərbaycanca)",
+        "roleEn": "Vəzifə (İngiliscə)",
+        "photo": "Şəkil seçin",
+        "uploading": "Yüklənir…",
+        "removePhoto": "Şəkli götürün",
+        "photoInvalid": "JPEG, PNG, WebP və ya GIF seçin, 3.5 MB-a qədər.",
+        "up": "Yuxarı",
+        "down": "Aşağı",
+        "remove": "Siyahıdan çıxarın",
+        "add": "Üzv əlavə edin"
       }
     },
     "eventTypes": {
@@ -1387,9 +1405,7 @@
         {
           "id": "data",
           "title": "Nə toplayırıq",
-          "paragraphs": [
-            "Hər funksiya üçün yalnız lazım olanı toplayırıq:"
-          ],
+          "paragraphs": ["Hər funksiya üçün yalnız lazım olanı toplayırıq:"],
           "items": [
             "Hesab: adınız, e-poçt ünvanınız, sahəniz (məsələn, tələbə və ya proqramçı), maraqlarınız, əlaqə dili, şərtlərə razılıq verdiyiniz vaxt və sayta gəldiyiniz keçidin kampaniya teqləri (utm_source, utm_medium, utm_campaign). Şifrəniz yalnız argon2id hash kimi saxlanır; biz onu oxuya bilmirik.",
             "İcma profili: əlavə etməyi seçdiyiniz istifadəçi adı, başlıq, bioqrafiya, şəhər, bacarıqlar və keçidlər, həmçinin onları kimin görə biləcəyi (hamı, üzvlər və ya yalnız siz).",
@@ -1466,9 +1482,7 @@
         {
           "id": "rights",
           "title": "Hüquqlarınız",
-          "paragraphs": [
-            "İstənilən vaxt:"
-          ],
+          "paragraphs": ["İstənilən vaxt:"],
           "items": [
             "profil səhifənizdə məlumatlarınıza baxa və onları düzəldə bilərsiniz;",
             "hesabınızı və onun məlumatlarını profil səhifənizdən özünüz silə bilərsiniz;",
@@ -1503,9 +1517,7 @@
         {
           "id": "contact",
           "title": "Əlaqə",
-          "paragraphs": [
-            "Strativu, Bakı, Azərbaycan — contact@strativu.com"
-          ]
+          "paragraphs": ["Strativu, Bakı, Azərbaycan — contact@strativu.com"]
         }
       ]
     },
@@ -1599,9 +1611,7 @@
         {
           "id": "contact",
           "title": "Əlaqə",
-          "paragraphs": [
-            "Şərtlərlə bağlı suallar: contact@strativu.com"
-          ]
+          "paragraphs": ["Şərtlərlə bağlı suallar: contact@strativu.com"]
         }
       ]
     },
@@ -1614,12 +1624,7 @@
           "id": "what",
           "title": "Brauzerinizdə nə saxlayırıq",
           "table": {
-            "head": [
-              "Ad",
-              "Növ",
-              "Məqsəd",
-              "Müddət"
-            ],
+            "head": ["Ad", "Növ", "Məqsəd", "Müddət"],
             "rows": [
               [
                 "strativu_session",
@@ -1672,9 +1677,7 @@
         {
           "id": "contact",
           "title": "Əlaqə",
-          "paragraphs": [
-            "contact@strativu.com"
-          ]
+          "paragraphs": ["contact@strativu.com"]
         }
       ]
     }
@@ -1732,7 +1735,12 @@
     "host": "Təşkilatçı",
     "attendance": "İştirak",
     "seats": "{capacity} yerdən {registered}-i tutulub",
-    "waitlistCount": "Gözləmə siyahısında {count} nəfər"
+    "waitlistCount": "Gözləmə siyahısında {count} nəfər",
+    "program": {
+      "title": "Mentorluq proqramı",
+      "body": "Təcrübəli mentor seçin və təkbətək görüş üçün vaxt götürün.",
+      "cta": "Mentorlara baxın"
+    }
   },
   "mentors": {
     "eyebrow": "Mentorluq",
@@ -2357,5 +2365,16 @@
     },
     "channelsTitle": "İcmanı izləyin",
     "email": "Və ya birbaşa {email} ünvanına yazın."
+  },
+  "team": {
+    "metaTitle": "Komanda",
+    "metaDescription": "Strativu Community-ni quran insanlar.",
+    "title": "Bizi tanıyın",
+    "hint": "Yaxından baxmaq üçün karta toxunun",
+    "close": "Bağlayın",
+    "belief": "Biz gənc komandayıq. Tapşırığı bitirməklə kifayətlənmirik, nəticəyə cavabdehik. Hər gün öyrənirik və öyrəndiyimizi sizinlə bölüşürük.",
+    "ctaTitle": "Növbəti tanışlıq sizinlə olsun",
+    "ctaBody": "Qeydiyyat təxminən bir dəqiqə çəkir.",
+    "ctaButton": "İcmaya qoşulun"
   }
 }

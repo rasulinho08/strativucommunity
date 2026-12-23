@@ -4,7 +4,7 @@ import { Articles } from '@/components/home/Articles';
 import { HomeHero } from '@/components/home/HomeHero';
 import { HomePalette } from '@/components/home/HomePalette';
 import { Manifesto } from '@/components/home/Manifesto';
-import { MentorSteps } from '@/components/home/MentorSteps';
+import { Programs } from '@/components/home/Programs';
 import { SeatCta } from '@/components/home/SeatCta';
 import { getShowcase } from '@/components/home/Showcase';
 import { JoinAndEvents } from '@/components/home/JoinAndEvents';
@@ -28,22 +28,25 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   setRequestLocale(locale);
   // A live campaign takes over the first screen; without one the usual hero shows.
   const [campaign, t] = await Promise.all([getShowcase(), getTranslations('home')]);
-  const steps = (['pick', 'book', 'meet'] as const).map((key) => ({
+  const steps = (
+    [
+      ['events', '/events'],
+      ['mentorship', '/mentorship'],
+      ['blog', '/blog'],
+    ] as const
+  ).map(([key, href]) => ({
     key,
-    title: t(`mentorSteps.steps.${key}.title`),
-    body: t(`mentorSteps.steps.${key}.body`),
+    href,
+    title: t(`programs.items.${key}.title`),
+    body: t(`programs.items.${key}.body`),
+    cta: t(`programs.items.${key}.cta`),
   }));
 
   return (
     <SceneStage>
       <HomeHero campaign={campaign} />
       <Manifesto text={t('manifesto')} />
-      <MentorSteps
-        title={t('mentorSteps.title')}
-        steps={steps}
-        cta={t('mentorSteps.cta')}
-        become={t('mentorSteps.become')}
-      />
+      <Programs title={t('programs.title')} steps={steps} />
       <JoinAndEvents />
       <HomePalette />
       <Articles />

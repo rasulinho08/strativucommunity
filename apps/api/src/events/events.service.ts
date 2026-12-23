@@ -273,7 +273,10 @@ export class EventsService {
     };
   }
 
-  async adminList(page: number): Promise<{
+  async adminList(
+    page: number,
+    viewer: Member,
+  ): Promise<{
     items: AdminEvent[];
     page: number;
     pageSize: number;
@@ -288,9 +291,8 @@ export class EventsService {
         take: ADMIN_PAGE_SIZE,
       }),
     ]);
-    const admin = { id: '', role: 'admin' } as Member;
     return {
-      items: await Promise.all(rows.map((row) => this.toAdmin(row, admin))),
+      items: await Promise.all(rows.map((row) => this.toAdmin(row, viewer))),
       page,
       pageSize: ADMIN_PAGE_SIZE,
       total,

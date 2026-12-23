@@ -123,6 +123,7 @@ describe('spotlight and media (e2e)', () => {
       'instagram',
       'x',
     ]);
+    expect(settings.team.members.length).toBeGreaterThan(0);
     await admin
       .put('/api/v1/admin/settings/socials')
       .send({

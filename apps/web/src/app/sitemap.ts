@@ -11,6 +11,7 @@ const PAGES = [
   '',
   '/events',
   '/mentorship',
+  '/team',
   '/mentors',
   '/members',
   '/leaderboard',

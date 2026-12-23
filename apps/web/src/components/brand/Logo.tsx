@@ -15,6 +15,8 @@ interface LogoProps {
   variant?: 'lockup' | 'mark' | 'strativu';
   /** lockup only: hide the wordmark on phones (below the sm breakpoint). */
   compact?: boolean;
+  /** lockup only: "Strativu" without "Community" (site header). */
+  short?: boolean;
 }
 
 /**
@@ -33,6 +35,7 @@ export function Logo({
   priority = false,
   variant = 'lockup',
   compact = false,
+  short = false,
 }: LogoProps) {
   const src = variant === 'strativu' ? strativuMark : communityMark;
   const width = Math.round((src.width / src.height) * height);
@@ -60,7 +63,7 @@ export function Logo({
         )}
         style={{ fontSize: Math.round(height * 0.62) }}
       >
-        Strativu <span className="text-accent">Community</span>
+        Strativu{short ? null : <span className="text-accent"> Community</span>}
       </span>
     </span>
   );

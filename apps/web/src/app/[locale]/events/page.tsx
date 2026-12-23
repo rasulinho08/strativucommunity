@@ -83,6 +83,19 @@ export default async function EventsPage({
         </nav>
       </header>
 
+      <Link
+        href="/mentorship"
+        className="group flex flex-col gap-2 rounded-panel bg-primary p-6 text-on-primary sm:flex-row sm:items-center sm:justify-between sm:gap-8"
+      >
+        <span className="flex flex-col gap-1">
+          <span className="text-heading font-semibold">{t('program.title')}</span>
+          <span>{t('program.body')}</span>
+        </span>
+        <span className="shrink-0 font-semibold underline underline-offset-4">
+          {t('program.cta')}
+        </span>
+      </Link>
+
       {list === null ? (
         <p role="status" className="rounded-panel border border-line p-8 text-center text-fg-muted">
           {t('unavailable')}

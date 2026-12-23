@@ -23,12 +23,13 @@ import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.j
 import mark from './mark-geometry.json';
 
 /**
- * The community mark as thirteen solid 3D pieces (traced from the logo), posed by scroll.
+ * The community mark as one solid 3D object that travels down the page with the reader.
  *
  * The page marks sections with data-scene="<name>" and, inside each, one element with
  * data-scene-anchor. The mark is drawn over that anchor, so layout stays in CSS. A section
- * holds its pose while it is centred (or, for tall sections with a sticky child, from top to
- * bottom); between two sections the pieces move from one arrangement to the next.
+ * holds the mark while it is centred (or, for tall sections with a sticky child, from top to
+ * bottom); between two sections it leaves one anchor, makes a full turn and drops into the
+ * next. It never comes apart: scroll moves and turns the whole mark only.
  *
  * World units are CSS pixels / 100, so an anchor's rectangle maps straight to a position.
  */
@@ -41,37 +42,13 @@ const TOP = new Color('#12d3ff');
 const MID = new Color('#0592ff');
 const LOW = new Color('#0a3cff');
 
-type SceneName = 'hero' | 'path' | 'mentor' | 'events' | 'none' | 'cta';
-
-interface Pose {
-  x: number;
-  y: number;
-  z: number;
-  rx: number;
-  ry: number;
-  rz: number;
-  s: number;
-}
-
-interface Piece {
-  name: string;
-  mesh: Mesh;
-  home: { x: number; y: number };
-  now: Pose;
-}
+/** none: the section shows no mark (it waits, shrunk away). */
+type SceneName = 'hero' | 'path' | 'programs' | 'events' | 'mark' | 'none' | 'cta';
 
 interface Stage {
   el: HTMLElement;
   anchor: HTMLElement;
   name: SceneName;
-}
-
-interface Frame {
-  time: number;
-  /** Half the viewport in group units, for arrangements that fill the screen. */
-  halfW: number;
-  halfH: number;
-  joined: number;
 }
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -91,17 +68,13 @@ function paint(geometry: BufferGeometry, offsetY: number) {
   geometry.setAttribute('color', new BufferAttribute(colors, 3));
 }
 
-function buildPieces(material: MeshPhysicalMaterial): Piece[] {
-  const pieces: Piece[] = [];
-  const add = (name: string, geometry: BufferGeometry, x: number, y: number) => {
+function buildMark(material: MeshPhysicalMaterial): Group {
+  const body = new Group();
+  const add = (geometry: BufferGeometry, x: number, y: number) => {
     paint(geometry, y);
-    pieces.push({
-      name,
-      mesh: new Mesh(geometry, material),
-      home: { x, y },
-      // They arrive from a loose ring around their place.
-      now: { x: x * 2.6, y: y * 2.6, z: 1.5, rx: 1.4, ry: -1.8, rz: 0.8, s: 0.05 },
-    });
+    const mesh = new Mesh(geometry, material);
+    mesh.position.set(x, y, 0);
+    body.add(mesh);
   };
   for (const plate of mark.plates) {
     const points: Vector2[] = [];
@@ -127,97 +100,26 @@ function buildPieces(material: MeshPhysicalMaterial): Piece[] {
     raw.translate(0, 0, -DEPTH / 2);
     const geometry = toCreasedNormals(raw, 0.7);
     if (geometry !== raw) raw.dispose();
-    add(plate.name, geometry, cx, cy);
+    add(geometry, cx, cy);
   }
-  for (const head of mark.heads) add(head.name, new SphereGeometry(head.r, 40, 28), head.x, head.y);
-  return pieces;
+  for (const head of mark.heads) add(new SphereGeometry(head.r, 40, 28), head.x, head.y);
+  return body;
 }
 
-const HIDDEN: Pose = { x: 0, y: 0, z: -2, rx: 0, ry: 1.2, rz: 0, s: 0.001 };
-
-function pose(name: SceneName, piece: Piece, i: number, n: number, p: number, f: Frame): Pose {
-  const { x, y } = piece.home;
-  const at = (over: Partial<Pose>): Pose => ({ x, y, z: 0, rx: 0, ry: 0, rz: 0, s: 1, ...over });
-  switch (name) {
-    case 'hero':
-      return at({});
-
-    // Everyone on their own: the pieces drift in a wide ring around the sentence.
-    case 'path': {
-      const a = (i / n) * Math.PI * 2 + 0.35 + p * 0.55;
-      const near = (i % 3) - 1;
-      return at({
-        x: Math.cos(a) * f.halfW * 0.92,
-        y: Math.sin(a) * f.halfH * 0.86,
-        z: near * 0.9 + Math.sin(p * 3 + i) * 0.35,
-        rx: Math.sin(i * 1.7) * 0.9 + p * 1.6,
-        ry: Math.cos(i * 2.3) * 0.9 + p * 2.2 + Math.sin(f.time * 0.3 + i) * 0.15,
-        rz: (i % 4) * 0.5 - p,
-        s: piece.name.startsWith('arc') ? 0.42 : 0.74 + near * 0.16,
-      });
-    }
-
-    // Mentor and participant: two spheres circle each other and meet as the steps advance.
-    case 'mentor': {
-      const gap = mix(1.12, 0.372, ease(p));
-      const a = 0.5 + p * Math.PI * 1.25 + Math.sin(f.time * 0.4) * 0.08;
-      if (piece.name === 'headC')
-        return at({ x: Math.cos(a) * gap * 0.42, y: Math.sin(a) * gap * 0.42, z: 0.15, s: 2.6 });
-      if (piece.name === 'headL')
-        return at({
-          x: -Math.cos(a) * gap * 0.86,
-          y: -Math.sin(a) * gap * 0.86,
-          z: 0.05,
-          s: 1.95,
-        });
-      if (piece.name === 'arcTop') return at({ rz: 0.9 - p * 0.9, ry: 0.35, s: 1.02 });
-      if (piece.name === 'arcBottom') return at({ rz: 0.9 - p * 0.9, ry: 0.35, s: 1.02 });
-      return HIDDEN;
-    }
-
-    // People gathering: inside the circle, the three of them keep coming together.
-    case 'events': {
-      if (piece.name.startsWith('arc')) return at({ s: 0.98 });
-      const seat = ['headC', 'headL', 'headR'].indexOf(piece.name);
-      if (seat < 0) return HIDDEN;
-      const a = f.time * 0.28 + (seat * Math.PI * 2) / 3;
-      const r = 0.43 + Math.cos(f.time * 0.8) * 0.15;
-      return at({
-        x: Math.cos(a) * r,
-        y: Math.sin(a) * r,
-        z: Math.sin(a * 2) * 0.12,
-        s: [1.35, 1.65, 1.65][seat],
-      });
-    }
-
-    // One person stands outside the circle until the visitor reaches for the button; then
-    // they step over the front into the empty seat.
-    case 'cta': {
-      if (piece.name !== 'headC') return at({});
-      const j = f.joined;
-      return at({
-        x: mix(1.3, x, j),
-        y:
-          mix(-0.72 + Math.abs(Math.sin(f.time * 2.2)) * 0.08, y, j) +
-          Math.sin(clamp(j) * Math.PI) * 0.2,
-        z: Math.sin(clamp(j) * Math.PI) * 0.7,
-      });
-    }
-
-    default:
-      return HIDDEN;
-  }
-}
+/** Resting tilt per section, radians: [x, y, z]. */
+const TILT: Record<SceneName, [number, number, number]> = {
+  hero: [0, 0, 0],
+  path: [0, 0, 0],
+  programs: [0.05, -0.3, 0],
+  events: [0.12, 0.45, -0.1],
+  mark: [0, 0.25, 0.08],
+  none: [0, 0, 0],
+  cta: [0, 0, 0],
+};
 
 /** How large the mark is drawn relative to its anchor's shorter side. */
-const FILL: Record<SceneName, number> = {
-  hero: 0.47,
-  path: 0.4,
-  mentor: 0.46,
-  events: 0.46,
-  none: 0.4,
-  cta: 0.42,
-};
+const FILL = 0.46;
+const TURN = Math.PI * 2;
 
 export interface MarkScene {
   dispose(): void;
@@ -254,10 +156,12 @@ export function createMarkScene(
     metalness: 0.3,
     clearcoat: 1,
     clearcoatRoughness: 0.12,
+    emissive: new Color('#0a7bff'),
+    emissiveIntensity: 0,
   });
-  const pieces = buildPieces(material);
+  const body = buildMark(material);
   const group = new Group();
-  group.add(...pieces.map((p) => p.mesh));
+  group.add(body);
   scene.add(group);
 
   const camera = new PerspectiveCamera(FOV, 1, 1, 200);
@@ -285,7 +189,6 @@ export function createMarkScene(
     name: el.dataset.scene as SceneName,
   }));
 
-  const coarse = window.matchMedia('(pointer: coarse)').matches;
   const pointer = { x: 0, y: 0 };
   const look = { x: 0, y: 0 };
   const onPointer = (e: PointerEvent) => {
@@ -295,7 +198,7 @@ export function createMarkScene(
   };
   window.addEventListener('pointermove', onPointer, { passive: true });
 
-  /** Which two stages we are between, how far, and each one's own progress. */
+  /** Which two stages we are between, how far, and the progress inside the first. */
   const locate = () => {
     const vh = window.innerHeight;
     // Sections hidden at this screen size have no height; skip them.
@@ -313,13 +216,13 @@ export function createMarkScene(
       const s = spans[i]!;
       if (s.start > 0) {
         const prev = spans[i - 1];
-        if (!prev) return { a: s, b: s, t: 0, pa: 0, pb: 0 };
+        if (!prev) return { a: s, b: s, t: 0, p: 0, index: 0 };
         const t = clamp(-prev.end / Math.max(1, s.start - prev.end));
-        return { a: prev, b: s, t: ease(clamp((t - 0.12) / 0.76)), pa: 1, pb: 0 };
+        return { a: prev, b: s, t: ease(clamp((t - 0.12) / 0.76)), p: 1, index: i - 1 };
       }
       if (s.end >= 0 || i === last) {
         const p = s.end === s.start ? 1 : clamp(-s.start / (s.end - s.start));
-        return { a: s, b: s, t: 0, pa: p, pb: p };
+        return { a: s, b: s, t: 0, p, index: i };
       }
     }
     return null;
@@ -330,80 +233,71 @@ export function createMarkScene(
     return {
       x: (r.left + r.width / 2 - width / 2) / UNIT,
       y: -(r.top + r.height / 2 - height / 2) / UNIT,
-      s: (Math.min(r.width, r.height, height) * FILL[stage.name]) / UNIT,
+      s: (Math.min(r.width, r.height, height) * FILL) / UNIT,
     };
   };
 
   let raf = 0;
   let last = performance.now();
   let time = 0;
-  let joined = 0;
-  let velocity = 0;
-  let dwell = 0;
   let drawnEmpty = false;
   let ready = false;
+  // Smoothed turn, size and light, so quick scrolling still reads as one heavy object.
+  const now = { x: 0, y: -1.6, z: 0, s: 0, glow: 0 };
 
-  const tick = (now: number) => {
+  const tick = (stamp: number) => {
     raf = requestAnimationFrame(tick);
-    const dt = Math.min(0.05, (now - last) / 1000);
-    last = now;
+    const dt = Math.min(0.05, (stamp - last) / 1000);
+    last = stamp;
     time += dt;
     const where = locate();
     if (!where) return;
-    const { a, b, t, pa, pb } = where;
-    const current = t > 0.5 ? b.stage : a.stage;
+    const { a, b, t, p, index } = where;
+    const na = a.stage.name;
+    const nb = b.stage.name;
 
-    // Touch has no hover: the seat fills shortly after arriving at the section.
-    dwell = current.name === 'cta' && (t === 0 || t > 0.95) ? dwell + dt : 0;
-
-    // Spring for the person who takes the empty seat.
-    const cta = stages.find((s) => s.name === 'cta');
-    const wants = cta && (cta.el.dataset.joined === 'true' || (coarse && dwell > 0.9)) ? 1 : 0;
-    velocity += ((wants - joined) * 130 - velocity * 13) * dt;
-    joined += velocity * dt;
-
-    // Sections without the mark lend no position: the pieces shrink away where they are.
-    const from = place(a.stage.name === 'none' ? b.stage : a.stage);
-    const to = place(b.stage.name === 'none' ? a.stage : b.stage);
-    group.position.set(mix(from.x, to.x, t), mix(from.y, to.y, t), 0);
-    const size = mix(from.s, to.s, t);
-    group.scale.setScalar(size);
+    // Sections without the mark lend no position: it shrinks away where it is.
+    const from = place(na === 'none' ? b.stage : a.stage);
+    const to = place(nb === 'none' ? a.stage : b.stage);
+    // It hops: up and out of one place, then down into the next.
+    const hop = Math.sin(t * Math.PI) * 0.5;
+    group.position.set(mix(from.x, to.x, t), mix(from.y, to.y, t) + hop, 0);
+    const size = Math.max(0.001, mix(na === 'none' ? 0 : from.s, nb === 'none' ? 0 : to.s, t));
 
     look.x += (pointer.x - look.x) * Math.min(1, dt * 4);
     look.y += (pointer.y - look.y) * Math.min(1, dt * 4);
-    const calm = (n: SceneName) => (n === 'path' ? 0.25 : 1);
-    const amount = mix(calm(a.stage.name), calm(b.stage.name), t);
-    group.rotation.y = (look.x * 0.42 + Math.sin(time * 0.5) * 0.2) * amount;
-    group.rotation.x = (look.y * 0.26 + Math.cos(time * 0.4) * 0.05) * amount;
 
-    const frame: Frame = {
-      time,
-      halfW: width / UNIT / 2 / size,
-      halfH: height / UNIT / 2 / size,
-      joined,
-    };
-    // Slower while the mark first assembles, then close behind the scroll.
-    const follow = 1 - Math.exp(-dt * mix(2.2, 9, clamp((time - 0.6) / 1.4)));
-    let visible = false;
-    pieces.forEach((piece, i) => {
-      const from = pose(a.stage.name, piece, i, pieces.length, pa, frame);
-      const to = t > 0 ? pose(b.stage.name, piece, i, pieces.length, pb, frame) : from;
-      const now = piece.now;
-      for (const k of ['x', 'y', 'z', 'rx', 'ry', 'rz', 's'] as const)
-        now[k] += (mix(from[k], to[k], t) - now[k]) * follow;
-      piece.mesh.visible = now.s > 0.02;
-      visible ||= piece.mesh.visible;
-      piece.mesh.position.set(now.x, now.y, now.z);
-      piece.mesh.rotation.set(now.rx, now.ry, now.rz);
-      piece.mesh.scale.setScalar(now.s);
-    });
-    // Nothing on screen (blog, channels, footer): clear once, then stay idle.
-    const reach = size * 1.6 * UNIT;
+    // One full turn per move; inside "programs" one more per step, resting at each.
+    let turn = (index + t) * TURN;
+    const steps = stages.filter((s, i) => s.name === 'programs' && i < index).length * 2;
+    const inside = na === 'programs' ? Math.min(2, p * 3) : 0;
+    const step = Math.min(1, Math.floor(inside));
+    turn += (steps + step + ease(clamp((inside - step - 0.72) / 0.28))) * TURN;
+
+    const tilt = (k: 0 | 1 | 2) => mix(TILT[na][k], TILT[nb][k], t);
+    const follow = 1 - Math.exp(-dt * 8);
+    now.y += (turn + tilt(1) + look.x * 0.45 + Math.sin(time * 0.5) * 0.16 - now.y) * follow;
+    now.x += (tilt(0) + look.y * 0.28 + Math.cos(time * 0.4) * 0.05 - now.x) * follow;
+    now.z += (tilt(2) - now.z) * follow;
+    now.s += (size - now.s) * (1 - Math.exp(-dt * (time < 1.2 ? 4 : 14)));
+
+    // It lights up while the visitor reaches for a button that asks for it.
+    const lit = root.querySelector('[data-scene-lit]:hover, [data-scene-lit]:focus-visible')
+      ? 1
+      : 0;
+    now.glow += (lit - now.glow) * Math.min(1, dt * 7);
+    material.emissiveIntensity = now.glow * 0.35;
+
+    body.rotation.set(now.x, now.y, now.z);
+    group.scale.setScalar(now.s * (1 + now.glow * 0.06));
+
+    // Off screen (blog, footer): clear once, then stay idle.
+    const reach = now.s * 1.3 * UNIT;
     const cy = height / 2 - group.position.y * UNIT;
-    const onScreen = visible && (current.name === 'path' || (cy > -reach && cy < height + reach));
+    const onScreen = now.s > 0.01 && cy > -reach && cy < height + reach;
     if (onScreen || !drawnEmpty) renderer.render(scene, camera);
     drawnEmpty = !onScreen;
-    if (!ready && (onScreen || current.name === 'none')) {
+    if (!ready && (onScreen || na === 'none')) {
       ready = true;
       onReady();
     }
@@ -424,7 +318,7 @@ export function createMarkScene(
       observer.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('pointermove', onPointer);
-      pieces.forEach((p) => p.mesh.geometry.dispose());
+      body.children.forEach((child) => (child as Mesh).geometry.dispose());
       material.dispose();
       environment.dispose();
       room.dispose();

@@ -47,7 +47,8 @@
     "mentorship": "Mentorship",
     "about": "About",
     "accountMenu": "Account menu",
-    "byStrativu": "by Strativu"
+    "byStrativu": "by Strativu",
+    "team": "Team"
   },
   "languageSwitcher": {
     "label": "Language",
@@ -316,29 +317,30 @@
       "join": "Not a member yet? Join the community"
     },
     "manifesto": "You can learn to code alone. But a mentor, a team and your first user are only found among people. Strativu Community brings those people together.",
-    "mentorSteps": {
-      "title": "Meet your mentor in three steps",
-      "cta": "See the mentors",
-      "become": "Become a mentor",
-      "steps": {
-        "pick": {
-          "title": "Pick a mentor",
-          "body": "Look at their field, experience and the topics they help with, and choose who fits you."
+    "seat": {
+      "title": "There’s a place for you",
+      "body": "Signing up takes about a minute.",
+      "button": "Join the community"
+    },
+    "programs": {
+      "title": "What you can do here",
+      "items": {
+        "events": {
+          "title": "Come to events",
+          "body": "Meetups, workshops and hackathons in Baku and online.",
+          "cta": "See events"
         },
-        "book": {
-          "title": "Book a time",
-          "body": "Choose a slot in the calendar and write your topic. The meeting link arrives by email."
+        "mentorship": {
+          "title": "Talk to a mentor",
+          "body": "Pick the mentor who fits you from the program, book a time and ask your questions.",
+          "cta": "See the mentors"
         },
-        "meet": {
-          "title": "Meet and leave feedback",
-          "body": "The short feedback you write afterwards helps the next person pick the right mentor."
+        "blog": {
+          "title": "Write and share",
+          "body": "Turn what you learned into an article, published on the community blog under your name.",
+          "cta": "Read the blog"
         }
       }
-    },
-    "seat": {
-      "title": "One person is missing. It’s you.",
-      "body": "Signing up takes about a minute.",
-      "button": "Take your seat"
     }
   },
   "signup": {
@@ -1143,6 +1145,22 @@
           "instagram": "Instagram",
           "x": "X"
         }
+      },
+      "team": {
+        "title": "Team page",
+        "lead": "The people on /team. Without a photo the card shows their initials.",
+        "person": "New person",
+        "name": "Full name",
+        "roleAz": "Role (Azerbaijani)",
+        "roleEn": "Role (English)",
+        "photo": "Choose photo",
+        "uploading": "Uploading…",
+        "removePhoto": "Remove photo",
+        "photoInvalid": "Choose a JPEG, PNG, WebP or GIF up to 3.5 MB.",
+        "up": "Move up",
+        "down": "Move down",
+        "remove": "Remove",
+        "add": "Add person"
       }
     },
     "eventTypes": {
@@ -1387,9 +1405,7 @@
         {
           "id": "data",
           "title": "What we collect",
-          "paragraphs": [
-            "We only collect what each feature needs:"
-          ],
+          "paragraphs": ["We only collect what each feature needs:"],
           "items": [
             "Account: your name, email address, background (for example student or developer), interests, contact language, the time you agreed to the terms, and the campaign tags (utm_source, utm_medium, utm_campaign) of the link you arrived through. Your password is stored only as an argon2id hash; we can't read it.",
             "Community profile: the username, headline, bio, city, skills and links you choose to add, and who may see them (everyone, members, or only you).",
@@ -1466,9 +1482,7 @@
         {
           "id": "rights",
           "title": "Your rights",
-          "paragraphs": [
-            "You can at any time:"
-          ],
+          "paragraphs": ["You can at any time:"],
           "items": [
             "see and correct your profile on your profile page;",
             "delete your account and its data yourself from your profile page;",
@@ -1503,9 +1517,7 @@
         {
           "id": "contact",
           "title": "Contact",
-          "paragraphs": [
-            "Strativu, Baku, Azerbaijan — contact@strativu.com"
-          ]
+          "paragraphs": ["Strativu, Baku, Azerbaijan — contact@strativu.com"]
         }
       ]
     },
@@ -1535,9 +1547,7 @@
         {
           "id": "conduct",
           "title": "How we treat each other",
-          "paragraphs": [
-            "We want a respectful, safe and useful community. You must not:"
-          ],
+          "paragraphs": ["We want a respectful, safe and useful community. You must not:"],
           "items": [
             "harass, threaten, insult or discriminate against anyone;",
             "post spam, advertising nobody asked for, or misleading content;",
@@ -1599,9 +1609,7 @@
         {
           "id": "contact",
           "title": "Contact",
-          "paragraphs": [
-            "Questions about these terms: contact@strativu.com"
-          ]
+          "paragraphs": ["Questions about these terms: contact@strativu.com"]
         }
       ]
     },
@@ -1614,12 +1622,7 @@
           "id": "what",
           "title": "What we store in your browser",
           "table": {
-            "head": [
-              "Name",
-              "Type",
-              "Purpose",
-              "Kept for"
-            ],
+            "head": ["Name", "Type", "Purpose", "Kept for"],
             "rows": [
               [
                 "strativu_session",
@@ -1672,9 +1675,7 @@
         {
           "id": "contact",
           "title": "Contact",
-          "paragraphs": [
-            "contact@strativu.com"
-          ]
+          "paragraphs": ["contact@strativu.com"]
         }
       ]
     }
@@ -1732,7 +1733,12 @@
     "host": "Host",
     "attendance": "Attendance",
     "seats": "{registered} of {capacity} seats taken",
-    "waitlistCount": "{count} on the waitlist"
+    "waitlistCount": "{count} on the waitlist",
+    "program": {
+      "title": "Mentorship program",
+      "body": "Pick an experienced mentor and book a one-to-one meeting.",
+      "cta": "See the mentors"
+    }
   },
   "mentors": {
     "eyebrow": "Mentorship",
@@ -2357,5 +2363,16 @@
     },
     "channelsTitle": "Follow the community",
     "email": "Or write directly to {email}."
+  },
+  "team": {
+    "metaTitle": "Team",
+    "metaDescription": "The people building Strativu Community.",
+    "title": "Meet the team",
+    "hint": "Choose a card for a closer look",
+    "close": "Close",
+    "belief": "We are a young team. Finishing the task is not enough for us, we answer for the result. We learn every day and share what we learn with you.",
+    "ctaTitle": "Let’s meet you next",
+    "ctaBody": "Signing up takes about a minute.",
+    "ctaButton": "Join the community"
   }
 }

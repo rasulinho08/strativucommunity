@@ -4,7 +4,7 @@ import { Container } from '@/components/ui/Container';
 import { Link } from '@/i18n/navigation';
 import { publicApi } from '@/lib/api/public';
 
-/** Upcoming events as a quiet list beside the 3D clock (see mark-scene.ts). Cached 5 min. */
+/** Upcoming events as a quiet list beside the 3D mark (see mark-scene.ts). Cached 5 min. */
 export async function JoinAndEvents() {
   const [t, format, locale, list] = await Promise.all([
     getTranslations('home'),

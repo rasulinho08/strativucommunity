@@ -92,11 +92,50 @@ export const socialsSettingsSchema = z.object({
 });
 export type SocialsSettings = z.output<typeof socialsSettingsSchema>;
 
+/** People on the /team page, edited in Admin → Site. */
+export const teamMemberSchema = z.object({
+  name: z.string().trim().min(2).max(80),
+  roleAz: text(80),
+  roleEn: text(80),
+  /** An uploaded image (/api/v1/media/…) or an https URL; empty shows the initials. */
+  photo: linkHref,
+  linkedin: linkHref,
+});
+export type TeamMember = z.output<typeof teamMemberSchema>;
+
+const teamDefaults: [string, string, string][] = [
+  ['Daryanur Huseynov', 'Təsisçi', 'Founder'],
+  ['Nihad Taghiyev', 'Layihə meneceri', 'Project Manager'],
+  ['Rasul Mamishov', 'Proqram mühəndisi', 'Software Engineer'],
+  ['Aykhan Karimli', 'DevOps mühəndisi', 'DevOps Engineer'],
+  ['Fateh Umarov', 'Proqram mühəndisi', 'Software Engineer'],
+  ['Turan Huseynli', 'Layihə meneceri', 'Project Manager'],
+  ['Vugar Gurbanli', 'Biznesin inkişafı', 'Business Development'],
+  ['Narmin Guliyeva', 'Tədqiqatçı', 'Researcher'],
+];
+
+export const teamSettingsSchema = z.object({
+  members: z
+    .array(teamMemberSchema)
+    .max(16)
+    .default(() =>
+      teamDefaults.map(([name, roleAz, roleEn]) => ({
+        name,
+        roleAz,
+        roleEn,
+        photo: '',
+        linkedin: '',
+      })),
+    ),
+});
+export type TeamSettings = z.output<typeof teamSettingsSchema>;
+
 export const SETTING_SCHEMAS = {
   mentorship: mentorshipSettingsSchema,
   announcement: announcementSettingsSchema,
   seasonal: seasonalSettingsSchema,
   socials: socialsSettingsSchema,
+  team: teamSettingsSchema,
 } as const;
 export type SettingKey = keyof typeof SETTING_SCHEMAS;
 export const SETTING_KEYS = Object.keys(SETTING_SCHEMAS) as SettingKey[];
@@ -106,6 +145,7 @@ export interface SiteSettings {
   announcement: AnnouncementSettings;
   seasonal: SeasonalSettings;
   socials: SocialsSettings;
+  team: TeamSettings;
 }
 
 // ─── Event categories ───────────────────────────────────────────────────────────────────────

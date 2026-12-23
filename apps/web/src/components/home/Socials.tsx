@@ -25,11 +25,14 @@ export async function Socials() {
   if (!shown.length) return null;
 
   return (
-    <section aria-labelledby="socials-title" data-scene="none" className="relative">
+    <section aria-labelledby="socials-title" data-scene="mark" className="relative">
       <Container className="flex flex-col gap-10 py-24 md:gap-14 md:py-40">
-        <h2 id="socials-title" className="home-heading max-w-[14ch]">
-          {t('home.socials.title')}
-        </h2>
+        <div className="flex items-center justify-between gap-6">
+          <h2 id="socials-title" className="home-heading max-w-[14ch]">
+            {t('home.socials.title')}
+          </h2>
+          <div data-scene-anchor aria-hidden="true" className="size-20 shrink-0 md:size-40" />
+        </div>
         <ul className="border-b border-line">
           {shown.map((channel) => {
             const m = meta.get(channel.id);

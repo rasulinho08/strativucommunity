@@ -98,11 +98,14 @@ export async function HomePalette() {
   ];
 
   return (
-    <section aria-labelledby="palette-title" data-scene="none" className="relative">
+    <section aria-labelledby="palette-title" data-scene="mark" className="relative">
       <Container className="flex flex-col gap-10 py-24 md:py-32">
-        <h2 id="palette-title" className="home-heading mx-auto w-full max-w-5xl">
-          {t('palette.title')}
-        </h2>
+        <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-6">
+          <h2 id="palette-title" className="home-heading">
+            {t('palette.title')}
+          </h2>
+          <div data-scene-anchor aria-hidden="true" className="size-20 shrink-0 md:size-32" />
+        </div>
         <CommandPalette
           items={items}
           labels={{

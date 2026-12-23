@@ -19,8 +19,8 @@ function Word({
 }
 
 /**
- * One sentence, read at the pace of the scroll: each word lights up while the pieces of the
- * mark drift apart around it. With reduced motion it is a plain paragraph.
+ * One sentence, read at the pace of the scroll: each word lights up while the mark turns
+ * above it. With reduced motion it is a plain paragraph.
  */
 export function Manifesto({ text }: { text: string }) {
   const ref = useRef<HTMLElement>(null);
@@ -28,7 +28,7 @@ export function Manifesto({ text }: { text: string }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
   const words = text.split(' ');
   const cls =
-    'mx-auto max-w-[21ch] text-center text-[clamp(1.9rem,1rem+3.6vw,4.25rem)] leading-[1.12] font-semibold tracking-[-0.04em]';
+    'mx-auto max-w-[26ch] text-center text-[clamp(1.6rem,min(0.9rem+2.8vw,6.4svh),3.5rem)] leading-[1.12] font-semibold tracking-[-0.04em]';
 
   if (reduceMotion)
     return (
@@ -41,8 +41,9 @@ export function Manifesto({ text }: { text: string }) {
 
   return (
     <section ref={ref} data-scene="path" className="relative h-[230vh]">
-      <div data-scene-anchor className="sticky top-0 flex h-svh items-center">
-        <Container>
+      <div className="sticky top-0 flex h-svh items-center">
+        <Container className="flex flex-col items-center gap-8 pt-24 md:gap-10">
+          <div data-scene-anchor aria-hidden="true" className="size-[min(38vw,24svh)]" />
           <p className={cls}>
             {words.map((word, i) => {
               const from = 0.08 + (i / words.length) * 0.72;
