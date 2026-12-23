@@ -46,7 +46,8 @@
     "dashboard": "Dashboard",
     "mentorship": "Mentorship",
     "about": "About",
-    "accountMenu": "Account menu"
+    "accountMenu": "Account menu",
+    "byStrativu": "by Strativu"
   },
   "languageSwitcher": {
     "label": "Language",

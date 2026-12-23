@@ -32,3 +32,6 @@ export const channels: readonly Channel[] = [
 ] as const;
 
 export const CONTACT_EMAIL = 'contact@strativu.com';
+
+/** Strativu's main site, linked as "by Strativu" next to the logo and in the footer. */
+export const STRATIVU_URL = 'https://strativu.com';

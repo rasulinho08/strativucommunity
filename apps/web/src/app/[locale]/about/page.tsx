@@ -1,3 +1,4 @@
+import { STRATIVU_URL } from '@/config/channels';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ButtonLink } from '@/components/ui/Button';
@@ -95,7 +96,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             </div>
             <div className="flex flex-wrap gap-3">
               <a
-                href="https://strativu.com"
+                href={STRATIVU_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-11 items-center rounded-full border border-line-strong px-5 font-semibold hover:border-accent"

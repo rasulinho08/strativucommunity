@@ -3,7 +3,7 @@ import { ChannelLogo } from '@/components/brand/ChannelLogo';
 import { Logo } from '@/components/brand/Logo';
 import { NewsletterForm } from '@/components/newsletter/NewsletterForm';
 import { Container } from '@/components/ui/Container';
-import { channels, CONTACT_EMAIL } from '@/config/channels';
+import { channels, CONTACT_EMAIL, STRATIVU_URL } from '@/config/channels';
 import { Link } from '@/i18n/navigation';
 
 const linkClass =
@@ -59,9 +59,21 @@ export function SiteFooter() {
 
         <div className="grid gap-12 md:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))] md:gap-10">
           <div className="flex max-w-sm flex-col items-start gap-5">
-            <Link href="/" aria-label={t('common.logoHomeLabel')} className="rounded-md">
-              <Logo height={32} />
-            </Link>
+            <div className="flex flex-col items-start gap-2">
+              <Link href="/" aria-label={t('common.logoHomeLabel')} className="rounded-md">
+                <Logo height={40} />
+              </Link>
+              <a
+                href={STRATIVU_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-8 items-center gap-1.5 text-sm text-fg-subtle transition-colors hover:text-fg"
+              >
+                <Logo variant="strativu" height={14} />
+                {t('header.byStrativu')} ↗
+                <span className="sr-only">{t('common.opensInNewTab')}</span>
+              </a>
+            </div>
             <p className="text-fg-muted">{t('footer.about')}</p>
             <ul className="flex flex-wrap gap-2" aria-label={t('footer.channelsHeading')}>
               {channels.map((channel) => (
@@ -140,7 +152,7 @@ export function SiteFooter() {
             <span className="font-mono text-xs tracking-wide">{t('footer.tagline')}</span>
             <span aria-hidden="true">·</span>
             <a
-              href="https://strativu.com"
+              href={STRATIVU_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-fg-muted hover:text-fg"

@@ -48,7 +48,7 @@ Toolchain: Node 26 LTS, pnpm 12. Dependency build scripts must be allowed explic
 - **Imports in the API** use the `#/…` alias (package.json `imports`, resolves to `src` in types/tests and `dist` at runtime) with `.js` extensions (NodeNext ESM). The web app uses `@/…`.
 - **i18n keys for all user-facing text.** Every string the user sees comes from `apps/web/messages/{az,en}.json` (typed via `src/i18n/global.d.ts`). Azerbaijani copy is written natively (respectful "siz" form, "icma" for community) and is reviewed by a native speaker, so keep copy in message files only.
 - **No hardcoded channel links.** Official channels and the contact email live in `apps/web/src/config/channels.ts`.
-- **Logo only through `Logo`** (`apps/web/src/components/brand/Logo.tsx`). It is currently a PNG whose transparency is generated from the JPEG (`brand:assets`). When the transparent SVG arrives, change only that file.
+- **Logo only through `Logo`** (`apps/web/src/components/brand/Logo.tsx`): the Strativu Community mark (a PNG made transparent from `public/brand/community-logo.jpg` by `brand:assets`, which also writes the favicon and OG image) plus a live-text wordmark; `variant="strativu"` is the parent Strativu tent for the "by Strativu" links (URL in `config/channels.ts`). When a transparent SVG arrives, change only that file.
 - **Design tokens** are in `apps/web/src/app/globals.css` (`@theme`). Rules (contrast, gradient usage, components) are in `apps/web/DESIGN_SYSTEM.md`. No raw hex in components.
 - **Use locale-aware navigation** (`@/i18n/navigation` `Link`/`useRouter`), not `next/link`.
 - **Accessibility baseline:** visible focus (global), labelled controls, errors linked via `aria-describedby`, ≥ 24px targets (44px for primary controls), reflow at 320px, `prefers-reduced-motion` respected.
@@ -70,5 +70,5 @@ When the following skills are available, use them. If any is not installed, tell
 - Events (the home page shows an empty-state placeholder), mentors
 - Welcome email after signing up
 - Turnstile/captcha on the join form
-- Transparent SVG logo (mark + wordmark); currently derived from a JPEG
+- Transparent SVG of the community mark; currently derived from a JPEG
 - CI/CD (production Dockerfiles and `docker-compose.prod.yml` exist; see `DEPLOY.md`)
