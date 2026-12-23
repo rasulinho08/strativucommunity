@@ -203,6 +203,39 @@ export const adminMentorDecisionSchema = z
     message: 'Nothing to update.',
   });
 
+const adminMentorFields = mentorApplicationSchema.extend({
+  headline: z.string().trim().max(120).default(''),
+  linkedin: optionalUrl.default(null),
+  status: z.enum(['approved', 'paused', 'pending']).default('approved'),
+  featured: z.boolean().default(false),
+  sortOrder: z.coerce.number().int().min(0).max(1000).default(0),
+});
+
+/** Body of POST /admin/mentors: an admin adds a mentor who has not signed up (or has). */
+export const adminMentorCreateSchema = adminMentorFields.extend({
+  name: z.string().trim().min(2).max(100),
+  email: z.string().trim().toLowerCase().max(254).pipe(z.email()),
+  /** The admin confirms the mentor agreed to a public page; no page without it. */
+  consent: z.literal(true),
+});
+export type AdminMentorCreateInput = z.input<typeof adminMentorCreateSchema>;
+
+/** Body of PUT /admin/mentors/:memberId. Name and email stay with the member's account. */
+export const adminMentorUpdateSchema = adminMentorFields;
+export type AdminMentorUpdateInput = z.input<typeof adminMentorUpdateSchema>;
+
+export interface AdminMentorDetail {
+  memberId: string;
+  name: string;
+  email: string;
+  handle: string;
+  headline: string;
+  linkedin: string | null;
+  /** False for mentors added by an admin who have not created a password. */
+  hasAccount: boolean;
+  mentor: MentorProfile;
+}
+
 /** Mentorship requests: mentee asks, mentor answers, both give feedback once completed. */
 export const MENTORSHIP_STATUSES = [
   'pending',

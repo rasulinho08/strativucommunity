@@ -1,4 +1,7 @@
 import type {
+  AdminMentorCreateInput,
+  AdminMentorDetail,
+  AdminMentorUpdateInput,
   AdminEvent,
   BookingInput,
   EventCategory,
@@ -137,3 +140,12 @@ export const adminUpdateMentor = (
       body,
     },
   );
+
+export const adminCreateMentor = (body: AdminMentorCreateInput) =>
+  apiRequest<AdminMentorDetail, AdminMentorCreateInput>('/admin/mentors', { method: 'POST', body });
+
+export const adminEditMentor = (memberId: string, body: AdminMentorUpdateInput) =>
+  apiRequest<AdminMentorDetail, AdminMentorUpdateInput>(`/admin/mentors/${memberId}`, {
+    method: 'PUT',
+    body,
+  });

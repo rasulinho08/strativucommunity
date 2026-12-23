@@ -37,7 +37,7 @@ export function SiteFooter() {
   ];
 
   return (
-    <footer className="mt-24 overflow-hidden border-t border-line bg-canvas-2">
+    <footer className="relative mt-24 overflow-hidden border-t border-line bg-canvas-2">
       <Container className="flex flex-col gap-14 pt-14 pb-8 md:pt-20">
         {/* Newsletter */}
         <section

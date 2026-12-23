@@ -1,8 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link } from '@/i18n/navigation';
-import { cn } from '@/lib/cn';
+import { PostCard } from './PostCard';
 
 export interface CarouselPost {
   key: string;
@@ -18,21 +17,7 @@ export interface CarouselPost {
   href: string;
 }
 
-const ART = [
-  'from-tone-blue/60 via-tone-violet/20',
-  'from-tone-emerald/55 via-tone-blue/20',
-  'from-tone-violet/60 via-tone-rose/20',
-  'from-tone-amber/55 via-tone-rose/20',
-  'from-tone-rose/55 via-tone-violet/20',
-] as const;
-
-const DOT: Record<CarouselPost['sourceKind'], string> = {
-  medium: 'bg-fg',
-  linkedin: 'bg-brand-linkedin',
-  native: 'bg-primary',
-};
-
-/** Horizontal, snap-scrolling cards with arrow buttons (Raycast's video/extension rows). */
+/** Horizontal, snap-scrolling cards with arrow buttons (small screens and reduced motion). */
 export function BlogCarousel({
   posts,
   labels,
@@ -87,81 +72,11 @@ export function BlogCarousel({
         aria-label={labels.region}
         className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:-mx-0 sm:scroll-px-0 sm:px-0 motion-reduce:scroll-auto [&::-webkit-scrollbar]:hidden"
       >
-        {posts.map((post, i) => {
-          const external = post.href.startsWith('http');
-          const inner = (
-            <>
-              <div className="relative aspect-[16/10] overflow-hidden border-b border-line">
-                {post.cover ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={post.cover}
-                    alt=""
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
-                  />
-                ) : (
-                  <div
-                    className={cn(
-                      'flex size-full flex-col justify-end bg-linear-to-br to-surface-2 p-5',
-                      ART[i % ART.length],
-                    )}
-                  >
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 [background-image:linear-gradient(to_right,rgb(255_255_255/0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.06)_1px,transparent_1px)] [background-size:32px_32px]"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="relative text-[5rem] leading-none font-semibold tracking-[-0.06em] text-fg/80"
-                    >
-                      {post.title.trim().charAt(0)}
-                    </span>
-                  </div>
-                )}
-                <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-canvas/80 px-2.5 py-1 text-xs font-medium backdrop-blur">
-                  <span
-                    aria-hidden="true"
-                    className={cn('size-1.5 rounded-full', DOT[post.sourceKind])}
-                  />
-                  {post.source}
-                </span>
-              </div>
-              <div className="flex flex-1 flex-col gap-3 p-5">
-                <h3
-                  lang={post.lang}
-                  className="line-clamp-2 font-semibold leading-snug group-hover:text-fg"
-                >
-                  {post.title}
-                </h3>
-                <p className="mt-auto text-sm text-fg-subtle">
-                  {post.author}
-                  {post.date ? ` · ${post.date}` : ''}
-                </p>
-              </div>
-            </>
-          );
-          const cls =
-            'group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface/60 transition-colors hover:border-line-strong hover:bg-surface';
-          return (
-            <li
-              key={post.key}
-              className="w-[82%] shrink-0 snap-start sm:w-[46%] lg:w-[calc((100%-3rem)/4)]"
-            >
-              {external ? (
-                <a href={post.href} target="_blank" rel="noopener noreferrer" className={cls}>
-                  {inner}
-                  <span className="sr-only">{labels.opensInNewTab}</span>
-                </a>
-              ) : (
-                <Link href={post.href} className={cls}>
-                  {inner}
-                </Link>
-              )}
-            </li>
-          );
-        })}
+        {posts.map((post, i) => (
+          <li key={post.key} className="h-[25rem] w-[82%] shrink-0 snap-start pt-2 sm:w-[46%]">
+            <PostCard post={post} index={i} opensInNewTab={labels.opensInNewTab} />
+          </li>
+        ))}
       </ul>
     </div>
   );

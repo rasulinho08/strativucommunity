@@ -294,7 +294,8 @@
         "aboutBody": "Who Strativu Community is and what it does.",
         "signup": "Join the community",
         "signupBody": "Signing up takes about a minute."
-      }
+      },
+      "title": "What are you looking for?"
     },
     "showcase": {
       "region": "Current posters",
@@ -313,6 +314,31 @@
       "live": "Applications open",
       "more": "About the program",
       "join": "Not a member yet? Join the community"
+    },
+    "manifesto": "You can learn to code alone. But a mentor, a team and your first user are only found among people. Strativu Community brings those people together.",
+    "mentorSteps": {
+      "title": "Meet your mentor in three steps",
+      "cta": "See the mentors",
+      "become": "Become a mentor",
+      "steps": {
+        "pick": {
+          "title": "Pick a mentor",
+          "body": "Look at their field, experience and the topics they help with, and choose who fits you."
+        },
+        "book": {
+          "title": "Book a time",
+          "body": "Choose a slot in the calendar and write your topic. The meeting link arrives by email."
+        },
+        "meet": {
+          "title": "Meet and leave feedback",
+          "body": "The short feedback you write afterwards helps the next person pick the right mentor."
+        }
+      }
+    },
+    "seat": {
+      "title": "One person is missing. It’s you.",
+      "body": "Signing up takes about a minute.",
+      "button": "Take your seat"
     }
   },
   "signup": {
@@ -601,7 +627,9 @@
         "blog": "Blog",
         "blogHint": "Posts and imports",
         "newsletter": "Newsletter",
-        "newsletterHint": "Write to subscribers"
+        "newsletterHint": "Write to subscribers",
+        "mentor": "Add mentor",
+        "mentorHint": "Name, topics, Calendly link"
       }
     },
     "kpi": {
@@ -773,7 +801,23 @@
         "newsletter_campaign_test": "Test email sent",
         "newsletter_subscriber_delete": "Subscriber erased",
         "members_export": "Members exported",
-        "newsletter_export": "Subscribers exported"
+        "newsletter_export": "Subscribers exported",
+        "mentor_create": "Mentor added",
+        "mentor_decide": "Mentor status changed",
+        "event_create": "Event created",
+        "event_update": "Event edited",
+        "event_delete": "Event deleted",
+        "mentor_update": "Mentor edited",
+        "settings_update": "Site setting changed",
+        "event_category_create": "Event type created",
+        "event_category_update": "Event type changed",
+        "event_category_delete": "Event type deleted",
+        "spotlight_create": "Poster added",
+        "spotlight_update": "Poster edited",
+        "spotlight_delete": "Poster deleted",
+        "media_upload": "Image uploaded",
+        "event_export": "Attendees exported",
+        "blog_review": "Post reviewed"
       }
     },
     "newsletter": {
@@ -946,7 +990,8 @@
         "deleteConfirm": "Delete this event and all its registrations? This can't be undone.",
         "saved": "Saved.",
         "invalid": "Please check the fields: the end must be after the start, and links must start with https://."
-      }
+      },
+      "newMentorship": "Add mentorship"
     },
     "mentors": {
       "title": "Mentors",
@@ -960,7 +1005,35 @@
       "feature": "Feature",
       "unfeature": "Unfeature",
       "noCalendly": "No Calendly link yet",
-      "programPage": "Programme page"
+      "programPage": "Programme page",
+      "editor": {
+        "newTitle": "Add a mentor",
+        "newLead": "The mentor doesn’t need to sign up. They appear on the mentorship page as soon as you save.",
+        "editTitle": "Edit mentor",
+        "back": "Back to mentors",
+        "noAccount": "{email}. Added by an admin; no password on the site.",
+        "name": "Full name",
+        "email": "Email",
+        "emailHint": "Not shown on the site. If a member already uses this email, the mentor profile is added to their account.",
+        "headline": "Short introduction",
+        "headlineHint": "Shown under the name, e.g. “Risk manager at ABC Bank”",
+        "publishing": "Publishing",
+        "status": "Status",
+        "statuses": {
+          "approved": "Active (shown on the site)",
+          "paused": "Paused",
+          "pending": "Waiting"
+        },
+        "sortOrder": "Order",
+        "sortOrderHint": "Lower numbers come first.",
+        "featured": "Highlight as a featured mentor",
+        "consent": "The mentor agreed to have these details public on the site",
+        "create": "Add mentor",
+        "save": "Save",
+        "saved": "Saved."
+      },
+      "add": "Add mentor",
+      "edit": "Edit"
     },
     "feedback": {
       "title": "Feedback",
@@ -1129,7 +1202,8 @@
       "guest": "Guest",
       "recommends": "Would recommend",
       "notRecommends": "Wouldn't recommend",
-      "noFeedback": "No feedback yet."
+      "noFeedback": "No feedback yet.",
+      "addMentor": "Add mentor"
     },
     "spotlight": {
       "title": "Spotlight (home page posters)",
@@ -1313,7 +1387,9 @@
         {
           "id": "data",
           "title": "What we collect",
-          "paragraphs": ["We only collect what each feature needs:"],
+          "paragraphs": [
+            "We only collect what each feature needs:"
+          ],
           "items": [
             "Account: your name, email address, background (for example student or developer), interests, contact language, the time you agreed to the terms, and the campaign tags (utm_source, utm_medium, utm_campaign) of the link you arrived through. Your password is stored only as an argon2id hash; we can't read it.",
             "Community profile: the username, headline, bio, city, skills and links you choose to add, and who may see them (everyone, members, or only you).",
@@ -1390,7 +1466,9 @@
         {
           "id": "rights",
           "title": "Your rights",
-          "paragraphs": ["You can at any time:"],
+          "paragraphs": [
+            "You can at any time:"
+          ],
           "items": [
             "see and correct your profile on your profile page;",
             "delete your account and its data yourself from your profile page;",
@@ -1425,7 +1503,9 @@
         {
           "id": "contact",
           "title": "Contact",
-          "paragraphs": ["Strativu, Baku, Azerbaijan — contact@strativu.com"]
+          "paragraphs": [
+            "Strativu, Baku, Azerbaijan — contact@strativu.com"
+          ]
         }
       ]
     },
@@ -1455,7 +1535,9 @@
         {
           "id": "conduct",
           "title": "How we treat each other",
-          "paragraphs": ["We want a respectful, safe and useful community. You must not:"],
+          "paragraphs": [
+            "We want a respectful, safe and useful community. You must not:"
+          ],
           "items": [
             "harass, threaten, insult or discriminate against anyone;",
             "post spam, advertising nobody asked for, or misleading content;",
@@ -1517,7 +1599,9 @@
         {
           "id": "contact",
           "title": "Contact",
-          "paragraphs": ["Questions about these terms: contact@strativu.com"]
+          "paragraphs": [
+            "Questions about these terms: contact@strativu.com"
+          ]
         }
       ]
     },
@@ -1530,7 +1614,12 @@
           "id": "what",
           "title": "What we store in your browser",
           "table": {
-            "head": ["Name", "Type", "Purpose", "Kept for"],
+            "head": [
+              "Name",
+              "Type",
+              "Purpose",
+              "Kept for"
+            ],
             "rows": [
               [
                 "strativu_session",
@@ -1583,7 +1672,9 @@
         {
           "id": "contact",
           "title": "Contact",
-          "paragraphs": ["contact@strativu.com"]
+          "paragraphs": [
+            "contact@strativu.com"
+          ]
         }
       ]
     }
@@ -1710,7 +1801,8 @@
       "offeringDescription": "Short description",
       "removeOffering": "Remove",
       "addOffering": "Add a session type",
-      "publicNote": "Once approved, your mentor page (name, role, experience and topics) is public so people can find you from social media."
+      "publicNote": "Once approved, your mentor page (name, role, experience and topics) is public so people can find you from social media.",
+      "exists": "This person is already in the mentor list."
     },
     "request": {
       "notAccepting": "This mentor isn't taking new requests right now.",

@@ -294,7 +294,8 @@
         "aboutBody": "Strativu Community kimdir və nə edir.",
         "signup": "İcmaya qoşulun",
         "signupBody": "Qeydiyyat təxminən bir dəqiqə çəkir."
-      }
+      },
+      "title": "Nə axtarırsınız?"
     },
     "showcase": {
       "region": "Aktual posterlər",
@@ -313,6 +314,31 @@
       "live": "Müraciətlər açıqdır",
       "more": "Proqram haqqında",
       "join": "Hələ üzv deyilsiniz? İcmaya qoşulun"
+    },
+    "manifesto": "Kod yazmağı tək öyrənmək olar. Amma mentoru, komandanı və ilk istifadəçini yalnız insanların arasında tapırsınız. Strativu Community o insanları bir araya gətirir.",
+    "mentorSteps": {
+      "title": "Mentorunuzla üç addımda görüşün",
+      "cta": "Mentorlara baxın",
+      "become": "Mentor olun",
+      "steps": {
+        "pick": {
+          "title": "Mentor seçin",
+          "body": "İxtisasına, təcrübəsinə və kömək etdiyi mövzulara baxıb özünüzə uyğun olanı seçin."
+        },
+        "book": {
+          "title": "Vaxt götürün",
+          "body": "Təqvimdən uyğun saatı seçin və mövzunuzu yazın. Görüş linki e-poçtunuza gəlir."
+        },
+        "meet": {
+          "title": "Görüşün və rəy yazın",
+          "body": "Görüşdən sonra yazdığınız qısa rəy növbəti iştirakçıya düzgün mentor seçməkdə kömək edir."
+        }
+      }
+    },
+    "seat": {
+      "title": "Bir nəfər çatmır. O sizsiniz.",
+      "body": "Qeydiyyat təxminən bir dəqiqə çəkir.",
+      "button": "Yerinizi tutun"
     }
   },
   "signup": {
@@ -601,7 +627,9 @@
         "blog": "Bloq",
         "blogHint": "Yazılar və idxal",
         "newsletter": "Bülleten",
-        "newsletterHint": "Abunəçilərə yazın"
+        "newsletterHint": "Abunəçilərə yazın",
+        "mentor": "Mentor əlavə edin",
+        "mentorHint": "Adı, mövzusu, Calendly linki"
       }
     },
     "kpi": {
@@ -773,7 +801,23 @@
         "newsletter_campaign_test": "Test məktubu göndərildi",
         "newsletter_subscriber_delete": "Abunəçi silindi",
         "members_export": "Üzvlər ixrac edildi",
-        "newsletter_export": "Abunəçilər ixrac edildi"
+        "newsletter_export": "Abunəçilər ixrac edildi",
+        "mentor_create": "Mentor əlavə edildi",
+        "mentor_decide": "Mentor statusu dəyişdi",
+        "event_create": "Tədbir yaradıldı",
+        "event_update": "Tədbir redaktə edildi",
+        "event_delete": "Tədbir silindi",
+        "mentor_update": "Mentor redaktə edildi",
+        "settings_update": "Sayt ayarı dəyişdi",
+        "event_category_create": "Tədbir növü yaradıldı",
+        "event_category_update": "Tədbir növü dəyişdi",
+        "event_category_delete": "Tədbir növü silindi",
+        "spotlight_create": "Poster əlavə edildi",
+        "spotlight_update": "Poster redaktə edildi",
+        "spotlight_delete": "Poster silindi",
+        "media_upload": "Şəkil yükləndi",
+        "event_export": "İştirakçılar ixrac edildi",
+        "blog_review": "Yazı yoxlanıldı"
       }
     },
     "newsletter": {
@@ -946,7 +990,8 @@
         "deleteConfirm": "Bu tədbir və bütün qeydiyyatları silinsin? Bunu geri qaytarmaq olmaz.",
         "saved": "Saxlanıldı.",
         "invalid": "Sahələri yoxlayın: bitmə vaxtı başlamadan sonra olmalı, keçidlər https:// ilə başlamalıdır."
-      }
+      },
+      "newMentorship": "Mentorluq əlavə edin"
     },
     "mentors": {
       "title": "Mentorlar",
@@ -960,7 +1005,35 @@
       "feature": "Seçilmişə əlavə et",
       "unfeature": "Seçilmişdən çıxar",
       "noCalendly": "Calendly linki hələ yoxdur",
-      "programPage": "Proqram səhifəsi"
+      "programPage": "Proqram səhifəsi",
+      "editor": {
+        "newTitle": "Mentor əlavə edin",
+        "newLead": "Mentorun özünün qeydiyyatdan keçməsi lazım deyil. Yadda saxlayan kimi mentorluq səhifəsində görünür.",
+        "editTitle": "Mentoru redaktə edin",
+        "back": "Mentorlara qayıdın",
+        "noAccount": "{email}. Bu mentoru admin əlavə edib, saytda şifrəsi yoxdur.",
+        "name": "Ad və soyad",
+        "email": "E-poçt",
+        "emailHint": "Saytda göstərilmir. Bu e-poçtla üzv varsa, mentor profili onun hesabına əlavə olunur.",
+        "headline": "Qısa təqdimat",
+        "headlineHint": "Adın altında görünür. Məs.: «ABC Bank-da risk meneceri»",
+        "publishing": "Yayımlama",
+        "status": "Status",
+        "statuses": {
+          "approved": "Aktiv (saytda görünür)",
+          "paused": "Dayandırılıb",
+          "pending": "Gözləyir"
+        },
+        "sortOrder": "Sıra",
+        "sortOrderHint": "Kiçik rəqəm əvvəldə göstərilir.",
+        "featured": "Seçilmiş mentor kimi önə çıxarın",
+        "consent": "Mentor məlumatlarının saytda açıq göstərilməsinə razıdır",
+        "create": "Mentoru əlavə edin",
+        "save": "Yadda saxlayın",
+        "saved": "Yadda saxlanıldı."
+      },
+      "add": "Mentor əlavə edin",
+      "edit": "Redaktə edin"
     },
     "feedback": {
       "title": "Rəylər",
@@ -1129,7 +1202,8 @@
       "guest": "Qonaq",
       "recommends": "Tövsiyə edər",
       "notRecommends": "Tövsiyə etməz",
-      "noFeedback": "Hələ rəy yoxdur."
+      "noFeedback": "Hələ rəy yoxdur.",
+      "addMentor": "Mentor əlavə edin"
     },
     "spotlight": {
       "title": "Vitrin (ana səhifə posterləri)",
@@ -1313,7 +1387,9 @@
         {
           "id": "data",
           "title": "Nə toplayırıq",
-          "paragraphs": ["Hər funksiya üçün yalnız lazım olanı toplayırıq:"],
+          "paragraphs": [
+            "Hər funksiya üçün yalnız lazım olanı toplayırıq:"
+          ],
           "items": [
             "Hesab: adınız, e-poçt ünvanınız, sahəniz (məsələn, tələbə və ya proqramçı), maraqlarınız, əlaqə dili, şərtlərə razılıq verdiyiniz vaxt və sayta gəldiyiniz keçidin kampaniya teqləri (utm_source, utm_medium, utm_campaign). Şifrəniz yalnız argon2id hash kimi saxlanır; biz onu oxuya bilmirik.",
             "İcma profili: əlavə etməyi seçdiyiniz istifadəçi adı, başlıq, bioqrafiya, şəhər, bacarıqlar və keçidlər, həmçinin onları kimin görə biləcəyi (hamı, üzvlər və ya yalnız siz).",
@@ -1390,7 +1466,9 @@
         {
           "id": "rights",
           "title": "Hüquqlarınız",
-          "paragraphs": ["İstənilən vaxt:"],
+          "paragraphs": [
+            "İstənilən vaxt:"
+          ],
           "items": [
             "profil səhifənizdə məlumatlarınıza baxa və onları düzəldə bilərsiniz;",
             "hesabınızı və onun məlumatlarını profil səhifənizdən özünüz silə bilərsiniz;",
@@ -1425,7 +1503,9 @@
         {
           "id": "contact",
           "title": "Əlaqə",
-          "paragraphs": ["Strativu, Bakı, Azərbaycan — contact@strativu.com"]
+          "paragraphs": [
+            "Strativu, Bakı, Azərbaycan — contact@strativu.com"
+          ]
         }
       ]
     },
@@ -1519,7 +1599,9 @@
         {
           "id": "contact",
           "title": "Əlaqə",
-          "paragraphs": ["Şərtlərlə bağlı suallar: contact@strativu.com"]
+          "paragraphs": [
+            "Şərtlərlə bağlı suallar: contact@strativu.com"
+          ]
         }
       ]
     },
@@ -1532,7 +1614,12 @@
           "id": "what",
           "title": "Brauzerinizdə nə saxlayırıq",
           "table": {
-            "head": ["Ad", "Növ", "Məqsəd", "Müddət"],
+            "head": [
+              "Ad",
+              "Növ",
+              "Məqsəd",
+              "Müddət"
+            ],
             "rows": [
               [
                 "strativu_session",
@@ -1585,7 +1672,9 @@
         {
           "id": "contact",
           "title": "Əlaqə",
-          "paragraphs": ["contact@strativu.com"]
+          "paragraphs": [
+            "contact@strativu.com"
+          ]
         }
       ]
     }
@@ -1712,7 +1801,8 @@
       "offeringDescription": "Qısa təsvir",
       "removeOffering": "Sil",
       "addOffering": "Görüş növü əlavə et",
-      "publicNote": "Təsdiqdən sonra mentor səhifəniz (ad, vəzifə, təcrübə və mövzular) açıq olur ki, insanlar sizi sosial şəbəkələrdən tapa bilsin."
+      "publicNote": "Təsdiqdən sonra mentor səhifəniz (ad, vəzifə, təcrübə və mövzular) açıq olur ki, insanlar sizi sosial şəbəkələrdən tapa bilsin.",
+      "exists": "Bu şəxs artıq mentorlar siyahısındadır."
     },
     "request": {
       "notAccepting": "Bu mentor hazırda yeni sorğu qəbul etmir.",

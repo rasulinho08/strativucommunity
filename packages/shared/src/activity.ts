@@ -93,6 +93,7 @@ export const AUDIT_ACTIONS = [
   'newsletter.subscriber_delete',
   'members.export',
   'newsletter.export',
+  'mentor.create',
   'mentor.decide',
   'event.create',
   'event.update',

@@ -251,4 +251,40 @@ describe('settings, event types, mentorship programme (e2e)', () => {
       .expect(409);
     expect((closed.body as ApiErrorResponse).error.code).toBe('PROGRAM_CLOSED');
   });
+
+  it('an admin adds and edits a mentor who has no account', async () => {
+    const email = 'added-mentor@e2e.strativu.test';
+    await app.get(PrismaService).member.deleteMany({ where: { email } });
+    const body = {
+      name: 'Əlavə Mentor',
+      email,
+      headline: 'Head of Risk',
+      expertise: ['Risk'],
+      topics: 'Risk management careers and audits.',
+      yearsExperience: 9,
+      calendlyUrl: 'https://calendly.com/added/30min',
+      consent: true,
+    };
+    await agents.mentor.post('/api/v1/admin/mentors').send(body).expect(403);
+    await agents.admin
+      .post('/api/v1/admin/mentors')
+      .send({ ...body, consent: false })
+      .expect(400);
+    const created = (await agents.admin.post('/api/v1/admin/mentors').send(body).expect(201)).body;
+    expect(created).toMatchObject({ name: 'Əlavə Mentor', hasAccount: false });
+    expect(created).not.toHaveProperty('passwordHash');
+    await agents.admin.post('/api/v1/admin/mentors').send(body).expect(409);
+    await request(server()).get(`/api/v1/mentorship/mentors/${created.handle}`).expect(200);
+
+    const { name: _n, email: _e, consent: _c, ...edit } = body;
+    const updated = (
+      await agents.admin
+        .put(`/api/v1/admin/mentors/${created.memberId}`)
+        .send({ ...edit, headline: 'CRO', status: 'paused' })
+        .expect(200)
+    ).body;
+    expect(updated).toMatchObject({ headline: 'CRO', mentor: { status: 'paused' } });
+    await request(server()).get(`/api/v1/mentorship/mentors/${created.handle}`).expect(404);
+    await app.get(PrismaService).member.deleteMany({ where: { email } });
+  });
 });

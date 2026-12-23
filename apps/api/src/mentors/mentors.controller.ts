@@ -1,12 +1,25 @@
-import { Body, Controller, Get, Param, ParseUUIDPipe, Patch, Post, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseUUIDPipe,
+  Patch,
+  Post,
+  Put,
+  Query,
+} from '@nestjs/common';
 import { ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger';
 import {
+  adminMentorCreateSchema,
   adminMentorDecisionSchema,
+  adminMentorUpdateSchema,
   adminMentorsQuerySchema,
   mentorApplicationSchema,
   mentorsQuerySchema,
   mentorshipActionSchema,
   mentorshipRequestSchema,
+  type AdminMentorDetail,
   type MentorCardList,
   type MentorProfile,
   type MentorshipRequest,
@@ -29,6 +42,8 @@ class ApplicationBody extends createZodDto(mentorApplicationSchema) {}
 class MentorsQuery extends createZodDto(mentorsQuerySchema) {}
 class AdminMentorsQuery extends createZodDto(adminMentorsQuerySchema) {}
 class DecisionBody extends createZodDto(adminMentorDecisionSchema) {}
+class AdminCreateBody extends createZodDto(adminMentorCreateSchema) {}
+class AdminUpdateBody extends createZodDto(adminMentorUpdateSchema) {}
 class RequestBody extends createZodDto(mentorshipRequestSchema) {}
 class ActionBody extends createZodDto(mentorshipActionSchema) {}
 
@@ -107,6 +122,50 @@ export class MentorsController {
   @ApiOperation({ summary: 'Mentor applications and mentors' })
   adminList(@Query() query: AdminMentorsQuery): Promise<MentorCardList> {
     return this.mentors.adminList(query);
+  }
+
+  @Post('admin/mentors')
+  @AdminOnly()
+  @ApiOperation({ summary: 'Add a mentor on their behalf' })
+  @ApiBody({ schema: AdminCreateBody.jsonSchema })
+  async adminCreate(
+    @Body() body: AdminCreateBody,
+    @CurrentMember() actor: Member,
+    @Client() client: ClientContext,
+  ): Promise<AdminMentorDetail> {
+    const mentor = await this.mentors.adminCreate(body);
+    await this.activity.audit(actor, 'mentor.create', client, {
+      type: 'member',
+      id: mentor.memberId,
+      label: mentor.email,
+    });
+    return mentor;
+  }
+
+  @Get('admin/mentors/:memberId')
+  @AdminOnly()
+  @ApiOperation({ summary: 'One mentor, for editing' })
+  adminGet(@Param('memberId', new ParseUUIDPipe()) memberId: string): Promise<AdminMentorDetail> {
+    return this.mentors.adminGet(memberId);
+  }
+
+  @Put('admin/mentors/:memberId')
+  @AdminOnly()
+  @ApiOperation({ summary: 'Edit a mentor' })
+  @ApiBody({ schema: AdminUpdateBody.jsonSchema })
+  async adminUpdate(
+    @Param('memberId', new ParseUUIDPipe()) memberId: string,
+    @Body() body: AdminUpdateBody,
+    @CurrentMember() actor: Member,
+    @Client() client: ClientContext,
+  ): Promise<AdminMentorDetail> {
+    const mentor = await this.mentors.adminUpdate(memberId, body);
+    await this.activity.audit(actor, 'mentor.update', client, {
+      type: 'member',
+      id: memberId,
+      label: mentor.email,
+    });
+    return mentor;
   }
 
   @Patch('admin/mentors/:memberId')

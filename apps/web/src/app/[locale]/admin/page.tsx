@@ -24,6 +24,12 @@ import { requireAdmin } from '@/lib/auth/session';
 
 const QUICK = [
   {
+    key: 'mentor',
+    href: '/admin/mentors/new',
+    tone: 'text-tone-rose bg-tone-rose/10 ring-tone-rose/25',
+    path: 'M10 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M18 8v6M15 11h6',
+  },
+  {
     key: 'spotlight',
     href: '/admin/spotlight',
     tone: 'text-tone-violet bg-tone-violet/10 ring-tone-violet/25',

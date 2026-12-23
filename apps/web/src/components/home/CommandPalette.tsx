@@ -116,7 +116,7 @@ export function CommandPalette({ items, labels }: { items: PaletteItem[]; labels
         aria-hidden="true"
         className="absolute inset-x-0 -bottom-24 h-56 bg-[radial-gradient(50%_50%_at_50%_50%,color-mix(in_oklab,var(--color-primary)_22%,transparent),transparent)]"
       />
-      <div className="relative overflow-hidden rounded-[1.25rem] border border-white/10 bg-surface/95 shadow-[0_0_0_1px_rgb(0_0_0/0.4),0_40px_120px_-20px_rgb(0_0_0/0.8),inset_0_1px_0_rgb(255_255_255/0.06)]">
+      <div className="relative overflow-hidden rounded-[1.25rem] border border-white/10 bg-surface/95 shadow-3">
         {/* Search */}
         <div className="flex items-center gap-3 border-b border-white/[0.07] px-5">
           <svg

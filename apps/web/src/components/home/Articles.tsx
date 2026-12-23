@@ -5,6 +5,7 @@ import { articles } from '@/config/articles';
 import { Link } from '@/i18n/navigation';
 import { publicApi } from '@/lib/api/public';
 import { BlogCarousel, type CarouselPost } from './BlogCarousel';
+import { BlogRing } from './BlogRing';
 
 /**
  * Community writing as a card row: published blog posts (incl. Medium/LinkedIn imports),
@@ -51,37 +52,36 @@ export async function Articles() {
   const posts = fromBlog.length >= 4 ? fromBlog : [...fromBlog, ...curated].slice(0, 12);
 
   return (
-    <section aria-labelledby="articles-title">
-      <Container className="flex flex-col gap-8 py-24 md:py-28">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="flex flex-col gap-4">
-            <p className="font-mono text-xs tracking-[0.18em] text-fg-subtle uppercase">
-              {t('eyebrow')}
-            </p>
-            <h2
-              id="articles-title"
-              className="max-w-[20ch] text-[clamp(2rem,1.4rem+2vw,3.25rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-balance"
-            >
-              {t('title')}
-            </h2>
-          </div>
+    <>
+      <div className="hidden lg:block motion-reduce:hidden">
+        <BlogRing
+          posts={posts.slice(0, 10)}
+          title={t('title')}
+          all={t('all')}
+          opensInNewTab={tc('opensInNewTab')}
+        />
+      </div>
+      {/* Small screens and reduced motion: the same posts in a row you swipe. */}
+      <section aria-label={t('title')} data-scene="none" className="lg:hidden motion-reduce:block">
+        <Container className="flex flex-col gap-6 py-24">
+          <h2 className="home-heading">{t('title')}</h2>
+          <BlogCarousel
+            posts={posts}
+            labels={{
+              previous: t('previous'),
+              next: t('next'),
+              opensInNewTab: tc('opensInNewTab'),
+              region: t('title'),
+            }}
+          />
           <Link
             href="/blog"
-            className="text-sm font-semibold text-fg-muted underline-offset-4 hover:text-fg hover:underline"
+            className="self-start font-semibold underline decoration-line-strong underline-offset-4"
           >
-            {t('all')} →
+            {t('all')}
           </Link>
-        </div>
-        <BlogCarousel
-          posts={posts}
-          labels={{
-            previous: t('previous'),
-            next: t('next'),
-            opensInNewTab: tc('opensInNewTab'),
-            region: t('title'),
-          }}
-        />
-      </Container>
-    </section>
+        </Container>
+      </section>
+    </>
   );
 }

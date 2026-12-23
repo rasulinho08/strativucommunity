@@ -69,7 +69,10 @@ export function SiteHeader() {
           <AuthNav />
         </div>
       </div>
-      <nav aria-label={t('navLabel')} className="header-pill mx-auto mt-1 max-w-[72rem] lg:hidden">
+      <nav
+        aria-label={t('navLabel')}
+        className="header-pill mx-auto mt-1.5 w-fit rounded-xl bg-canvas/80 px-2 backdrop-blur-xl lg:hidden"
+      >
         <ul className="flex items-center justify-center gap-1">{navLinks}</ul>
       </nav>
     </header>

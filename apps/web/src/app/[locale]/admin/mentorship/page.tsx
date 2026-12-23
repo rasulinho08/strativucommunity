@@ -68,7 +68,10 @@ export default async function AdminMentorshipPage({
           <ButtonLink href="/admin/settings#s-mentorship" variant="secondary">
             {t('programSettings')}
           </ButtonLink>
-          <ButtonLink href="/mentorship">{t('viewPage')}</ButtonLink>
+          <ButtonLink href="/mentorship" variant="secondary">
+            {t('viewPage')}
+          </ButtonLink>
+          <ButtonLink href="/admin/mentors/new">{t('addMentor')}</ButtonLink>
         </div>
       </div>
 

@@ -2,10 +2,13 @@ import { HttpStatus, Injectable } from '@nestjs/common';
 import {
   ADMIN_PAGE_SIZE,
   MEMBERS_PAGE_SIZE,
+  type AdminMentorDetail,
   type MentorCard,
   type MentorCardList,
   type MentorProfile,
   type MentorshipRequest,
+  type adminMentorCreateSchema,
+  type adminMentorUpdateSchema,
   type adminMentorsQuerySchema,
   type mentorApplicationSchema,
   type mentorsQuerySchema,
@@ -20,6 +23,7 @@ import type { Member, Prisma } from '#/generated/prisma/client.js';
 import { MailService } from '#/mail/mail.service.js';
 import { emailLayout, escapeHtml } from '#/mail/templates.js';
 import { PrismaService } from '#/prisma/prisma.service.js';
+import { asLinks } from '#/profiles/profile.utils.js';
 import { ProfilesService, toMemberCard } from '#/profiles/profiles.service.js';
 
 type RequestRow = Prisma.MentorshipRequestGetPayload<{
@@ -189,6 +193,95 @@ export class MentorsService {
       },
     });
     return { email: row.member.email, profile: await this.profiles.mentorWithStats(updated) };
+  }
+
+  async adminGet(memberId: string): Promise<AdminMentorDetail> {
+    const member = await this.prisma.member.findUnique({
+      where: { id: memberId },
+      include: { mentorProfile: true },
+    });
+    if (!member?.mentorProfile)
+      throw new ApiException(HttpStatus.NOT_FOUND, 'NOT_FOUND', 'Mentor not found.');
+    return {
+      memberId: member.id,
+      name: member.name,
+      email: member.email,
+      handle: member.handle ?? '',
+      headline: member.headline,
+      linkedin: asLinks(member.links).linkedin,
+      hasAccount: member.passwordHash !== null,
+      mentor: await this.profiles.mentorWithStats(member.mentorProfile),
+    };
+  }
+
+  /**
+   * Adds a mentor on their behalf. A new email gets a member row without a password (it can't
+   * sign in); an existing member keeps their own name and gets the mentor profile attached.
+   */
+  async adminCreate(input: z.output<typeof adminMentorCreateSchema>): Promise<AdminMentorDetail> {
+    const { name, email, consent: _consent, headline, linkedin, ...profile } = input;
+    const found = await this.prisma.member.findUnique({
+      where: { email },
+      include: { mentorProfile: true },
+    });
+    if (found?.mentorProfile)
+      throw new ApiException(
+        HttpStatus.CONFLICT,
+        'MENTOR_APPLICATION_EXISTS',
+        'This person is already in the mentor list.',
+      );
+    const mentorProfile = { create: { ...profile, decidedAt: new Date() } };
+    const member = found
+      ? await this.prisma.member.update({
+          where: { id: found.id },
+          data: {
+            mentorProfile,
+            ...(headline ? { headline } : {}),
+            ...(linkedin ? { links: { ...asLinks(found.links), linkedin } } : {}),
+          },
+        })
+      : await this.prisma.member.create({
+          data: {
+            name,
+            email,
+            segment: 'mentor',
+            interests: [],
+            language: input.languages[0] ?? 'az',
+            consentAt: new Date(),
+            headline,
+            links: { linkedin, github: null, website: null, x: null },
+            mentorProfile,
+          },
+        });
+    await this.profiles.ensureHandle(member);
+    return this.adminGet(member.id);
+  }
+
+  async adminUpdate(
+    memberId: string,
+    input: z.output<typeof adminMentorUpdateSchema>,
+  ): Promise<AdminMentorDetail> {
+    const before = await this.prisma.member.findUnique({
+      where: { id: memberId },
+      include: { mentorProfile: true },
+    });
+    if (!before?.mentorProfile)
+      throw new ApiException(HttpStatus.NOT_FOUND, 'NOT_FOUND', 'Mentor not found.');
+    const { headline, linkedin, ...profile } = input;
+    await this.prisma.member.update({
+      where: { id: memberId },
+      data: {
+        headline,
+        links: { ...asLinks(before.links), linkedin },
+        mentorProfile: {
+          update: {
+            ...profile,
+            ...(profile.status !== before.mentorProfile.status ? { decidedAt: new Date() } : {}),
+          },
+        },
+      },
+    });
+    return this.adminGet(memberId);
   }
 
   // --- mentorship requests ------------------------------------------------------------------

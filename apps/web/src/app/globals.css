@@ -536,3 +536,47 @@ body:has([data-channel-dock]) footer {
     transform: none;
   }
 }
+
+/* Home page: section headings, the two buttons, and the flat logo that stands in for the 3D
+   mark until it is drawn (SceneStage sets data-scene-on). */
+.home-heading {
+  font-size: clamp(2.25rem, 1.3rem + 3.6vw, 4.5rem);
+  line-height: 1.02;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.home-cta,
+.home-cta-quiet {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  border-radius: 999px;
+  padding-inline: clamp(1.15rem, 0.7rem + 2vw, 1.75rem);
+  font-weight: 600;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.home-cta {
+  background: var(--fg);
+  color: var(--canvas);
+}
+.home-cta:hover,
+.home-cta:focus-visible {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.home-cta-quiet {
+  border: 1px solid var(--line-strong);
+}
+.home-cta-quiet:hover {
+  border-color: var(--fg);
+}
+.scene-still {
+  transition: opacity 0.5s;
+}
+[data-scene-on] .scene-still {
+  opacity: 0;
+}

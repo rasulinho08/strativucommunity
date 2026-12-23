@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { MentorDecision } from '@/components/admin/MentorDecision';
 import { Pagination } from '@/components/admin/Pagination';
+import { ButtonLink } from '@/components/ui/Button';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { firstParam, toQueryString, type SearchParams } from '@/lib/admin';
@@ -47,9 +48,12 @@ export default async function AdminMentorsPage({
 
   return (
     <div className="flex flex-col gap-8 pb-8">
-      <div className="flex flex-col gap-2">
-        <h1 className="font-display text-title">{t('title')}</h1>
-        <p className="text-lead text-fg-muted">{t('lead')}</p>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-2">
+          <h1 className="font-display text-title">{t('title')}</h1>
+          <p className="text-lead text-fg-muted">{t('lead')}</p>
+        </div>
+        <ButtonLink href="/admin/mentors/new">{t('add')}</ButtonLink>
       </div>
       <nav aria-label={t('filterLabel')}>
         <ul className="inline-flex flex-wrap gap-1 rounded-full bg-surface-2 p-1">
@@ -103,6 +107,13 @@ export default async function AdminMentorsPage({
               </ul>
               <p className="text-sm whitespace-pre-line text-fg-muted">{m.mentor.topics}</p>
               <p className="text-sm">
+                <Link
+                  href={`/admin/mentors/${m.id}`}
+                  className="text-accent underline-offset-4 hover:underline"
+                >
+                  {t('edit')}
+                </Link>
+                {' · '}
                 {m.mentor.calendlyUrl ? (
                   <a
                     href={m.mentor.calendlyUrl}

@@ -50,7 +50,12 @@ export default async function AdminEventsPage({
           <h1 className="font-display text-title">{t('title')}</h1>
           <p className="text-lead text-fg-muted">{t('lead')}</p>
         </div>
-        <ButtonLink href="/admin/events/new">{t('new')}</ButtonLink>
+        <div className="flex flex-wrap gap-2">
+          <ButtonLink href="/admin/mentors/new" variant="secondary">
+            {t('newMentorship')}
+          </ButtonLink>
+          <ButtonLink href="/admin/events/new">{t('new')}</ButtonLink>
+        </div>
       </div>
       {list.items.length === 0 ? (
         <p className="rounded-panel border border-line p-6 text-fg-muted">{t('empty')}</p>

@@ -1,6 +1,6 @@
 'use client';
 
-import type { MentorOffering, MentorProfile } from '@strativu/shared';
+import type { MentorApplicationInput, MentorOffering, MentorProfile } from '@strativu/shared';
 import { useTranslations } from 'next-intl';
 import { useRef, useState } from 'react';
 import { Checkbox } from '@/components/ui/Checkbox';
@@ -18,7 +18,24 @@ const splitTags = (value: string) =>
     .map((s) => s.trim())
     .filter(Boolean);
 
-export function MentorApplyForm({ existing }: { existing: MentorProfile | null }) {
+/**
+ * The mentor profile form. Members use it to apply or edit their own profile; the admin panel
+ * passes `onSave` (and its own fields as `before` / `after`) to add or edit someone else.
+ */
+export function MentorApplyForm({
+  existing,
+  onSave,
+  before,
+  after,
+  submitLabel,
+}: {
+  existing: MentorProfile | null;
+  /** Replaces the member's own apply/update call. Return a message to show, or nothing. */
+  onSave?: (body: MentorApplicationInput) => Promise<string | void>;
+  before?: React.ReactNode;
+  after?: React.ReactNode;
+  submitLabel?: string;
+}) {
   const t = useTranslations('mentors.apply');
   const tErrors = useTranslations('errors');
   const router = useRouter();
@@ -65,6 +82,11 @@ export function MentorApplyForm({ existing }: { existing: MentorProfile | null }
       offerings: offerings.filter((o) => o.title.trim().length >= 2),
     };
     try {
+      if (onSave) {
+        const message = await onSave(body);
+        if (message) setAlert({ tone: 'success', message });
+        return;
+      }
       if (existing && existing.status !== 'rejected') await updateMentorProfile(body);
       else await applyAsMentor(body);
       setAlert({
@@ -78,7 +100,9 @@ export function MentorApplyForm({ existing }: { existing: MentorProfile | null }
         message:
           caught instanceof ApiClientError && caught.code === 'VALIDATION_FAILED'
             ? t('invalid')
-            : commonApiErrorMessage(caught, tErrors),
+            : caught instanceof ApiClientError && caught.code === 'MENTOR_APPLICATION_EXISTS'
+              ? t('exists')
+              : commonApiErrorMessage(caught, tErrors),
       });
     } finally {
       setBusy(false);
@@ -99,6 +123,7 @@ export function MentorApplyForm({ existing }: { existing: MentorProfile | null }
           <p>{alert.message}</p>
         </FormAlert>
       ) : null}
+      {before}
       <TextField
         label={t('expertise')}
         hint={t('expertiseHint')}
@@ -270,9 +295,10 @@ export function MentorApplyForm({ existing }: { existing: MentorProfile | null }
         <Checkbox label="Azərbaycanca" checked={az} onChange={(e) => setAz(e.target.checked)} />
         <Checkbox label="English" checked={en} onChange={(e) => setEn(e.target.checked)} />
       </fieldset>
-      <p className="text-sm text-fg-muted">{t('publicNote')}</p>
+      {after}
+      {onSave ? null : <p className="text-sm text-fg-muted">{t('publicNote')}</p>}
       <SubmitButton busy={busy} busyLabel={t('sending')} className="self-start">
-        {existing && existing.status !== 'rejected' ? t('save') : t('submit')}
+        {submitLabel ?? (existing && existing.status !== 'rejected' ? t('save') : t('submit'))}
       </SubmitButton>
     </form>
   );
