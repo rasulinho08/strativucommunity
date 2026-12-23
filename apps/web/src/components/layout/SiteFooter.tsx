@@ -19,6 +19,7 @@ export function SiteFooter() {
 
   const pages = [
     { href: '/events', label: t('header.events') },
+    { href: '/mentorship', label: t('header.mentorship') },
     { href: '/members', label: t('header.members') },
     { href: '/blog', label: t('footer.blog') },
     { href: '/leaderboard', label: t('leaderboard.eyebrow') },
