@@ -27,11 +27,7 @@ export function StripeWipe({ closing = false }: { closing?: boolean }) {
       className="stripes flex h-[42vh] flex-col"
     >
       {Array.from({ length: BARS }, (_, i) => (
-        <span
-          key={i}
-          style={{ '--i': i } as React.CSSProperties}
-          className="flex-1 bg-primary-line"
-        />
+        <span key={i} style={{ '--i': i } as React.CSSProperties} className="flex-1 bg-band" />
       ))}
     </div>
   );

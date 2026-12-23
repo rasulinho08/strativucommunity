@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import { ChannelLogo } from '@/components/brand/ChannelLogo';
+import { Logo } from '@/components/brand/Logo';
 import { Container } from '@/components/ui/Container';
 import { channels, type ChannelId } from '@/config/channels';
 import { cn } from '@/lib/cn';
@@ -30,7 +31,13 @@ export async function Socials() {
     <section aria-labelledby="socials-title" className="relative">
       <StripeWipe />
       <div className="band">
-        <Container className="flex flex-col gap-10 py-16 md:gap-14 md:py-24">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 right-0 origin-right -translate-y-1/2 scale-125 opacity-[0.05] brightness-0 md:right-[2vw] md:scale-[2.7] dark:opacity-10 dark:brightness-200 dark:grayscale"
+        >
+          <Logo variant="mark" height={256} />
+        </div>
+        <Container className="relative flex flex-col gap-10 py-16 md:gap-14 md:py-24">
           <SharpTitle id="socials-title" className="home-heading max-w-[14ch]">
             {t('home.socials.title')}
           </SharpTitle>

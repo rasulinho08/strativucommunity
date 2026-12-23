@@ -50,6 +50,9 @@
   --tone-amber: #f59e0b;
   --tone-rose: #f43f5e;
   --tone-emerald: #10b981;
+  --band: #d3e3ff;
+  --band-glow: #7db4ff;
+  --band-spark: #8fe3ff;
   color-scheme: light;
 }
 
@@ -80,6 +83,9 @@
   --shadow-2: 0 1px 2px #00000080, 0 10px 24px -14px #000000e6;
   --shadow-3: 0 1px 3px #00000099, 0 32px 70px -36px #000000;
   --brand-grad: linear-gradient(120deg, #8faeee 0%, #6e97ea 100%);
+  --band: #0a1c48;
+  --band-glow: #1258d8;
+  --band-spark: #0a8beb;
   color-scheme: dark;
 }
 
@@ -127,6 +133,7 @@
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
   --color-star: var(--star);
+  --color-band: var(--band);
   --shadow-1: var(--shadow-1);
   --shadow-2: var(--shadow-2);
   --shadow-3: var(--shadow-3);
@@ -589,8 +596,17 @@ body:has([data-channel-dock]) footer {
   --fg-muted: var(--fg);
   --line: color-mix(in srgb, var(--fg) 22%, transparent);
   --surface-3: color-mix(in srgb, var(--fg) 10%, transparent);
+  position: relative;
+  overflow: hidden;
   margin-block: -1px;
-  background: var(--primary-line);
+  /* The glows fade out before the edges, where the flat stripes join. */
+  background:
+    radial-gradient(
+      48% 46% at 82% 42%,
+      color-mix(in srgb, var(--band-spark) 60%, transparent),
+      transparent
+    ),
+    radial-gradient(75% 50% at 62% 50%, var(--band-glow), transparent), var(--band);
 }
 .stripes {
   --v: 0.6;
