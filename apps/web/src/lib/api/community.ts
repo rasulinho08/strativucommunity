@@ -26,6 +26,9 @@ import type {
   OwnPublicProfile,
   RegistrationStatus,
   UpdatePublicProfileInput,
+  ImportApplicationsInput,
+  ImportApplicationsResult,
+  UpdateApplicationInput,
 } from '@strativu/shared';
 import { apiRequest } from './client';
 
@@ -149,3 +152,21 @@ export const adminEditMentor = (memberId: string, body: AdminMentorUpdateInput) 
     method: 'PUT',
     body,
   });
+
+// --- mentorship applications (admin) -----------------------------------------------------
+const APPLICATIONS = '/admin/mentorship/applications';
+
+export const adminImportApplications = (body: ImportApplicationsInput) =>
+  apiRequest<ImportApplicationsResult, ImportApplicationsInput>(`${APPLICATIONS}/import`, {
+    method: 'POST',
+    body,
+  });
+
+export const adminUpdateApplication = (id: string, body: UpdateApplicationInput) =>
+  apiRequest<{ ok: true }, UpdateApplicationInput>(`${APPLICATIONS}/${id}`, {
+    method: 'PATCH',
+    body,
+  });
+
+export const adminDeleteApplication = (id: string) =>
+  apiRequest<void>(`${APPLICATIONS}/${id}`, { method: 'DELETE' });

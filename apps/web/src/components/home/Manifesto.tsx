@@ -19,8 +19,7 @@ function Word({
 }
 
 /**
- * One sentence, read at the pace of the scroll: each word lights up while the mark turns
- * above it. With reduced motion it is a plain paragraph.
+ * One sentence, read at the pace of the scroll: each word lights up in turn. With reduced motion it is a plain paragraph.
  */
 export function Manifesto({ text }: { text: string }) {
   const ref = useRef<HTMLElement>(null);
@@ -40,10 +39,9 @@ export function Manifesto({ text }: { text: string }) {
     );
 
   return (
-    <section ref={ref} data-scene="path" className="relative h-[230vh]">
+    <section ref={ref} className="relative h-[190vh]">
       <div className="sticky top-0 flex h-svh items-center">
-        <Container className="flex flex-col items-center gap-8 pt-24 md:gap-10">
-          <div data-scene-anchor aria-hidden="true" className="size-[min(38vw,24svh)]" />
+        <Container>
           <p className={cls}>
             {words.map((word, i) => {
               const from = 0.08 + (i / words.length) * 0.72;

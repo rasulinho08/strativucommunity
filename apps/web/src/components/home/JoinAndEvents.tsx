@@ -3,8 +3,9 @@ import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import { Container } from '@/components/ui/Container';
 import { Link } from '@/i18n/navigation';
 import { publicApi } from '@/lib/api/public';
+import { SharpTitle } from './SharpTitle';
 
-/** Upcoming events as a quiet list beside the 3D mark (see mark-scene.ts). Cached 5 min. */
+/** Upcoming events as a quiet list beside their heading. Cached 5 min. */
 export async function JoinAndEvents() {
   const [t, format, locale, list] = await Promise.all([
     getTranslations('home'),
@@ -16,13 +17,12 @@ export async function JoinAndEvents() {
   const lang = locale === 'en' ? 'en' : 'az';
 
   return (
-    <section aria-labelledby="events-title" data-scene="events" className="relative">
-      <Container className="grid items-center gap-10 py-24 md:py-40 lg:grid-cols-2 lg:gap-16">
-        <div data-scene-anchor aria-hidden="true" className="mx-auto h-64 w-full lg:h-[28rem]" />
+    <section aria-labelledby="events-title" className="relative">
+      <Container className="grid gap-10 py-24 md:py-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-16">
+        <SharpTitle id="events-title" className="home-heading max-w-[12ch]">
+          {t('events.title')}
+        </SharpTitle>
         <div className="flex flex-col items-start gap-8">
-          <h2 id="events-title" className="home-heading max-w-[12ch]">
-            {t('events.title')}
-          </h2>
           {upcoming.length ? (
             <ul className="flex w-full flex-col">
               {upcoming.map((event) => {

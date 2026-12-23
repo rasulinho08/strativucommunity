@@ -109,6 +109,9 @@ export const AUDIT_ACTIONS = [
   'spotlight.update',
   'spotlight.delete',
   'media.upload',
+  'mentorship.import',
+  'mentorship.application_update',
+  'mentorship.application_delete',
 ] as const;
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];
 

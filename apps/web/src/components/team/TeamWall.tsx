@@ -137,7 +137,7 @@ export function TeamWall({
 
   if (reduceMotion)
     return (
-      <section aria-labelledby="team-title" data-scene="none" className="page-container py-16">
+      <section aria-labelledby="team-title" className="page-container py-16">
         <h1 id="team-title" className="home-heading max-w-[14ch]">
           {title}
         </h1>
@@ -165,12 +165,7 @@ export function TeamWall({
   const rows = { wide: Math.ceil(people.length / 4), narrow: Math.ceil(people.length / 2) };
 
   return (
-    <section
-      ref={ref}
-      aria-labelledby="team-title"
-      data-scene="none"
-      className="relative -mt-20 h-[340vh]"
-    >
+    <section ref={ref} aria-labelledby="team-title" className="relative -mt-20 h-[340vh]">
       <div className="sticky top-0 h-svh overflow-hidden">
         <motion.h1
           id="team-title"

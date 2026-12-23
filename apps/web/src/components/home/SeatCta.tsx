@@ -1,6 +1,7 @@
 import { Logo } from '@/components/brand/Logo';
 import { Container } from '@/components/ui/Container';
 import { Link } from '@/i18n/navigation';
+import { SharpTitle } from './SharpTitle';
 
 /** Closing invitation: the mark comes to rest in the middle and lights up with the button. */
 export function SeatCta({ title, body, button }: { title: string; body: string; button: string }) {
@@ -14,9 +15,9 @@ export function SeatCta({ title, body, button }: { title: string; body: string; 
         >
           <Logo variant="mark" height={256} className="scene-still" />
         </div>
-        <h2 id="cta-title" className="home-heading max-w-[14ch]">
+        <SharpTitle id="cta-title" className="home-heading max-w-[14ch]">
           {title}
-        </h2>
+        </SharpTitle>
         <p className="text-lg text-fg-muted">{body}</p>
         <Link href="/signup" data-scene-lit className="home-cta">
           {button}

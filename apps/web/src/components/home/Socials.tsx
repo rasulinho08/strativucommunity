@@ -4,6 +4,8 @@ import { Container } from '@/components/ui/Container';
 import { channels, type ChannelId } from '@/config/channels';
 import { cn } from '@/lib/cn';
 import { getSettings } from '@/lib/settings';
+import { SharpTitle } from './SharpTitle';
+import { StripeWipe } from './StripeWipe';
 
 /** Logo tile colour on hover, one per channel. */
 const TILE: Record<ChannelId, string> = {
@@ -25,59 +27,61 @@ export async function Socials() {
   if (!shown.length) return null;
 
   return (
-    <section aria-labelledby="socials-title" data-scene="mark" className="relative">
-      <Container className="flex flex-col gap-10 py-24 md:gap-14 md:py-40">
-        <div className="flex items-center justify-between gap-6">
-          <h2 id="socials-title" className="home-heading max-w-[14ch]">
+    <section aria-labelledby="socials-title" className="relative">
+      <StripeWipe />
+      <div className="band">
+        <Container className="flex flex-col gap-10 py-16 md:gap-14 md:py-24">
+          <SharpTitle id="socials-title" className="home-heading max-w-[14ch]">
             {t('home.socials.title')}
-          </h2>
-          <div data-scene-anchor aria-hidden="true" className="size-20 shrink-0 md:size-40" />
-        </div>
-        <ul className="border-b border-line">
-          {shown.map((channel) => {
-            const m = meta.get(channel.id);
-            const note =
-              (locale === 'en' ? m?.noteEn : m?.noteAz) || t(`channels.${channel.id}.description`);
-            return (
-              <li key={channel.id} className="border-t border-line">
-                <a
-                  href={channel.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-5 gap-y-1 py-6 md:grid-cols-[auto_minmax(0,1.2fr)_minmax(0,1fr)] md:gap-x-8 md:py-8"
-                >
-                  <span
-                    className={cn(
-                      'flex size-14 items-center justify-center rounded-2xl bg-surface-3 transition-[background-color,color,rotate] duration-300 group-hover:-rotate-6 md:size-20 motion-reduce:group-hover:rotate-0',
-                      TILE[channel.id],
-                    )}
+          </SharpTitle>
+          <ul className="border-b border-line">
+            {shown.map((channel) => {
+              const m = meta.get(channel.id);
+              const note =
+                (locale === 'en' ? m?.noteEn : m?.noteAz) ||
+                t(`channels.${channel.id}.description`);
+              return (
+                <li key={channel.id} className="border-t border-line">
+                  <a
+                    href={channel.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-5 gap-y-1 py-6 md:grid-cols-[auto_minmax(0,1.2fr)_minmax(0,1fr)] md:gap-x-8 md:py-8"
                   >
-                    <ChannelLogo id={channel.id} className="size-7 md:size-9" />
-                  </span>
-                  <h3 className="text-[clamp(1.6rem,1rem+2.6vw,3.25rem)] leading-tight font-semibold tracking-[-0.04em]">
-                    {t(`channels.${channel.id}.name`)}
-                  </h3>
-                  <p className="col-start-2 text-fg-muted md:col-start-3 md:text-lg">
-                    {m?.count ? (
-                      <span className="font-semibold text-fg">
-                        {m.count}{' '}
-                        {t(
-                          channel.id === 'whatsapp' || channel.id === 'linkedin'
-                            ? 'home.socials.members'
-                            : 'home.socials.followers',
-                        )}
-                        .{' '}
-                      </span>
-                    ) : null}
-                    {note}
-                  </p>
-                  <span className="sr-only">{t('common.opensInNewTab')}</span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </Container>
+                    <span
+                      className={cn(
+                        'flex size-14 items-center justify-center rounded-2xl bg-surface-3 transition-[background-color,color,rotate] duration-300 group-hover:-rotate-6 md:size-20 motion-reduce:group-hover:rotate-0',
+                        TILE[channel.id],
+                      )}
+                    >
+                      <ChannelLogo id={channel.id} className="size-7 md:size-9" />
+                    </span>
+                    <h3 className="text-[clamp(1.6rem,1rem+2.6vw,3.25rem)] leading-tight font-semibold tracking-[-0.04em]">
+                      {t(`channels.${channel.id}.name`)}
+                    </h3>
+                    <p className="col-start-2 text-fg-muted md:col-start-3 md:text-lg">
+                      {m?.count ? (
+                        <span className="font-semibold text-fg">
+                          {m.count}{' '}
+                          {t(
+                            channel.id === 'whatsapp' || channel.id === 'linkedin'
+                              ? 'home.socials.members'
+                              : 'home.socials.followers',
+                          )}
+                          .{' '}
+                        </span>
+                      ) : null}
+                      {note}
+                    </p>
+                    <span className="sr-only">{t('common.opensInNewTab')}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </Container>
+      </div>
+      <StripeWipe closing />
     </section>
   );
 }

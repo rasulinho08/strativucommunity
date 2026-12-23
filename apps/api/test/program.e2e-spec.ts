@@ -12,6 +12,7 @@ import type {
   SessionFeedbackList,
   AdminEvent,
   ApiErrorResponse,
+  ApplicationList,
 } from '@strativu/shared';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -286,5 +287,33 @@ describe('settings, event types, mentorship programme (e2e)', () => {
     expect(updated).toMatchObject({ headline: 'CRO', mentor: { status: 'paused' } });
     await request(server()).get(`/api/v1/mentorship/mentors/${created.handle}`).expect(404);
     await app.get(PrismaService).member.deleteMany({ where: { email } });
+  });
+
+  it('imports mentorship applications once, updates and deletes them', async () => {
+    await prisma.mentorshipApplication.deleteMany({ where: { email: { endsWith: DOMAIN } } });
+    const rows = [1, 2].map((n) => ({
+      submittedAt: `2026-12-21T1${n}:00:00.000Z`,
+      name: `Applicant ${n}`,
+      email: `Applicant${n}${DOMAIN}`,
+      phone: '050',
+      linkedin: '',
+      answers: [{ q: 'Sual', a: 'Cavab' }],
+    }));
+    const url = '/api/v1/admin/mentorship/applications';
+    await request(server()).get(url).expect(401);
+    const admin = agents.admin!;
+    const first = await admin.post(`${url}/import`).send({ rows }).expect(200);
+    expect(first.body).toEqual({ created: 2, skipped: 0 });
+    const list = await admin.get(url).expect(200);
+    const mine = (list.body as ApplicationList).items.find((i) => i.name === 'Applicant 1')!;
+    expect(mine).toMatchObject({ stage: 'new', answers: [{ q: 'Sual', a: 'Cavab' }] });
+    await admin.patch(`${url}/${mine.id}`).send({ stage: 'accepted', note: 'ok' }).expect(200);
+    const again = await admin.post(`${url}/import`).send({ rows }).expect(200);
+    expect(again.body).toEqual({ created: 0, skipped: 2 });
+    const accepted = await admin.get(`${url}?stage=accepted`).expect(200);
+    expect((accepted.body as ApplicationList).items.map((i) => i.note)).toContain('ok');
+    await admin.delete(`${url}/${mine.id}`).expect(204);
+    await admin.delete(`${url}/${mine.id}`).expect(404);
+    await prisma.mentorshipApplication.deleteMany({ where: { email: { endsWith: DOMAIN } } });
   });
 });

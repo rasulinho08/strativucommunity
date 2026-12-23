@@ -5,13 +5,14 @@ import { NewsletterForm } from '@/components/newsletter/NewsletterForm';
 import { Container } from '@/components/ui/Container';
 import { channels, CONTACT_EMAIL, STRATIVU_URL } from '@/config/channels';
 import { Link } from '@/i18n/navigation';
+import { StringWordmark } from './StringWordmark';
 
 const linkClass =
   'inline-flex min-h-8 min-w-6 items-center text-fg-muted transition-colors hover:text-fg underline-offset-4 hover:underline';
 
 /**
  * Footer laid out like strativu.com's: newsletter, brand, page / legal / contact columns, and
- * the giant faded wordmark scrolling underneath.
+ * the name drawn in strings underneath.
  */
 export function SiteFooter() {
   const t = useTranslations();
@@ -165,23 +166,9 @@ export function SiteFooter() {
         </div>
       </Container>
 
-      {/* Decorative: the wordmark, huge and faded, sliding slowly (static with reduced motion). */}
-      <div
-        aria-hidden="true"
-        className="relative -mt-2 select-none [mask-image:linear-gradient(to_bottom,black_20%,transparent)]"
-      >
-        <div className="wordmark-track flex w-max">
-          {[0, 1].map((copy) => (
-            <p
-              key={copy}
-              className="shrink-0 pr-[0.35em] text-[clamp(5rem,15vw,15rem)] leading-[0.9] font-semibold tracking-[-0.05em] whitespace-nowrap text-fg/[0.06]"
-            >
-              {t('footer.wordmark')} <span className="text-primary/20">✦</span>{' '}
-              {t('footer.wordmark')} <span className="text-primary/20">✦</span>
-            </p>
-          ))}
-        </div>
-      </div>
+      <Container className="pb-10">
+        <StringWordmark text={t('footer.wordmark')} />
+      </Container>
     </footer>
   );
 }

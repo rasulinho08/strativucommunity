@@ -1,10 +1,15 @@
-import type {
-  AdminProgramOverview,
-  MentorBookingList,
-  SessionFeedbackList,
+import {
+  APPLICATION_STAGES,
+  type AdminProgramOverview,
+  type ApplicationList,
+  type ApplicationStage,
+  type MentorBookingList,
+  type SessionFeedbackList,
 } from '@strativu/shared';
 import type { Metadata } from 'next';
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
+import { ApplicationCard } from '@/components/admin/ApplicationCard';
+import { ApplicationImport } from '@/components/admin/ApplicationImport';
 import { KpiTile } from '@/components/admin/KpiTile';
 import { Pagination } from '@/components/admin/Pagination';
 import { ButtonLink } from '@/components/ui/Button';
@@ -36,12 +41,21 @@ export default async function AdminMentorshipPage({
   setRequestLocale(locale);
   const raw = await searchParams;
   const mentor = firstParam(raw.mentor);
-  const tab = firstParam(raw.tab) === 'feedback' ? 'feedback' : 'bookings';
+  const rawTab = firstParam(raw.tab);
+  // A mentor filter only makes sense for bookings and feedback.
+  const tab =
+    rawTab === 'feedback' || rawTab === 'bookings' ? rawTab : mentor ? 'bookings' : 'applications';
+  const stage = APPLICATION_STAGES.find((s) => s === firstParam(raw.stage));
   const page = Number(firstParam(raw.page)) || 1;
   await requireAdmin(locale, '/admin/mentorship');
   const q = toQueryString({ mentor, page: page > 1 ? page : undefined });
-  const [overview, bookings, feedback, t, format] = await Promise.all([
+  const [overview, applications, bookings, feedback, t, format] = await Promise.all([
     serverApi<AdminProgramOverview>('/admin/mentorship/overview'),
+    tab === 'applications'
+      ? serverApi<ApplicationList>(
+          `/admin/mentorship/applications${toQueryString({ stage, page: page > 1 ? page : undefined })}`,
+        )
+      : null,
     tab === 'bookings' ? serverApi<MentorBookingList>(`/admin/mentorship/bookings${q}`) : null,
     tab === 'feedback' ? serverApi<SessionFeedbackList>(`/admin/mentorship/feedback${q}`) : null,
     getTranslations('admin.mentorship'),
@@ -51,8 +65,8 @@ export default async function AdminMentorshipPage({
   const tabCls =
     'inline-flex min-h-10 items-center rounded-full px-4 text-sm text-fg-muted hover:text-fg aria-[current=page]:bg-surface aria-[current=page]:text-fg aria-[current=page]:shadow-1';
   const link = (next: Record<string, string | undefined>) =>
-    `/admin/mentorship${toQueryString({ mentor, tab: tab === 'feedback' ? 'feedback' : undefined, ...next })}`;
-  const list = tab === 'bookings' ? bookings : feedback;
+    `/admin/mentorship${toQueryString({ mentor, stage, tab: tab === 'applications' ? undefined : tab, ...next })}`;
+  const list = applications ?? bookings ?? feedback;
 
   return (
     <div className="flex flex-col gap-8 pb-8">
@@ -161,7 +175,16 @@ export default async function AdminMentorshipPage({
           <ul className="inline-flex gap-1 rounded-full bg-surface-2 p-1">
             <li>
               <Link
-                href={`/admin/mentorship${toQueryString({ mentor })}`}
+                href="/admin/mentorship"
+                aria-current={tab === 'applications' ? 'page' : undefined}
+                className={tabCls}
+              >
+                {t('applications.tab')}
+              </Link>
+            </li>
+            <li>
+              <Link
+                href={`/admin/mentorship${toQueryString({ mentor, tab: 'bookings' })}`}
                 aria-current={tab === 'bookings' ? 'page' : undefined}
                 className={tabCls}
               >
@@ -188,6 +211,51 @@ export default async function AdminMentorshipPage({
           </Link>
         ) : null}
       </div>
+
+      {applications ? (
+        <>
+          <ApplicationImport open={!stage && applications.total === 0} />
+          <nav aria-label={t('applications.stageLabel')}>
+            <ul className="flex flex-wrap gap-2">
+              {([undefined, ...APPLICATION_STAGES] as (ApplicationStage | undefined)[]).map((s) => (
+                <li key={s ?? 'all'}>
+                  <Link
+                    href={`/admin/mentorship${toQueryString({ stage: s })}`}
+                    aria-current={stage === s ? 'page' : undefined}
+                    className="inline-flex min-h-10 items-center gap-2 rounded-full border border-line px-4 text-sm text-fg-muted hover:text-fg aria-[current=page]:border-primary aria-[current=page]:text-fg"
+                  >
+                    {s ? t(`applications.stages.${s}`) : t('applications.all')}
+                    <span className="tabular-nums">
+                      {s
+                        ? applications.counts[s]
+                        : Object.values(applications.counts).reduce((a, b) => a + b, 0)}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          {applications.items.length ? (
+            <ul className="flex flex-col divide-y divide-line rounded-panel border border-line bg-surface">
+              {applications.items.map((item) => (
+                <ApplicationCard
+                  key={item.id}
+                  item={item}
+                  when={format.dateTime(new Date(item.submittedAt), {
+                    dateStyle: 'medium',
+                    timeStyle: 'short',
+                    timeZone: 'Asia/Baku',
+                  })}
+                />
+              ))}
+            </ul>
+          ) : (
+            <p className="rounded-panel border border-line p-6 text-fg-muted">
+              {t('applications.none')}
+            </p>
+          )}
+        </>
+      ) : null}
 
       {tab === 'bookings' && bookings ? (
         bookings.items.length ? (

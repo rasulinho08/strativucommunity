@@ -63,7 +63,7 @@ export async function HomeHero({ campaign }: { campaign?: React.ReactNode }) {
         }
       : { href: '/mentorship', text: t('palette.pages.mentorship'), badge: t('palette.new') };
 
-  if (campaign) return <div data-scene="none">{campaign}</div>;
+  if (campaign) return campaign;
 
   return (
     <section

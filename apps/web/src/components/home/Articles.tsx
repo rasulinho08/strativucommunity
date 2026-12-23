@@ -5,7 +5,8 @@ import { articles } from '@/config/articles';
 import { Link } from '@/i18n/navigation';
 import { publicApi } from '@/lib/api/public';
 import { BlogCarousel, type CarouselPost } from './BlogCarousel';
-import { BlogHelix } from './BlogHelix';
+import { BlogDrop } from './BlogDrop';
+import { SharpTitle } from './SharpTitle';
 
 /**
  * Community writing as a card row: published blog posts (incl. Medium/LinkedIn imports),
@@ -52,19 +53,21 @@ export async function Articles() {
   const posts = fromBlog.length >= 4 ? fromBlog : [...fromBlog, ...curated].slice(0, 12);
 
   return (
-    <>
-      <div className="hidden lg:block motion-reduce:hidden">
-        <BlogHelix
-          posts={posts.slice(0, 10)}
-          title={t('title')}
-          all={t('all')}
-          opensInNewTab={tc('opensInNewTab')}
-        />
-      </div>
-      {/* Small screens and reduced motion: the same posts in a row you swipe. */}
-      <section aria-label={t('title')} data-scene="none" className="lg:hidden motion-reduce:block">
-        <Container className="flex flex-col gap-6 py-24">
-          <h2 className="home-heading">{t('title')}</h2>
+    <section aria-labelledby="articles-title">
+      <Container className="flex flex-col gap-8 py-24 md:py-32 lg:gap-14">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SharpTitle id="articles-title" className="home-heading max-w-[12ch]">
+            {t('title')}
+          </SharpTitle>
+          <Link href="/blog" className="home-cta-quiet">
+            {t('all')}
+          </Link>
+        </div>
+        <div className="hidden lg:block motion-reduce:hidden">
+          <BlogDrop posts={posts.slice(0, 4)} opensInNewTab={tc('opensInNewTab')} />
+        </div>
+        {/* Small screens and reduced motion: the same posts in a row you swipe. */}
+        <div className="lg:hidden motion-reduce:block">
           <BlogCarousel
             posts={posts}
             labels={{
@@ -74,14 +77,8 @@ export async function Articles() {
               region: t('title'),
             }}
           />
-          <Link
-            href="/blog"
-            className="self-start font-semibold underline decoration-line-strong underline-offset-4"
-          >
-            {t('all')}
-          </Link>
-        </Container>
-      </section>
-    </>
+        </div>
+      </Container>
+    </section>
   );
 }

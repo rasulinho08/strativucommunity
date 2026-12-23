@@ -10,3 +10,4 @@ export * from './community.js';
 export * from './errors.js';
 export * from './health.js';
 export * from './program.js';
+export * from './applications.js';

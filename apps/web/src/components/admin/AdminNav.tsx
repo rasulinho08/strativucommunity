@@ -54,7 +54,9 @@ export function AdminNav() {
             <ul className="flex gap-1 lg:flex-col">
               {group.items.map((item) => {
                 const active =
-                  'exact' in item ? pathname === item.href : pathname.startsWith(item.href);
+                  'exact' in item
+                    ? pathname === item.href
+                    : pathname === item.href || pathname.startsWith(`${item.href}/`);
                 return (
                   <li key={item.href} className="shrink-0">
                     <Link

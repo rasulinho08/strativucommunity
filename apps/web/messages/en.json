@@ -819,7 +819,10 @@
         "spotlight_delete": "Poster deleted",
         "media_upload": "Image uploaded",
         "event_export": "Attendees exported",
-        "blog_review": "Post reviewed"
+        "blog_review": "Post reviewed",
+        "mentorship_import": "Mentorship applications imported",
+        "mentorship_application_update": "Mentorship application updated",
+        "mentorship_application_delete": "Mentorship application deleted"
       }
     },
     "newsletter": {
@@ -1221,7 +1224,41 @@
       "recommends": "Would recommend",
       "notRecommends": "Wouldn't recommend",
       "noFeedback": "No feedback yet.",
-      "addMentor": "Add mentor"
+      "addMentor": "Add mentor",
+      "applications": {
+        "tab": "Applications",
+        "all": "All",
+        "none": "No applications here.",
+        "stageLabel": "Application stage",
+        "stages": {
+          "new": "New",
+          "shortlisted": "Shortlisted",
+          "accepted": "Accepted",
+          "declined": "Declined"
+        },
+        "member": "Community member",
+        "answers": "Read the answers ({count})",
+        "note": "Note (only admins see it)",
+        "saveNote": "Save note",
+        "delete": "Delete application",
+        "confirmDelete": "Yes, delete",
+        "cancel": "Cancel"
+      },
+      "import": {
+        "title": "Import Google Forms responses",
+        "file": "Drop the CSV file here or choose it",
+        "fileHint": "In Google Sheets: File, Download, Comma-separated values (.csv)",
+        "paste": "Or copy from the sheet and paste",
+        "pasteHint": "Ctrl+A, Ctrl+C in the sheet, then Ctrl+V here",
+        "found": "{count, plural, one {# application} other {# applications}} read",
+        "invalid": "These rows lack a valid name, email or time and will not be imported: {rows}",
+        "save": "Import {count, plural, one {# application} other {# applications}}",
+        "saving": "Importing…",
+        "cancel": "Cancel",
+        "done": "{created} new applications added. {skipped} were already here and did not change.",
+        "empty": "There are no readable applications in this table.",
+        "unrecognised": "The columns were not recognised. Copy the heading row too: Timestamp, full name, email."
+      }
     },
     "spotlight": {
       "title": "Spotlight (home page posters)",
@@ -1391,7 +1428,7 @@
     },
     "privacy": {
       "title": "Privacy policy",
-      "updated": "Last updated: 19 December 2026",
+      "updated": "Last updated: 23 December 2026",
       "intro": "This policy explains what personal data the Strativu Community website (community.strativu.com) collects, why, how long we keep it and what rights you have. We collect as little as we can, keep our own analytics on our own server, and never sell your data.",
       "sections": [
         {
@@ -1410,6 +1447,7 @@
             "Account: your name, email address, background (for example student or developer), interests, contact language, the time you agreed to the terms, and the campaign tags (utm_source, utm_medium, utm_campaign) of the link you arrived through. Your password is stored only as an argon2id hash; we can't read it.",
             "Community profile: the username, headline, bio, city, skills and links you choose to add, and who may see them (everyone, members, or only you).",
             "Events, mentorship and feedback: the events you register for and whether you attended; mentorship requests you send or receive with their topic, message and status; mentor applications; and the ratings, tags and comments you give (you can send feedback anonymously, then other members and mentors don't see your name, though we keep the link to your account to prevent duplicates).",
+            "Applications to the mentorship program: the name, email, phone number, LinkedIn link and answers you gave in Google Forms. We copy them to the admin panel to select participants, and only admins see them. To have yours deleted, write to contact@strativu.com.",
             "Points and badges: which community actions earned you points (for example attending an event), so we can show your level and the leaderboard.",
             "Product statistics: when you're signed in, the buttons you use on the site (for example \"register\" or \"share\") are stored with your account so we can measure which features help members. Signed-out visitors' clicks are stored without any identifier.",
             "Sign-in sessions: a random session token in a cookie (we store only its hash), when you signed in and were last active, your browser type, device type and operating system, your IP address with the last part removed (for example 85.132.10.0) and the country it belongs to.",

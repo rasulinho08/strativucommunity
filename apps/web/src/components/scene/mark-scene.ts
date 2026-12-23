@@ -23,13 +23,12 @@ import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.j
 import mark from './mark-geometry.json';
 
 /**
- * The community mark as one solid 3D object that travels down the page with the reader.
+ * The community mark as one solid 3D object that drops into place and then stays still.
  *
- * The page marks sections with data-scene="<name>" and, inside each, one element with
- * data-scene-anchor. The mark is drawn over that anchor, so layout stays in CSS. A section
- * holds the mark while it is centred (or, for tall sections with a sticky child, from top to
- * bottom); between two sections it leaves one anchor, makes a full turn and drops into the
- * next. It never comes apart: scroll moves and turns the whole mark only.
+ * Sections that want it set data-scene="<name>" and hold one element with data-scene-anchor.
+ * When such a section comes into view the mark falls from above, once, and lands on the
+ * anchor; from then on it scrolls with the page like a picture. It never spins, sways or
+ * follows the cursor, and most sections leave it out: constant motion tired visitors' eyes.
  *
  * World units are CSS pixels / 100, so an anchor's rectangle maps straight to a position.
  */
@@ -42,13 +41,14 @@ const TOP = new Color('#12d3ff');
 const MID = new Color('#0592ff');
 const LOW = new Color('#0a3cff');
 
-/** none: the section shows no mark (it waits, shrunk away). */
-type SceneName = 'hero' | 'path' | 'programs' | 'events' | 'mark' | 'none' | 'cta';
+type SceneName = 'hero' | 'programs' | 'cta';
 
 interface Stage {
   el: HTMLElement;
   anchor: HTMLElement;
   name: SceneName;
+  /** 0 = waiting above, 1 = landed. */
+  fall: number;
 }
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -106,20 +106,17 @@ function buildMark(material: MeshPhysicalMaterial): Group {
   return body;
 }
 
-/** Resting tilt per section, radians: [x, y, z]. */
-const TILT: Record<SceneName, [number, number, number]> = {
-  hero: [0, 0, 0],
-  path: [0, 0, 0],
-  programs: [0.05, -0.3, 0],
-  events: [0.12, 0.45, -0.1],
-  mark: [0, 0.25, 0.08],
-  none: [0, 0, 0],
-  cta: [0, 0, 0],
+/** Fixed angle per section, radians: [x, y]. Enough to show the depth. */
+const TILT: Record<SceneName, [number, number]> = {
+  hero: [0.04, -0.22],
+  programs: [0.05, -0.3],
+  cta: [0, 0],
 };
 
 /** How large the mark is drawn relative to its anchor's shorter side. */
 const FILL = 0.46;
-const TURN = Math.PI * 2;
+/** Seconds the fall takes. */
+const FALL = 0.9;
 
 export interface MarkScene {
   dispose(): void;
@@ -187,117 +184,74 @@ export function createMarkScene(
     el,
     anchor: el.querySelector<HTMLElement>('[data-scene-anchor]') ?? el,
     name: el.dataset.scene as SceneName,
+    fall: 0,
   }));
-
-  const pointer = { x: 0, y: 0 };
-  const look = { x: 0, y: 0 };
-  const onPointer = (e: PointerEvent) => {
-    if (e.pointerType !== 'mouse') return;
-    pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
-    pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
-  };
-  window.addEventListener('pointermove', onPointer, { passive: true });
-
-  /** Which two stages we are between, how far, and the progress inside the first. */
-  const locate = () => {
-    const vh = window.innerHeight;
-    // Sections hidden at this screen size have no height; skip them.
-    const shown = stages.filter((stage) => stage.el.offsetHeight > 0);
-    const spans = shown.map((stage) => {
-      const r = stage.el.getBoundingClientRect();
-      const tall = r.height > vh * 1.4;
-      // Distances from the current scroll position: negative = already passed.
-      const start = tall ? r.top : r.top + r.height / 2 - vh / 2;
-      const end = tall ? r.bottom - vh : start;
-      return { stage, start, end };
-    });
-    const last = spans.length - 1;
-    for (let i = 0; i <= last; i++) {
-      const s = spans[i]!;
-      if (s.start > 0) {
-        const prev = spans[i - 1];
-        if (!prev) return { a: s, b: s, t: 0, p: 0, index: 0 };
-        const t = clamp(-prev.end / Math.max(1, s.start - prev.end));
-        return { a: prev, b: s, t: ease(clamp((t - 0.12) / 0.76)), p: 1, index: i - 1 };
-      }
-      if (s.end >= 0 || i === last) {
-        const p = s.end === s.start ? 1 : clamp(-s.start / (s.end - s.start));
-        return { a: s, b: s, t: 0, p, index: i };
-      }
-    }
-    return null;
-  };
-
-  const place = (stage: Stage) => {
-    const r = stage.anchor.getBoundingClientRect();
-    return {
-      x: (r.left + r.width / 2 - width / 2) / UNIT,
-      y: -(r.top + r.height / 2 - height / 2) / UNIT,
-      s: (Math.min(r.width, r.height, height) * FILL) / UNIT,
-    };
-  };
 
   let raf = 0;
   let last = performance.now();
-  let time = 0;
-  let drawnEmpty = false;
   let ready = false;
-  // Smoothed turn, size and light, so quick scrolling still reads as one heavy object.
-  const now = { x: 0, y: -1.6, z: 0, s: 0, glow: 0 };
+  let glow = 0;
+  let drawn = '';
 
   const tick = (stamp: number) => {
     raf = requestAnimationFrame(tick);
     const dt = Math.min(0.05, (stamp - last) / 1000);
     last = stamp;
-    time += dt;
-    const where = locate();
-    if (!where) return;
-    const { a, b, t, p, index } = where;
-    const na = a.stage.name;
-    const nb = b.stage.name;
 
-    // Sections without the mark lend no position: it shrinks away where it is.
-    const from = place(na === 'none' ? b.stage : a.stage);
-    const to = place(nb === 'none' ? a.stage : b.stage);
-    // It hops: up and out of one place, then down into the next.
-    const hop = Math.sin(t * Math.PI) * 0.5;
-    group.position.set(mix(from.x, to.x, t), mix(from.y, to.y, t) + hop, 0);
-    const size = Math.max(0.001, mix(na === 'none' ? 0 : from.s, nb === 'none' ? 0 : to.s, t));
+    // The stage nearest the middle of the screen, among those on screen.
+    let stage: Stage | undefined;
+    let rect: DOMRect | undefined;
+    let best = Infinity;
+    for (const candidate of stages) {
+      const r = candidate.anchor.getBoundingClientRect();
+      if (!r.height || r.bottom < 0 || r.top > height) continue;
+      const away = Math.abs(r.top + r.height / 2 - height / 2);
+      if (away < best) [best, stage, rect] = [away, candidate, r];
+    }
 
-    look.x += (pointer.x - look.x) * Math.min(1, dt * 4);
-    look.y += (pointer.y - look.y) * Math.min(1, dt * 4);
+    if (stage && rect) {
+      const middle = rect.top + rect.height / 2;
+      // Already in view when the page opens: no fall. Otherwise wait until there is room.
+      if (!ready) stage.fall = 1;
+      else if (stage.fall > 0 || middle < height * 0.8)
+        stage.fall = Math.min(1, stage.fall + dt / FALL);
 
-    // One full turn per move; inside "programs" one more per step, resting at each.
-    let turn = (index + t) * TURN;
-    const steps = stages.filter((s, i) => s.name === 'programs' && i < index).length * 2;
-    const inside = na === 'programs' ? Math.min(2, p * 3) : 0;
-    const step = Math.min(1, Math.floor(inside));
-    turn += (steps + step + ease(clamp((inside - step - 0.72) / 0.28))) * TURN;
+      const lit = root.querySelector('[data-scene-lit]:hover, [data-scene-lit]:focus-visible');
+      glow += ((lit ? 1 : 0) - glow) * Math.min(1, dt * 7);
+      if (glow < 0.004) glow = 0;
 
-    const tilt = (k: 0 | 1 | 2) => mix(TILT[na][k], TILT[nb][k], t);
-    const follow = 1 - Math.exp(-dt * 8);
-    now.y += (turn + tilt(1) + look.x * 0.45 + Math.sin(time * 0.5) * 0.16 - now.y) * follow;
-    now.x += (tilt(0) + look.y * 0.28 + Math.cos(time * 0.4) * 0.05 - now.x) * follow;
-    now.z += (tilt(2) - now.z) * follow;
-    now.s += (size - now.s) * (1 - Math.exp(-dt * (time < 1.2 ? 4 : 14)));
-
-    // It lights up while the visitor reaches for a button that asks for it.
-    const lit = root.querySelector('[data-scene-lit]:hover, [data-scene-lit]:focus-visible')
-      ? 1
-      : 0;
-    now.glow += (lit - now.glow) * Math.min(1, dt * 7);
-    material.emissiveIntensity = now.glow * 0.35;
-
-    body.rotation.set(now.x, now.y, now.z);
-    group.scale.setScalar(now.s * (1 + now.glow * 0.06));
-
-    // Off screen (blog, footer): clear once, then stay idle.
-    const reach = now.s * 1.3 * UNIT;
-    const cy = height / 2 - group.position.y * UNIT;
-    const onScreen = now.s > 0.01 && cy > -reach && cy < height + reach;
-    if (onScreen || !drawnEmpty) renderer.render(scene, camera);
-    drawnEmpty = !onScreen;
-    if (!ready && (onScreen || na === 'none')) {
+      // Falls from above the screen and slows into place.
+      const left = (1 - stage.fall) ** 3;
+      const y = middle - left * (middle + rect.height);
+      const size = (Math.min(rect.width, rect.height, height) * FILL) / UNIT;
+      const [tiltX, tiltY] = TILT[stage.name];
+      const key = [
+        stage.name,
+        y.toFixed(1),
+        rect.left,
+        size,
+        glow.toFixed(3),
+        width,
+        height,
+      ].join();
+      if (key !== drawn) {
+        group.visible = stage.fall > 0;
+        group.position.set(
+          (rect.left + rect.width / 2 - width / 2) / UNIT,
+          (height / 2 - y) / UNIT,
+          0,
+        );
+        group.scale.setScalar(size);
+        body.rotation.set(tiltX, tiltY, 0);
+        material.emissiveIntensity = glow * 0.35;
+        renderer.render(scene, camera);
+        drawn = key;
+      }
+    } else if (drawn) {
+      renderer.clear();
+      drawn = '';
+    }
+    if (!ready) {
       ready = true;
       onReady();
     }
@@ -317,7 +271,6 @@ export function createMarkScene(
       cancelAnimationFrame(raf);
       observer.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
-      window.removeEventListener('pointermove', onPointer);
       body.children.forEach((child) => (child as Mesh).geometry.dispose());
       material.dispose();
       environment.dispose();

@@ -412,28 +412,12 @@ body:has([data-channel-dock]) footer {
   animation: spot-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-/* Footer wordmark marquee, as under strativu.com's footer. */
-@keyframes wordmark-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-.wordmark-track {
-  animation: wordmark-scroll 40s linear infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .spot-progress {
     animation: none;
     transform: scaleX(1);
   }
   .spot-in {
-    animation: none;
-  }
-  .wordmark-track {
     animation: none;
   }
 }
@@ -579,4 +563,45 @@ body:has([data-channel-dock]) footer {
 }
 [data-scene-on] .scene-still {
   opacity: 0;
+}
+
+/* Heading letters coming into focus (components/home/SharpTitle.tsx). */
+@keyframes sharpen {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-sharp] .sharp-letter {
+    display: inline-block;
+  }
+  [data-sharp='wait'] .sharp-letter {
+    opacity: 0;
+  }
+  [data-sharp='in'] .sharp-letter {
+    animation: sharpen 0.55s calc(var(--n) * 22ms) ease-out backwards;
+  }
+}
+
+/* A soft blue section, opened and closed by .stripes (components/home/StripeWipe.tsx). */
+.band {
+  --fg-muted: var(--fg);
+  --line: color-mix(in srgb, var(--fg) 22%, transparent);
+  --surface-3: color-mix(in srgb, var(--fg) 10%, transparent);
+  margin-block: -1px;
+  background: var(--primary-line);
+}
+.stripes {
+  --v: 0.6;
+}
+.stripes span {
+  --from: calc(6 - var(--i));
+  transform: scaleY(clamp(0, var(--v) * 2.4 - var(--from) * 0.2, 1));
+  transform-origin: bottom;
+}
+.stripes[data-closing] span {
+  --from: var(--i);
+  transform: scaleY(clamp(0, 1.9 - var(--v) * 1.1 - var(--from) * 0.2, 1));
+  transform-origin: top;
 }
